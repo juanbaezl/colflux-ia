@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resumen para integrar con William</title>
+<style>
+  :root {
+    --bg: #fbfaf7; --surface: #ffffff; --ink: #1d2320; --muted: #5b6660;
+    --line: #dfe3dc; --accent: #1f6f4a; --accent-soft: #e6f2ea;
+    --warn: #8a5a00; --warn-soft: #fff4dc; --bad: #9b2c2c; --bad-soft: #fde8e8;
+    --ok: #1f6f4a; --code: #f1f3ef;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #141816; --surface: #1b201d; --ink: #e6ebe7; --muted: #9aa69f;
+      --line: #2e3631; --accent: #6cc795; --accent-soft: #1e3427;
+      --warn: #f0b34a; --warn-soft: #3a2e14; --bad: #f08a8a; --bad-soft: #3b1f1f;
+      --ok: #6cc795; --code: #232a26;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 32px 16px 80px; }
+  header.doc { border-bottom: 2px solid var(--accent); padding-bottom: 20px; margin-bottom: 28px; }
+  header.doc .kicker { color: var(--accent); font-weight: 600; letter-spacing: .04em; text-transform: uppercase; font-size: 13px; }
+  h1 { font-size: 30px; line-height: 1.2; margin: 6px 0 12px; }
+  h2 { font-size: 22px; margin: 44px 0 12px; padding-top: 8px; border-top: 1px solid var(--line); }
+  h3 { font-size: 18px; margin: 28px 0 8px; }
+  p, li { max-width: 72ch; }
+  .meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px 24px; font-size: 14px; color: var(--muted); }
+  .meta b { color: var(--ink); font-weight: 600; }
+  nav.toc { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 20px; font-size: 15px; }
+  nav.toc ol { margin: 6px 0; padding-left: 20px; columns: 2; column-gap: 32px; }
+  nav.toc a { color: var(--ink); text-decoration: none; }
+  nav.toc a:hover { color: var(--accent); }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 20px; font-size: 14.5px; background: var(--surface); }
+  th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--accent-soft); font-weight: 600; }
+  .scroll { overflow-x: auto; }
+  code { background: var(--code); padding: 1px 5px; border-radius: 4px; font-size: .9em; overflow-wrap: anywhere; }
+  .callout { border-left: 4px solid var(--accent); background: var(--accent-soft); padding: 12px 16px; border-radius: 6px; margin: 16px 0; }
+  .callout.warn { border-color: var(--warn); background: var(--warn-soft); }
+  .callout.bad { border-color: var(--bad); background: var(--bad-soft); }
+  .callout p { margin: 4px 0; }
+  .diagram { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin: 14px 0 6px; overflow-x: auto; }
+  .diagram .mermaid { display: flex; justify-content: center; }
+  .caption { font-size: 13px; color: var(--muted); margin: 0 0 18px; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; white-space: nowrap; }
+  .tag.ok { background: var(--accent-soft); color: var(--ok); }
+  .tag.warn { background: var(--warn-soft); color: var(--warn); }
+  .tag.bad { background: var(--bad-soft); color: var(--bad); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 14px 0 20px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; }
+  .card h4 { margin: 2px 0 6px; font-size: 16px; color: var(--accent); }
+  .card p { margin: 4px 0; font-size: 15px; }
+  ol.q { padding-left: 28px; }
+  ol.q > li { margin: 10px 0; }
+  ol.q ul { margin: 4px 0; }
+  .who { font-size: 13px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .03em; margin: 22px 0 0; }
+  @media (max-width: 640px) {
+    nav.toc ol { columns: 1; }
+    h1 { font-size: 25px; }
+  }
+  @media print {
+    body { background: #fff; color: #000; font-size: 11.5pt; }
+    main { max-width: none; padding: 0; }
+    h2 { break-after: avoid; border-top: none; }
+    .diagram, .card, table { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+<header class="doc">
+  <div class="kicker">Proyecto COLFLUX · Objetivo 2 · Frente de IA</div>
+  <h1>Resumen para integrar con William: el proyecto, el motor de IA y las preguntas del lunes</h1>
+  <div class="meta">
+    <div><b>Para:</b> William Herrera y Juan Baez</div>
+    <div><b>Reunión:</b> viernes 4 de diciembre de 2026</div>
+    <div><b>Sale de:</b> exploración del proyecto (v0.1) y exploración del motor de IA (v0.1.1)</div>
+    <div><b>Fecha:</b> 3 de diciembre de 2026</div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Contenido">
+  <strong>Contenido</strong>
+  <ol>
+    <li><a href="#s1">Qué buscamos mañana</a></li>
+    <li><a href="#s2">El proyecto en cinco minutos</a></li>
+    <li><a href="#s3">El Objetivo 2 y nosotros</a></li>
+    <li><a href="#s4">Los datos</a></li>
+    <li><a href="#s5">El motor de IA hoy</a></li>
+    <li><a href="#s6">Hallazgos</a></li>
+    <li><a href="#s7">Propuestas</a></li>
+    <li><a href="#s8">Lo que ya está decidido</a></li>
+    <li><a href="#s9">Frentes para repartir</a></li>
+    <li><a href="#s10">Preguntas para el lunes</a></li>
+  </ol>
+</nav>
+
+<!-- 1 -->
+<h2 id="s1">1. Qué buscamos mañana</h2>
+<ol>
+  <li><strong>Poner en común</strong> lo que cada uno encontró en estas primeras semanas: este documento resume lo mío; falta sumar lo tuyo.</li>
+  <li><strong>Cerrar el cuestionario del lunes 7 de diciembre:</strong> hay 27 preguntas (sección 10). La idea es revisar si sobra alguna, si falta alguna tuya y quién la hace.</li>
+  <li><strong>Repartir los frentes</strong> de trabajo entre los dos (sección 9).</li>
+</ol>
+<p>Los documentos completos son la <em>Exploración del proyecto COLFLUX</em> (contexto científico, datos y aliados) y la <em>Exploración y diagnóstico del motor de IA</em> (código, flujos y propuestas). Aquí solo va lo esencial de cada uno.</p>
+
+<!-- 2 -->
+<h2 id="s2">2. El proyecto en cinco minutos</h2>
+<div class="cards">
+  <div class="card"><h4>El problema</h4><p>Colombia no tiene datos confiables de cuánto carbono guardan y emiten sus ecosistemas <strong>no forestales</strong>: páramos, turberas, humedales, sabanas inundables y morichales. Por eso no aparecen en el inventario nacional de gases ni en la NDC (el compromiso ante el Acuerdo de París).</p></div>
+  <div class="card"><h4>Qué se mide</h4><p><strong>Reservas</strong> (cuánto carbono hay guardado: biomasa, materia orgánica muerta, suelo) y <strong>flujos</strong> (cuánto CO₂ y CH₄ entra o sale, medido con cámaras y torres). Con eso se calculan <strong>factores de emisión</strong> por ecosistema.</p></div>
+  <div class="card"><h4>Tres objetivos</h4><p><strong>OE1</strong> genera los datos en campo. <strong>OE2</strong> (el nuestro) los gestiona en la plataforma. <strong>OE3</strong> los transfiere a las comunidades.</p></div>
+  <div class="card"><h4>Dónde</h4><p>9 "ventanas" en 8 departamentos: páramos (Cocuy, Chingaza, Putumayo), llanos (Casanare, Meta) y Amazonía (Guaviare, Inírida, La Chorrera, Amacayacu). Varias quedan dentro de parques nacionales o resguardos.</p></div>
+  <div class="card"><h4>Plata y plazos</h4><p>Regalías (SGR), unos $34.805 millones. Empezó el 10 de octubre de 2025; el cierre técnico es en mayo de 2028. La meta del OE2 es una plataforma en <strong>TRL 6</strong>: un prototipo validado en condiciones reales.</p></div>
+  <div class="card"><h4>Quién usa los datos</h4><p>El <strong>IDEAM</strong> (valida los datos para oficializarlos en el inventario), Parques Nacionales, comunidades campesinas e indígenas, gestores territoriales y academia. Los mercados de carbono quedaron fuera del alcance.</p></div>
+</div>
+<div class="callout warn">
+  <p><strong>Condiciones que nos tocan:</strong> los avales de Parques exigen entregar los datos en su estructura (o en SMART) y prometen "acceso controlado". El material audiovisual de las comunidades es solo para uso académico. Las ubicaciones son sensibles por varias razones a la vez: Parques, resguardos, especulación con bonos de carbono y privacidad de quien reporta.</p>
+</div>
+
+<!-- 3 -->
+<h2 id="s3">3. El Objetivo 2 y nosotros</h2>
+<div class="scroll"><table>
+  <tr><th>Actividad</th><th>Qué pide el documento técnico (Anexo 2)</th></tr>
+  <tr><td><strong>2.1 Base de datos</strong></td><td>Base con control de calidad, wiki y dashboard. Fuentes del laboratorio, del OE1 y externas, incluido el <strong>monitoreo comunitario</strong></td></tr>
+  <tr><td><strong>2.2 Prototipo</strong></td><td>App de IA generativa que responda "fundamentada en los datos almacenados", <strong>bot de WhatsApp</strong> para comunidades, descargas, <strong>niveles de acceso</strong> y API REST</td></tr>
+  <tr><td><strong>2.3 Plataforma interactiva</strong></td><td>La versión final: app de IA, WhatsApp, geoportal y dashboard integrados con la IA</td></tr>
+  <tr><td><strong>2.4 Instrumentos</strong></td><td>Sensores de bajo costo y la interfaz del analizador de gases (hardware)</td></tr>
+</table></div>
+
+<h3>Perfiles de IA en el presupuesto</h3>
+<div class="scroll"><table>
+  <tr><th>Código</th><th>Perfil</th><th>Función</th></tr>
+  <tr><td><strong>TH082</strong></td><td>Especialista desarrollo AI ("Ingeniero de Integración IA/API")</td><td>Acople de la base de datos con la consulta por IA y el dashboard</td></tr>
+  <tr><td>TH081</td><td>Líder desarrollo AI</td><td>Liderar el desarrollo de la plataforma de IA y su interfaz</td></tr>
+  <tr><td>TH019</td><td>Experto interface IA</td><td>Base de datos con la interfaz de IA; en la versión 2: UX conversacional, bot de WhatsApp y pertinencia cultural</td></tr>
+  <tr><td>TH083</td><td>Desarrolladores (3)</td><td>Datos/ETL, backend/frontend y nube/DevOps</td></tr>
+</table></div>
+<p>Las líneas de trabajo de IA son: integración con proveedores de IA, RAG, embeddings y búsqueda híbrida, herramientas de consulta, contexto e historial, métricas de tokens y latencia, documentación y lineamientos éticos.</p>
+<div class="callout"><p><strong>Para mañana:</strong> ¿cuál es tu código de perfil, TH081 o TH019? De eso depende cómo nos repartimos los frentes.</p></div>
+
+<!-- 4 -->
+<h2 id="s4">4. Los datos</h2>
+<p>La meta es reunir en un solo lugar toda la información de carbono de estos ecosistemas. Llega por cuatro caminos:</p>
+<div class="scroll"><table>
+  <tr><th>Camino</th><th>Qué es</th><th>Estado</th></tr>
+  <tr><td>Históricos del laboratorio</td><td>Proyectos anteriores: Ecopetrol, IDEAM, SWAMP, Amazonas, Chemonics</td><td><span class="tag warn">cargándose</span> SWAMP cargado; Amazonas y Chemonics no</td></tr>
+  <tr><td>Nuevos del OE1</td><td>Lo que miden los aliados en las ventanas desde agosto de 2026</td><td><span class="tag bad">no han llegado</span> Cada aliado entrega en su formato</td></tr>
+  <tr><td>Información secundaria</td><td>Datos extraídos de unos 126 artículos y tesis</td><td><span class="tag warn">en matriz</span> 239 filas</td></tr>
+  <tr><td>Externos</td><td>RENARE (registro nacional), capas del IDEAM y el IGAC</td><td><span class="tag warn">de prueba</span> Los conjuntos "fácil" y "difícil" de RENARE sirven para probar el ETL</td></tr>
+</table></div>
+
+<div class="diagram"><pre class="mermaid">
+flowchart LR
+  A["Campo y laboratorio<br/>cada aliado en su formato"] --> B{"¿Viene en el formato<br/>de la plantilla?"}
+  B -- "sí" --> D["Importación"]
+  B -- "no" --> C["Mapeo de columnas<br/>hoy a mano · aquí entra la IA"]
+  C --> D
+  D --> E["Validación<br/>reglas, rangos y revisión del OE1"]
+  E --> F["Geoportal, dashboard,<br/>descargas y asistente"]
+</pre></div>
+<p class="caption">Figura 1. Recorrido de un dato hasta la plataforma.</p>
+
+<h3>Lo más importante de los datos</h3>
+<ul>
+  <li><strong>El ETL es el cuello de botella de todo el proyecto.</strong> Un mapeo asistido por IA, con aprobación humana, tiene impacto directo. El equipo nos pidió ayuda explícitamente.</li>
+  <li><strong>Unidades mezcladas en todas las fuentes</strong> (µmol/m²/s, nmol/m²/s, g/m²/h, incluso "nomol"). Si el asistente las promedia, responde mal con mucha seguridad.</li>
+  <li><strong>El OE1 ya tiene una base armonizada</strong> de flujos (4.439 de CO₂ y 1.800 de CH₄), con unidades unificadas y marcas de calidad. Puede ser mejor fuente que los archivos crudos.</li>
+  <li><strong>Los archivos fuente traen datos personales</strong> (correos de responsables, nombres de propietarios). El ETL y el asistente no deberían indexarlos.</li>
+  <li><strong>Datos para los que COLFLUX aún no tiene plantilla de carga:</strong> hoy solo hay plantillas para flujos de cámara, biomasa, carbono del suelo (COS) y materia orgánica muerta (MOM). No existen para las series de las torres y los sensores (se están modelando), la química del agua ni las dataciones de la turba. Es distinto del caso del diagrama, donde la plantilla sí existe pero el archivo llega en otro formato.</li>
+</ul>
+
+<!-- 5 -->
+<h2 id="s5">5. El motor de IA hoy</h2>
+<p>El asistente del chat web y el bot de Telegram viven en el repositorio <code>ia-functions</code> y terminan en el mismo servicio. Todo corre en <strong>una sola máquina</strong> de AWS Lightsail, que está saturada.</p>
+<div class="scroll"><table>
+  <tr><th>Pieza</th><th>Cómo está</th></tr>
+  <tr><td>Modelos</td><td>Cerebras como principal y Groq de respaldo, con cambio automático (<code>gpt-oss-120b</code>). Gemini para imágenes. Capas gratuitas: unas pocas preguntas por minuto</td></tr>
+  <tr><td>Orquestación</td><td><strong>Un solo agente</strong> con herramientas, más llamadas puntuales a modelos en la subida de archivos y en los grupos de Telegram. No hay varios agentes</td></tr>
+  <tr><td>Herramientas</td><td>Sitios, mediciones, promedios y datos de campo (por MCP hacia el backend); búsqueda en documentos y diccionario; archivos subidos; mediciones dictadas con «confirmo»</td></tr>
+  <tr><td>RAG</td><td>Wiki completa (sincronizada cada 24 h), diccionario de campo y archivos subidos. Embeddings <code>multilingual-e5</code>, pgvector, <strong>sin índice vectorial ni búsqueda híbrida</strong></td></tr>
+  <tr><td>Historial</td><td>6 turnos, 30 minutos, 6.000 caracteres. Se guarda todo para siempre</td></tr>
+  <tr><td>Audio</td><td>Whisper <code>small</code> en CPU, con un glosario de 258 términos de campo</td></tr>
+  <tr><td>Diccionario de campo</td><td>Traduce lenguaje local a variables ("huele a huevo podrido" → metano), con reglas cuantitativas evaluadas por código</td></tr>
+</table></div>
+<h3>Lo que está bien hecho y conviene conservar</h3>
+<ul>
+  <li>Arquitectura hexagonal: cambiar de proveedor es cambiar una variable; agregar una fuente de datos es agregar un servidor MCP.</li>
+  <li>El código hace lo que el modelo hace mal (formato, Excel, reglas del diccionario).</li>
+  <li>El modelo nunca escribe sin confirmación de la persona.</li>
+  <li>Buen control del costo: solo se declaran las 3 herramientas más parecidas a la pregunta (de 2.314 a 941 tokens por llamada) y los saludos se responden sin modelo.</li>
+</ul>
+
+<!-- 6 -->
+<h2 id="s6">6. Hallazgos</h2>
+<h3>Del motor de IA</h3>
+<div class="scroll"><table>
+  <tr><th>Tema</th><th>Estado</th><th>Detalle</th></tr>
+  <tr><td>Respuestas fuera del tema</td><td><span class="tag bad">Falta</span></td><td>Respondió sobre la Segunda Guerra Mundial y escribió código en Python. La regla solo está en el prompt</td></tr>
+  <tr><td>Evaluación de calidad</td><td><span class="tag bad">Falta</span></td><td>Pruebas manuales, sin banco versionado; no hay pruebas automáticas en ningún repositorio</td></tr>
+  <tr><td>Métricas de tokens y latencia</td><td><span class="tag warn">Parcial</span></td><td>Solo trazas en el registro del contenedor; no hay tablero</td></tr>
+  <tr><td>Mapeo de columnas con IA</td><td><span class="tag warn">Parcial</span></td><td>Las herramientas están en una rama sin integrar (<code>feature/test-vivi</code>)</td></tr>
+  <tr><td>Mediciones dictadas por chat</td><td><span class="tag warn">Parcial</span></td><td>Quedan en <code>pendiente_etl</code> y no llegan a la plataforma</td></tr>
+  <tr><td>Enrutador de herramientas</td><td><span class="tag warn">Parcial</span></td><td>Solo mira la última pregunta: «¿y el promedio?» puede quedar mal enrutado</td></tr>
+  <tr><td>Glosario de Whisper</td><td><span class="tag warn">Parcial</span></td><td>Solo se aplica a los primeros 30 segundos de cada audio</td></tr>
+  <tr><td>Retención</td><td><span class="tag bad">Falta</span></td><td>Las conversaciones no vencen</td></tr>
+  <tr><td>WhatsApp</td><td><span class="tag bad">Falta</span></td><td>No existe; hay que migrar desde Telegram</td></tr>
+  <tr><td>Consentimiento</td><td><span class="tag bad">Falta</span></td><td>No hay flujo de consentimiento para fotos, audios y ubicación</td></tr>
+</table></div>
+
+<h3>De seguridad y privacidad</h3>
+<div class="callout bad">
+  <p>Salieron de leer el código; <strong>no se probaron en producción</strong>. Como los repositorios son públicos, el detalle técnico se reporta en privado a Dani y Viviana, no en issues. Aquí van solo a alto nivel.</p>
+</div>
+<ul>
+  <li>Algunos endpoints del backend permiten escribir o borrar datos sin autenticación, y otros exponen nombres y correos de usuarios sin iniciar sesión.</li>
+  <li>El historial del chat no verifica quién es el usuario: depende de un dato que manda el cliente.</li>
+  <li>Cualquier persona, incluso sin sesión, puede pedirle al asistente la lista de archivos subidos y ver la ubicación desde donde se subió cada uno.</li>
+  <li>Posible lectura de archivos del servidor desde el ETL (requiere nivel reportador).</li>
+  <li>Los tokens no expiran, CORS está abierto y la configuración por defecto es de desarrollo.</li>
+</ul>
+
+<!-- 7 -->
+<h2 id="s7">7. Propuestas</h2>
+<p>Ninguna rompe lo que existe: cada cambio entra apagado por defecto, con una variable nueva, y se prueba primero en el laboratorio. El flujo propuesto une tu idea del orquestador con agentes especializados y un auditor con detectar el tipo de entrada por código.</p>
+<div class="diagram"><pre class="mermaid">
+flowchart TD
+  IN(["Mensaje: web, Telegram o WhatsApp"]) --> TIPO["Tipo de entrada por código"]
+  TIPO -->|"Audio"| WH["Whisper"] --> GUARD
+  TIPO -->|"Texto"| GUARD{"Filtro de tema"}
+  TIPO -->|"Imagen o archivo"| CARGA["Flujo de subida actual"]
+  GUARD -->|"Fuera del tema"| FUERA["Respuesta fija"]
+  GUARD -->|"Del tema"| INT{"Intención"}
+  INT --> A1["Agente de datos"]
+  INT --> A2["Agente de documentos"]
+  INT --> A3["Agente de campo"]
+  INT --> A4["Agente de carga"]
+  A1 & A2 & A3 & A4 --> OUT(["Respuesta"])
+  OUT -.-> MET[("Métricas")]
+  OUT -.-> AUD["Auditor fuera de línea"]
+</pre></div>
+<p class="caption">Figura 2. Flujo propuesto. Cada agente es el mismo orquestador con un prompt más corto y menos herramientas.</p>
+
+<div class="scroll"><table>
+  <tr><th>Orden</th><th>Propuesta</th><th>Por qué</th></tr>
+  <tr><td>1</td><td>Evaluación automática (banco versionado + modelo como juez; audios de referencia para Whisper) y métricas de tokens y latencia</td><td>Sin medir no se puede decidir lo demás ni justificar gastos</td></tr>
+  <tr><td>2</td><td>Filtro de tema</td><td>Ahorra tokens de inmediato</td></tr>
+  <tr><td>3</td><td>Integrar el mapeo de columnas con IA</td><td>Es la prioridad del equipo para el ETL</td></tr>
+  <tr><td>4</td><td>CI con pruebas y Bandit, identidad verificada en el historial, retención de datos</td><td>Protegen todo lo que viene y coinciden con la revisión de la DTI</td></tr>
+  <tr><td>5</td><td>Glosario de Whisper en todo el audio (<code>hotwords</code>)</td><td>Cambio pequeño; se activa si la evaluación muestra mejora</td></tr>
+  <tr><td>6</td><td>Búsqueda híbrida e índice vectorial</td><td>Se valida con la evaluación</td></tr>
+  <tr><td>7</td><td>Agentes por intención</td><td>El cambio más grande; mejor con métricas ya funcionando</td></tr>
+  <tr><td>8</td><td>Máquina propia para la IA</td><td>Depende de los créditos autorizados y de las métricas</td></tr>
+</table></div>
+
+<!-- 8 -->
+<h2 id="s8">8. Lo que ya está decidido o resuelto</h2>
+<ul>
+  <li><strong>WhatsApp:</strong> Telegram no cuenta como cumplimiento; hay que migrar.</li>
+  <li><strong>Modelo local o por API:</strong> no lo decide el equipo, sino lineamientos de más arriba. Nos toca preparar métricas para sustentarlo.</li>
+  <li><strong>Herramientas abiertas o gratuitas:</strong> no hay restricción; depende de la arquitectura.</li>
+  <li><strong>Infraestructura:</strong> se autorizaron créditos de AWS para el segundo prototipo (de una a tres máquinas).</li>
+  <li><strong>Series de torres y sensores:</strong> se están modelando; no se pregunta por ahora.</li>
+  <li><strong>ETL:</strong> lo lidera el equipo de desarrollo y datos; nosotros apoyamos.</li>
+  <li><strong>No se preguntan por ahora:</strong> temas administrativos, subactividades de hardware (2.4.3 y 2.4.4), archivos duplicados, resolución espacial en parques, entrega a Parques, cifra de avance, TRL 6 y sostenibilidad después de 2028.</li>
+</ul>
+
+<!-- 9 -->
+<h2 id="s9">9. Frentes para repartir</h2>
+<p>Una propuesta de punto de partida, para ajustar mañana según tu perfil y lo que ya traes:</p>
+<div class="scroll"><table>
+  <tr><th>Frente</th><th>Qué incluye</th><th>Sugerencia</th></tr>
+  <tr><td>Evaluación y métricas</td><td>Banco de preguntas, juez, audios de Whisper, tabla de métricas y reporte</td><td>Juan</td></tr>
+  <tr><td>RAG y búsqueda</td><td>Búsqueda híbrida, índice, separar wiki pública e interna</td><td>Juan</td></tr>
+  <tr><td>Orquestador y agentes</td><td>Filtro de tema, intención, agentes especializados, auditor</td><td>William (es su idea), con Juan en herramientas</td></tr>
+  <tr><td>Conversación y canal</td><td>WhatsApp, tono, respuestas por nivel de acceso, traducción del dato a lenguaje comunitario</td><td>Por definir: encaja con el TH019</td></tr>
+  <tr><td>Seguridad y privacidad</td><td>Reporte privado de hallazgos, identidad del historial, retención, ubicación</td><td>Juan</td></tr>
+  <tr><td>Apoyo al ETL</td><td>Mapeo de columnas con IA y conjuntos de RENARE</td><td>Por definir, con Viviana</td></tr>
+  <tr><td>Lineamientos éticos</td><td>Consentimiento, voz, ubicación, datos que salen a APIs externas</td><td>Juan, con revisión de los dos</td></tr>
+  <tr><td>Herramientas para programar</td><td>Graphify, CodeGraph y CocoIndex (tu recomendación)</td><td>Por definir</td></tr>
+</table></div>
+
+<!-- 10 -->
+<h2 id="s10">10. Preguntas para el lunes</h2>
+<p>Son las 27 del cuestionario del lunes 7 de diciembre, ordenadas por persona. Al final van las que son entre nosotros.</p>
+
+<p class="who">Para Dani: motor de IA e infraestructura</p>
+<ol class="q" start="1">
+  <li><strong>Recomendaciones de la DTI:</strong> ¿nos las puedes compartir? ¿Cuándo es la revisión de vulnerabilidades?</li>
+  <li><strong>Modelo local o por API:</strong> ¿de qué depende la decisión (costo, privacidad, capacidad, otra cosa)? Así preparamos las métricas que la sustenten.</li>
+  <li><strong>Whisper:</strong> ¿en producción corre el modelo <code>small</code>?</li>
+  <li><strong>Diccionario de campo:</strong> ¿qué versión está cargada en producción? ¿La v2, con las reglas cuantitativas?</li>
+  <li><strong>Evaluación:</strong> ¿nos compartes el banco de preguntas, las bases de reentrenamiento y de fallos, y el anexo con el flujo de pruebas?</li>
+  <li><strong>Wiki:</strong> el asistente indexa toda la wiki, incluidas las páginas internas. ¿Conviene separar lo público de lo interno?</li>
+  <li><strong>Telegram:</strong> ¿sigue en pie vincular la cuenta de la plataforma, para subir archivos y registrar mediciones desde el bot?</li>
+  <li><strong>Archivos subidos (también para Viviana):</strong> hoy cualquiera, sin sesión, puede pedir la lista de todos los archivos y ver desde dónde se subió cada uno. ¿Es intencional? Si no, proponemos limitar la lista, quitar las coordenadas del índice y paginar.</li>
+  <li><strong>Mediciones dictadas por chat (también para Viviana):</strong> ¿cómo y cuándo pasan de <code>pendiente_etl</code> a la plataforma, y quién las valida? ¿La foto de una medición se guarda pero el valor no se registra?</li>
+</ol>
+
+<p class="who">Para Viviana: backend y ETL</p>
+<ol class="q" start="10">
+  <li><strong>Mapeo con IA:</strong> ¿la rama <code>feature/test-vivi</code> se va a integrar? ¿Quién la retoma y qué le falta?</li>
+  <li><strong>El ETL hoy:</strong> el recorrido de una carga (de bronce a la promoción); si se ha perdido alguna carga por un reinicio; si ya se probó un Excel con varias hojas; si llegan coordenadas planas en metros.</li>
+</ol>
+
+<p class="who">Para Milena: coordinación y decisiones</p>
+<ol class="q" start="12">
+  <li><strong>Retención:</strong> ¿cuánto tiempo se guardan las conversaciones? ¿Se borran o se anonimizan? ¿Lo vemos con ética y jurídica?</li>
+  <li><strong>Nombre y tono del asistente:</strong> formal o cercano, tú o usted, emojis, largo de las respuestas.</li>
+  <li><strong>WhatsApp:</strong> ¿con qué opción (Meta directa o un proveedor como Twilio, Vonage o 360dialog), de qué rubro, en qué fecha y quién es dueño de la cuenta de Meta Business?</li>
+  <li><strong>Diferencias con el Anexo 2</strong> (Google Cloud, Grafana, Redis, WhatsApp frente a Lightsail y Telegram): ¿hay que justificarlas en el documento técnico de la 2.2?</li>
+</ol>
+
+<p class="who">Para el equipo científico y de datos: unidades</p>
+<ol class="q" start="16">
+  <li><strong>Unidades por tipo de dato</strong> (flujos, biomasa, COS, MOM, variables ambientales): ¿cuál es la canónica para mostrar y promediar? ¿Se convierten al cargar? ¿Se sigue algún estándar (IPCC, FLUXNET)?</li>
+</ol>
+
+<p class="who">Para Milena y el equipo de datos: conjuntos de RENARE</p>
+<ol class="q" start="17">
+  <li><strong>Plantilla destino:</strong> ¿cada conjunto va a la plantilla de biomasa? ¿Solo el inventario árbol por árbol o también los resúmenes?</li>
+  <li><strong>Referencia:</strong> ¿hay un mapeo hecho a mano para medir qué tan bien lo hace la IA?</li>
+  <li><strong>Ubicación:</strong> el fácil no trae coordenadas y el difícil solo trae municipio. ¿Cómo se ubican los sitios?</li>
+  <li><strong>Propósito:</strong> son plantaciones forestales. ¿Solo prueba del ETL o también se muestran en la plataforma?</li>
+</ol>
+
+<p class="who">Para Milena y el equipo de datos: datos del proyecto y alcance del bot</p>
+<ol class="q" start="21">
+  <li><strong>Bases armonizadas del OE1:</strong> los archivos de cada fuente traen unidades distintas y el metano del IDEAM sin calcular; la base del OE1 ya está unificada y con marcas de calidad. ¿La plataforma debería cargar desde ahí? ¿Es definitiva y quién la mantiene? Si se cargan las dos, ¿cuál manda?</li>
+  <li><strong>Datos de los aliados:</strong> ¿cuándo empiezan a llegar y en qué formato? ¿Hay fecha acordada?</li>
+  <li><strong>Estándares de datos:</strong> ¿qué estándares (formato, metadatos, vocabularios, unidades) deben cumplir para que el IDEAM los oficialice?</li>
+  <li><strong>Niveles de acceso y bot:</strong> hoy hay cuatro niveles (ciudadano, investigador, reportador, administrador). ¿Son los definitivos? ¿Qué debe mostrarle el bot a cada persona: qué datos, con qué detalle de ubicación y qué archivos?</li>
+  <li><strong>Validaciones del bot:</strong> ¿qué pruebas tiene que pasar para darse por aceptado (TRL 6, comité científico, DTI)? Queremos diseñar desde ya con esos criterios.</li>
+</ol>
+
+<p class="who">Para Milena y Dani: propósito del bot</p>
+<ol class="q" start="26">
+  <li><strong>Cómo responde el bot:</strong> en la entrada, el diccionario convierte lo cualitativo en cuantitativo. ¿En la respuesta se hace el camino inverso, del dato científico a algo que la comunidad entienda? El catálogo ya tiene el "diccionario de campo inverso" (F59 a F61). ¿Es para todos o según quién pregunta? ¿Se muestra también el valor con su unidad?</li>
+  <li><strong>Para qué sirven las fotos:</strong> en el ejercicio de Telegram está claro (cada foto tiene una medición de la misma hora). Pero las fotos que cualquiera sube por el chat, ¿para qué se usan? ¿Se cruzan con los sensores del mismo sitio y hora? ¿La interpretación de Gemini cuenta como dato?</li>
+</ol>
+
+<h3>Entre nosotros (para mañana)</h3>
+<ol class="q">
+  <li>¿Cuál es tu código de perfil (TH081 o TH019) y qué te dijeron de tus funciones?</li>
+  <li>¿Qué encontraste tú que no esté aquí? ¿Sobra o falta alguna pregunta del cuestionario?</li>
+  <li>¿Quién hace cada pregunta el lunes?</li>
+  <li>¿Cómo repartimos los frentes de la sección 9?</li>
+  <li>Tu idea de tomar la última ubicación registrada del dispositivo: ¿la seguimos? Choca con la sensibilidad de las ubicaciones y con el hallazgo de los archivos subidos; habría que verlo con jurídica.</li>
+  <li>¿Cómo documentamos y versionamos lo que hagamos (specs del repo, wiki, ramas)?</li>
+</ol>
+
+</main>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script>
+  (function () {
+    var root = document.documentElement.getAttribute('data-theme');
+    var dark = root === 'dark' || (root !== 'light' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    mermaid.initialize({ startOnLoad: true, theme: dark ? 'dark' : 'neutral', securityLevel: 'strict',
+                         flowchart: { htmlLabels: true, curve: 'basis' } });
+  })();
+</script>
+</body>
+</html>

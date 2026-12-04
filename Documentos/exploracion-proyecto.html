@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exploración del proyecto COLFLUX</title>
+<style>
+  :root {
+    --bg: #fbfaf7; --surface: #ffffff; --ink: #1d2320; --muted: #5b6660;
+    --line: #dfe3dc; --accent: #1f6f4a; --accent-soft: #e6f2ea;
+    --warn: #8a5a00; --warn-soft: #fff4dc; --bad: #9b2c2c; --bad-soft: #fde8e8;
+    --ok: #1f6f4a; --code: #f1f3ef;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #141816; --surface: #1b201d; --ink: #e6ebe7; --muted: #9aa69f;
+      --line: #2e3631; --accent: #6cc795; --accent-soft: #1e3427;
+      --warn: #f0b34a; --warn-soft: #3a2e14; --bad: #f08a8a; --bad-soft: #3b1f1f;
+      --ok: #6cc795; --code: #232a26;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #141816; --surface: #1b201d; --ink: #e6ebe7; --muted: #9aa69f;
+    --line: #2e3631; --accent: #6cc795; --accent-soft: #1e3427;
+    --warn: #f0b34a; --warn-soft: #3a2e14; --bad: #f08a8a; --bad-soft: #3b1f1f;
+    --ok: #6cc795; --code: #232a26;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 32px 16px 80px; }
+  header.doc { border-bottom: 2px solid var(--accent); padding-bottom: 20px; margin-bottom: 28px; }
+  header.doc .kicker { color: var(--accent); font-weight: 600; letter-spacing: .04em; text-transform: uppercase; font-size: 13px; }
+  h1 { font-size: 30px; line-height: 1.2; margin: 6px 0 12px; }
+  h2 { font-size: 22px; margin: 44px 0 12px; padding-top: 8px; border-top: 1px solid var(--line); }
+  h3 { font-size: 18px; margin: 28px 0 8px; }
+  p, li { max-width: 72ch; }
+  .meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px 24px;
+          font-size: 14px; color: var(--muted); }
+  .meta b { color: var(--ink); font-weight: 600; }
+  nav.toc { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 20px; font-size: 15px; }
+  nav.toc ol { margin: 6px 0; padding-left: 20px; columns: 2; column-gap: 32px; }
+  nav.toc a { color: var(--ink); text-decoration: none; }
+  nav.toc a:hover { color: var(--accent); }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 20px; font-size: 14.5px; background: var(--surface); }
+  th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--accent-soft); font-weight: 600; }
+  .scroll { overflow-x: auto; }
+  code { background: var(--code); padding: 1px 5px; border-radius: 4px; font-size: .9em; overflow-wrap: anywhere; }
+  .callout { border-left: 4px solid var(--accent); background: var(--accent-soft); padding: 12px 16px; border-radius: 6px; margin: 16px 0; }
+  .callout.warn { border-color: var(--warn); background: var(--warn-soft); }
+  .callout.bad { border-color: var(--bad); background: var(--bad-soft); }
+  .callout p { margin: 4px 0; }
+  .diagram { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin: 14px 0 6px; overflow-x: auto; }
+  .diagram .mermaid { display: flex; justify-content: center; }
+  .caption { font-size: 13px; color: var(--muted); margin: 0 0 18px; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; white-space: nowrap; }
+  .tag.ok { background: var(--accent-soft); color: var(--ok); }
+  .tag.warn { background: var(--warn-soft); color: var(--warn); }
+  .tag.bad { background: var(--bad-soft); color: var(--bad); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 14px 0 20px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; }
+  .card h4 { margin: 2px 0 6px; font-size: 16px; color: var(--accent); }
+  .card p { margin: 4px 0; font-size: 15px; }
+  dl.gloss { display: grid; grid-template-columns: 210px 1fr; gap: 6px 16px; font-size: 15px; }
+  dl.gloss dt { font-weight: 600; }
+  dl.gloss dd { margin: 0; }
+  @media (max-width: 640px) {
+    nav.toc ol { columns: 1; }
+    dl.gloss { grid-template-columns: 1fr; }
+    dl.gloss dt { margin-top: 6px; }
+    h1 { font-size: 25px; }
+  }
+  @media print {
+    body { background: #fff; color: #000; font-size: 11.5pt; }
+    main { max-width: none; padding: 0; }
+    nav.toc { break-after: page; }
+    h2 { break-before: page; border-top: none; }
+    .diagram, .card, table { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+<header class="doc">
+  <div class="kicker">Anexo 2 · Proyecto COLFLUX · Objetivo 2</div>
+  <h1>Exploración del proyecto COLFLUX: contexto, datos y papel del frente de IA</h1>
+  <div class="meta">
+    <div><b>Actividad del proyecto:</b> inducción del frente de IA (Objetivo 2)</div>
+    <div><b>Elaborado por:</b> Juan Baez, Ingeniero de Integración IA/API</div>
+    <div><b>Fecha:</b> 3 de diciembre de 2026</div>
+    <div><b>Versión:</b> 0.1 · borrador para validar con el equipo</div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Contenido">
+  <strong>Contenido</strong>
+  <ol>
+    <li><a href="#s1">Introducción</a></li>
+    <li><a href="#s2">Metodología</a></li>
+    <li><a href="#s3">El problema, explicado desde cero</a></li>
+    <li><a href="#s4">El proyecto en una página</a></li>
+    <li><a href="#s5">Dónde se trabaja</a></li>
+    <li><a href="#s6">Quién participa y cómo se decide</a></li>
+    <li><a href="#s7">Cómo se mide el carbono</a></li>
+    <li><a href="#s8">El Objetivo 2 y el frente de IA</a></li>
+    <li><a href="#s9">Los datos: qué, de dónde y en qué estado</a></li>
+    <li><a href="#s10">Cómo viaja un dato del campo a la plataforma</a></li>
+    <li><a href="#s11">Para qué se usan los datos</a></li>
+    <li><a href="#s12">Cómo va el proyecto</a></li>
+    <li><a href="#s13">Qué implica para el frente de IA</a></li>
+    <li><a href="#s14">Preguntas candidatas</a></li>
+    <li><a href="#s15">Glosario</a></li>
+    <li><a href="#s16">Fuentes</a></li>
+  </ol>
+</nav>
+
+<!-- ───────────────────────── 1 ───────────────────────── -->
+<h2 id="s1">1. Introducción</h2>
+<p>El primer documento de exploración revisó el motor de IA por dentro. Este mira hacia afuera: <strong>qué es COLFLUX como proyecto, qué problema resuelve, qué datos produce, de dónde salen y para qué sirven</strong>. Está escrito para alguien que viene de sistemas y no de la ecología, así que explica cada concepto del dominio la primera vez que aparece; el <a href="#s15">glosario</a> los reúne al final.</p>
+<p>Tiene tres propósitos:</p>
+<ol>
+  <li>entender el "negocio" antes de proponer cambios técnicos;</li>
+  <li>ubicar con precisión lo que nos toca al frente de IA (William Herrera y yo) dentro del Objetivo 2;</li>
+  <li>sacar las preguntas que vale la pena hacerle al equipo, sin repetir las que ya están en el cuestionario del 7 de diciembre.</li>
+</ol>
+
+<!-- ───────────────────────── 2 ───────────────────────── -->
+<h2 id="s2">2. Metodología</h2>
+<ul>
+  <li><strong>Lectura del documento técnico aprobado</strong> (Anexo 2, versión 7 del 10 de marzo de 2025) y del presupuesto (Anexo 3, hoja de talento humano).</li>
+  <li><strong>Revisión de la carpeta de datos</strong> del Objetivo 2 y de las bases del Objetivo 1: estructura de cada archivo (hojas, columnas, conteos, vacíos), sin copiar datos.</li>
+  <li><strong>Revisión de gobernanza:</strong> actas y presentaciones de los comités técnico y directivo, avales de Parques Nacionales, talleres del Objetivo 1 y documentos de la plataforma (casos de uso, prototipo, nube).</li>
+  <li><strong>Notas propias</strong> de las reuniones del 1 y el 2 de diciembre de 2026.</li>
+</ul>
+<p>Donde los documentos se contradicen, se dice. Lo que es inferencia propia está marcado como tal.</p>
+
+<!-- ───────────────────────── 3 ───────────────────────── -->
+<h2 id="s3">3. El problema, explicado desde cero</h2>
+
+<h3>3.1 Los conceptos mínimos</h3>
+<div class="cards">
+  <div class="card"><h4>Gases de efecto invernadero (GEI)</h4><p>Gases que atrapan calor en la atmósfera. Al proyecto le importan el <strong>CO₂</strong> (dióxido de carbono), el <strong>CH₄</strong> (metano, que calienta varias decenas de veces más que el CO₂) y, en menor medida, el <strong>N₂O</strong> (óxido nitroso).</p></div>
+  <div class="card"><h4>Reserva (stock)</h4><p>Cuánto carbono hay <em>guardado</em> en un lugar, en toneladas de carbono por hectárea (t C/ha o Mg C/ha). Se reparte en <strong>compartimentos</strong>: biomasa aérea, raíces, materia orgánica muerta y suelo.</p></div>
+  <div class="card"><h4>Flujo</h4><p>Cuánto gas <em>entra o sale</em> por unidad de área y de tiempo (por ejemplo µmol/m²/s). Positivo es emisión; negativo es captura. Es como la diferencia entre el saldo de una cuenta (stock) y sus movimientos (flujo).</p></div>
+  <div class="card"><h4>Sumidero o fuente</h4><p>Un ecosistema es sumidero si captura más carbono del que emite, y fuente si es al revés. Un ecosistema sano puede volverse fuente si se drena, se quema o se degrada.</p></div>
+</div>
+
+<h3>3.2 Los ecosistemas del proyecto</h3>
+<p>COLFLUX estudia ecosistemas <strong>no forestales</strong>, es decir, lo que no es bosque de tierra firme (eso el país ya lo mide bien):</p>
+<ul>
+  <li><strong>Páramo:</strong> alta montaña andina, por encima de unos 3.000 m, con frailejones y pajonales. Regula el agua (Chingaza abastece a Bogotá) y guarda mucho carbono en el suelo.</li>
+  <li><strong>Turbera:</strong> suelo muy húmedo donde la vegetación muerta se acumula durante miles de años sin descomponerse. Según el Anexo 2, puede guardar entre 5 y 10 veces el carbono de la biomasa de un bosque tropical. Si se drena emite CO₂; si está inundada emite metano.</li>
+  <li><strong>Humedales, sabanas inundables y esteros:</strong> llanos de la Orinoquía que se inundan cada año.</li>
+  <li><strong>Morichales o cananguchales:</strong> humedales dominados por la palma moriche (<em>Mauritia flexuosa</em>).</li>
+  <li><strong>Bosques de galería y varillales:</strong> franjas de bosque junto a los ríos de los llanos y bosques de arenas blancas en la Amazonía.</li>
+</ul>
+
+<h3>3.3 Por qué Colombia necesita estos datos</h3>
+<p>Colombia lleva una contabilidad oficial de sus emisiones, el <strong>inventario nacional de GEI</strong>, que prepara el IDEAM. Con ella reporta su compromiso climático ante el Acuerdo de París, la <strong>NDC</strong>. Estos ecosistemas caen en el sector <strong>AFOLU</strong> (agricultura, bosques y otros usos de la tierra). Para contarlos hacen falta dos cosas:</p>
+<ul>
+  <li><strong>Datos de actividad:</strong> cuántas hectáreas hay y cuántas cambian de estado (degradación, drenaje, fuego).</li>
+  <li><strong>Factores de emisión:</strong> cuánto emite o captura una hectárea de ese ecosistema según su estado.</li>
+</ul>
+<p>Emisiones = datos de actividad × factor de emisión. Para páramos y turberas no existe ninguno de los dos con buena calidad: no hay mapa detallado de suelos orgánicos, faltan factores de emisión y no se conoce la incertidumbre. Por eso el documento técnico dice que hay "0 información incluida en las NDC" sobre estos ecosistemas. También quedan por fuera de los mercados de carbono, que hoy están centrados en bosques (REDD+).</p>
+
+<div class="diagram"><pre class="mermaid">
+flowchart LR
+  A["Medición en campo<br/>flujos, biomasa, suelo"] --> B["Factores de emisión<br/>por ecosistema y estado"]
+  M["Mapas satelitales<br/>de suelos orgánicos"] --> C["Datos de actividad<br/>hectáreas y cambios"]
+  B --> D["Inventario nacional de GEI<br/>(IDEAM)"]
+  C --> D
+  D --> E["NDC y reportes<br/>internacionales"]
+  B --> F["Mercados de carbono<br/>y pagos por servicios"]
+  A --> G["Plataforma COLFLUX<br/>datos abiertos"]
+  G --> H["Comunidades, gestores<br/>e investigadores"]
+</pre></div>
+<p class="caption">Figura 1. Por qué se mide: de la medición al inventario nacional, a los mercados y a las comunidades.</p>
+
+<div class="callout">
+  <p><strong>En una frase:</strong> el problema central que plantea el Anexo 2 es una "deficiencia en la generación, gestión y transferencia del conocimiento" sobre el carbono de estos ecosistemas. Esas tres palabras dan forma a los tres objetivos: <strong>generar</strong> (OE1), <strong>gestionar</strong> (OE2, el nuestro) y <strong>transferir</strong> (OE3).</p>
+</div>
+
+<!-- ───────────────────────── 4 ───────────────────────── -->
+<h2 id="s4">4. El proyecto en una página</h2>
+<div class="scroll"><table>
+  <tr><th>Campo</th><th>Valor</th></tr>
+  <tr><td>Nombre</td><td>Desarrollo de un Sistema Integrado de Observación y Cuantificación de Carbono en páramos y humedales (14 municipios)</td></tr>
+  <tr><td>Financiación</td><td>Sistema General de Regalías, asignación de ciencia y tecnología, convocatoria 34. BPIN 2024000100129</td></tr>
+  <tr><td>Valor</td><td>Unos $34.805 millones: cerca de $30.000 millones del SGR (aportados por 8 departamentos) y el resto como contrapartida de los aliados</td></tr>
+  <tr><td>Ejecutora</td><td>Pontificia Universidad Javeriana, Laboratorio de Ecosistemas y Cambio Climático (LECC)</td></tr>
+  <tr><td>Fechas</td><td>Inicio el 10 de octubre de 2025; 36 meses. <strong>El cierre técnico es en el mes 32 (alrededor de mayo de 2028)</strong>; lo administrativo sigue hasta el mes 36</td></tr>
+  <tr><td>Meta del producto</td><td>Una plataforma en <strong>TRL 6</strong>: un prototipo que funciona en condiciones reales, "disponible en la web con acceso controlado"</td></tr>
+</table></div>
+
+<h3>Los tres objetivos específicos</h3>
+<div class="scroll"><table>
+  <tr><th>Objetivo</th><th>Qué hace</th><th>Producto comprometido</th></tr>
+  <tr>
+    <td><strong>OE1</strong> · Generar</td>
+    <td>Investigación y campo. Cuatro actividades: 1.1 mapa de carbono en suelos orgánicos; 1.2 transporte de carbono por los ríos de los Andes a la Orinoquía y la Amazonía; 1.3 contenidos de carbono y metano en páramos y humedales; 1.4 monitoreo de carbono y biodiversidad en 9 "ventanas" locales</td>
+    <td>7 documentos de investigación: 4 artículos (2 en revistas A1), 1 libro, 1 mapa de suelos orgánicos con incertidumbre y 1 folleto sobre su uso en el inventario y la NDC</td>
+  </tr>
+  <tr>
+    <td><strong>OE2</strong> · Gestionar</td>
+    <td>La plataforma: base de datos, prototipo, plataforma interactiva e instrumentos de bajo costo (ver <a href="#s8">sección 8</a>)</td>
+    <td>1 sistema de información a manera de plataforma (código 3906013) y 1 artículo sobre los instrumentos</td>
+  </tr>
+  <tr>
+    <td><strong>OE3</strong> · Transferir</td>
+    <td>Apropiación social: talleres dialógicos en territorio, diplomado y curso, estrategia de comunicación, documental, videojuego, libro y cartillas. Lo lidera el OTEC (Observatorio de Territorios Étnicos y Campesinos)</td>
+    <td>5 servicios de apropiación social del conocimiento</td>
+  </tr>
+</table></div>
+<div class="callout">
+  <p><strong>Un detalle que importa para nosotros:</strong> cada actividad del OE1 entrega, además de su artículo, un "segundo entregable" que explica su aporte a la plataforma. Todo el trabajo de campo está pensado para terminar en la plataforma.</p>
+</div>
+
+<!-- ───────────────────────── 5 ───────────────────────── -->
+<h2 id="s5">5. Dónde se trabaja</h2>
+<p>El trabajo de campo se organiza en <strong>9 ventanas</strong> (sitios piloto) en 8 departamentos. En la zona hay 5 humedales Ramsar (protegidos por un convenio internacional).</p>
+<div class="scroll"><table>
+  <tr><th>Región</th><th>Ventana</th><th>Ecosistema</th><th>Responsable</th><th>Lo particular</th></tr>
+  <tr><td>Páramo</td><td>Cocuy y Güicán (Boyacá)</td><td>Páramo y turbera</td><td>U. del Rosario, con el PNN Cocuy</td><td>Parcelas de cumbre GLORIA (red mundial); humedales sagrados del pueblo U'wa</td></tr>
+  <tr><td>Páramo</td><td>La Calera, Choachí, Fómeque (Cundinamarca)</td><td>Páramo y turbera</td><td>Jardín Botánico de Bogotá, con el PNN Chingaza</td><td>Torre Eddy Covariance y <strong>experimento de calentamiento</strong> del suelo</td></tr>
+  <tr><td>Páramo</td><td>Bordoncillo, Santiago (Putumayo)</td><td>Páramo</td><td>U. de Nariño</td><td>Saberes tradicionales; drones. Hay un plan de contingencia por orden público</td></tr>
+  <tr><td>Llanos</td><td>San Luis de Palenque (Casanare)</td><td>Sabana inundable, estero, morichal</td><td>U. del Rosario</td><td>Experimento de fuego y pastoreo; nueva torre Eddy Covariance</td></tr>
+  <tr><td>Llanos</td><td>Puerto Lleras (Meta)</td><td>Morichal</td><td>Corredor del Jaguar</td><td>Metano que sale por los tallos de las palmas</td></tr>
+  <tr><td>Amazonía</td><td>San José del Guaviare y Calamar</td><td>Cananguchal, bosque de galería</td><td>Corredor del Jaguar</td><td>Inventario comunitario de carbono del suelo</td></tr>
+  <tr><td>Amazonía</td><td>Inírida (Guainía)</td><td>Varillal, bosque inundable</td><td>CDA</td><td>Aves con telemetría; una torre ya opera con la U. de Exeter</td></tr>
+  <tr><td>Amazonía</td><td>La Chorrera (Amazonas)</td><td>Cananguchal</td><td>PUJ</td><td>"Monitoreo cultural" con las 22 comunidades de Azicatch</td></tr>
+  <tr><td>Amazonía</td><td>Amacayacu y Tarapoto (Amazonas)</td><td>Cananguchal</td><td>IDEAM</td><td>Reactivación de la torre del IDEAM</td></tr>
+</table></div>
+<p class="caption">Los responsables salen del Anexo 2. Una hoja de localidades más reciente asigna varias ventanas amazónicas a la PUJ; hay que confirmar la asignación vigente.</p>
+
+<!-- ───────────────────────── 6 ───────────────────────── -->
+<h2 id="s6">6. Quién participa y cómo se decide</h2>
+<h3>6.1 Aliados</h3>
+<div class="scroll"><table>
+  <tr><th>Entidad</th><th>Qué es</th><th>Papel en COLFLUX</th></tr>
+  <tr><td>PUJ (LECC)</td><td>Universidad ejecutora</td><td>Lidera los tres objetivos y la plataforma; mapa de suelos orgánicos; artículos de turberas y flujos</td></tr>
+  <tr><td>U. del Rosario</td><td>Universidad</td><td>Cocuy y Casanare; transporte de carbono; corresponsable de las actividades 2.3 y 2.4 del OE2</td></tr>
+  <tr><td>U. de Nariño</td><td>Universidad</td><td>Ventana de Putumayo; laboratorio de suelos; corresponsable de 2.1 y 2.2</td></tr>
+  <tr><td>IDEAM</td><td>Instituto de hidrología y meteorología; responsable del inventario de GEI</td><td><strong>Gobernanza de datos:</strong> validar que los datos cumplan el estándar nacional para poder oficializarlos en el inventario. Aporta protocolos y su torre de Amacayacu. Su convenio seguía sin formalizar en septiembre de 2026</td></tr>
+  <tr><td>Jardín Botánico de Bogotá</td><td>Entidad distrital</td><td>Ventana de Chingaza; estandarización de protocolos</td></tr>
+  <tr><td>CDA</td><td>Corporación ambiental de Guainía, Guaviare y Vaupés</td><td>Ventana de Inírida; apropiación social</td></tr>
+  <tr><td>Corredor del Jaguar</td><td>Organización civil de Guaviare</td><td>Que los campesinos tengan datos propios y capacidad de negociar frente a los mercados de bonos</td></tr>
+  <tr><td>Parques Nacionales</td><td>Autoridad de las áreas protegidas</td><td>No es aliado formal: otorga los avales de investigación (ver 6.3)</td></tr>
+  <tr><td>Asesores internacionales</td><td>U. de Exeter y U. de Leeds, Servicio Forestal de EE. UU. (programas Silvacarbon y SWAMP), Smithsonian</td><td>Turberas, torres, inventarios y experimentos de calentamiento</td></tr>
+</table></div>
+
+<h3>6.2 Gobernanza</h3>
+<ul>
+  <li><strong>Comité directivo</strong> (trimestral): un representante por aliado, lo preside el investigador principal, Juan Carlos Benavides. Aprueba modificaciones antes de llevarlas al OCAD (el órgano del SGR que aprueba proyectos).</li>
+  <li><strong>Comité técnico</strong> (mensual o bimensual): lo dirige la directora técnico-científica, Marian Cabrera. Van 8 sesiones, la última el 27 de noviembre de 2026.</li>
+  <li><strong>Comité científico:</strong> valida los datos y fija los hitos de TI.</li>
+  <li><strong>Supervisión externa:</strong> Minciencias (visita presencial en octubre de 2026), el DNP con su índice de gestión (el proyecto sacó 100 puntos en agosto) y los entes de control.</li>
+  <li><strong>Liderazgo del OE2:</strong> el profesor Mauricio González y la ingeniera Milena González, que coordina el día a día.</li>
+</ul>
+
+<h3>6.3 Parques Nacionales: condiciones que tocan la plataforma</h3>
+<p>Chingaza (aval del 6 de abril de 2026) y Amacayacu (30 de julio de 2026) tienen avales por 36 meses; el del Cocuy aparece "aprobado" en un acta y "en gestión" en otra. Las condiciones de los avales que nos afectan:</p>
+<ul>
+  <li>Los datos se entregan en la estructura que fije Parques (o en su herramienta SMART) y se cargan en su sistema de información <strong>a más tardar seis meses después de terminar</strong>. Es requisito para cerrar el aval.</li>
+  <li>El material audiovisual de las comunidades es solo para uso académico y de divulgación; usar imágenes de personas o lugares sagrados requiere autorización.</li>
+  <li>Los drones no están autorizados dentro de los parques sin permiso de la Aerocivil y de Parques.</li>
+  <li>No se encontró una prohibición explícita de publicar coordenadas, pero la solicitud de COLFLUX promete "confidencialidad, trazabilidad y acceso controlado". Hay que acordar qué resolución espacial se publica en el geoportal.</li>
+</ul>
+
+<!-- ───────────────────────── 7 ───────────────────────── -->
+<h2 id="s7">7. Cómo se mide el carbono</h2>
+<p>Cada método produce un tipo de dato distinto, y cada uno tiene (o tendrá) su plantilla en la plataforma.</p>
+<div class="scroll"><table>
+  <tr><th>Método</th><th>Qué mide y para qué</th><th>Cómo</th><th>Dato que produce</th></tr>
+  <tr><td><strong>Cámaras de flujo</strong></td><td>Cuánto CO₂ y CH₄ emite o captura el suelo en un punto. Base de los factores de emisión</td><td>Una campana sobre un anillo clavado en el suelo; un analizador portátil (LI-COR, Picarro, EGM) mide cómo sube la concentración durante 2 a 5 minutos. Cada dos meses, siempre con temperatura y humedad del suelo. El metano a veces se toma en viales y se analiza después en laboratorio</td><td>Una fila por medición: flujo, unidad, temperaturas, presión, humedad, nivel del agua. Hoy se mezclan unidades (µmol/m²/s, nmol/m²/s, g/m²/h)</td></tr>
+  <tr><td><strong>Torre Eddy Covariance</strong></td><td>El intercambio neto de todo el ecosistema, de forma continua, con ciclos diarios y estacionales</td><td>Sensores de viento y gases en una torre, 10 lecturas por segundo. Se procesan con EddyPro y se rellenan los huecos (REddyProc, aprendizaje automático)</td><td>Series de tiempo de alta frecuencia, agregadas cada 30 minutos. Sin telemetría en la mayoría: se descargan a mano</td></tr>
+  <tr><td><strong>Biomasa</strong></td><td>Carbono en la vegetación viva</td><td>Parcelas con el protocolo del Inventario Forestal Nacional: se mide el <strong>DAP</strong> (diámetro del tronco a 1,3 m) y la altura, y se estima la biomasa con <strong>ecuaciones alométricas</strong>. En páramo se cosecha 1 m² y se pesa</td><td>Inventario árbol por árbol (especie, condición, diámetros, alturas) o peso por parcela</td></tr>
+  <tr><td><strong>Materia orgánica muerta (MOM)</strong></td><td>Carbono en hojarasca y madera caída</td><td>Se cosecha un cuadrante, se pesa y se lleva una submuestra al laboratorio</td><td>Peso seco y contenido de carbono por subcompartimento</td></tr>
+  <tr><td><strong>Carbono orgánico del suelo (COS)</strong></td><td>Normalmente la reserva más grande</td><td>Núcleos de suelo con barreno, cortados por profundidad (en turba, hasta varios metros). En laboratorio: <strong>densidad aparente</strong> y % de carbono</td><td>Una fila por intervalo de profundidad. COS (t/ha) = densidad × %C × espesor</td></tr>
+  <tr><td><strong>Teledetección</strong></td><td>Dónde hay turberas y cuánto carbono tienen a escala regional</td><td>Radar (Sentinel-1, ALOS PALSAR) e imágenes ópticas en Google Earth Engine, clasificadas con Random Forest o IA. Meta de exactitud mayor al 80 %, a 10 m por píxel</td><td>Rásteres: mapas de suelos, carbono, actividad e incertidumbre (GeoTIFF)</td></tr>
+  <tr><td><strong>Otros</strong></td><td>Contexto y explicaciones</td><td>Drones LiDAR y multiespectrales; química del agua en ríos; datación de la turba con plomo-210 y carbono-14; isótopos; fotosíntesis; estaciones meteorológicas; aves con telemetría</td><td>Nubes de puntos, series de sensores, edades y tasas de acumulación</td></tr>
+</table></div>
+<p>Al combinar biomasa, suelo, MOM y flujos se obtiene el ciclo completo de carbono de un sitio. Al comparar sitios conservados con degradados salen los <strong>factores de emisión</strong>.</p>
+<p>Además del enfoque técnico, la actividad 1.3 tiene un enfoque <strong>participativo</strong>: las comunidades eligen sitios y variables, y el equipo científico mide en paralelo para encontrar puntos en común. De ahí salen el diccionario de lenguaje local y el ejercicio de fotos por Telegram.</p>
+
+<!-- ───────────────────────── 8 ───────────────────────── -->
+<h2 id="s8">8. El Objetivo 2 y el frente de IA</h2>
+<h3>8.1 Las cuatro actividades</h3>
+<div class="scroll"><table>
+  <tr><th>Actividad</th><th>Qué pide el Anexo 2</th><th>Responsables</th></tr>
+  <tr><td><strong>2.1 Base de datos</strong></td><td>Base con control de calidad (QA/QC), documento con metodología y código, dashboard y wiki. Módulos enlazados por ubicación: biomasa, raíces, vegetación, flujos de cámaras y torres, factores de emisión publicados y <strong>monitoreo comunitario</strong>. Fuentes existentes, nuevas (OE1) y externas (inventario del IDEAM, RENARE, base de factores del IPCC, BioTablero del Instituto Humboldt)</td><td>PUJ, IDEAM, UDENAR</td></tr>
+  <tr><td><strong>2.2 Prototipo</strong></td><td>App de IA generativa que responde "fundamentada en los datos almacenados", bot de WhatsApp para comunidades rurales e indígenas, descargas en CSV, JSON y GeoTIFF, <strong>niveles de acceso</strong>, API REST, principios FAIR. Validación con usuarios y "ajuste fino" de los modelos</td><td>PUJ, IDEAM, UDENAR</td></tr>
+  <tr><td><strong>2.3 Plataforma interactiva</strong></td><td>La versión final con todos los canales: app de IA, WhatsApp, geoportal y dashboard "integrados con la IA generativa". Aquí aparecen los "profesionales de inteligencia artificial"</td><td>PUJ, IDEAM, U. del Rosario</td></tr>
+  <tr><td><strong>2.4 Instrumentos</strong></td><td>Un ceptómetro (sensor de luz para fotosíntesis) y una interfaz automática para los analizadores LI-7810 (MODBUS o MQTT), con un artículo</td><td>U. del Rosario, PUJ, IDEAM</td></tr>
+</table></div>
+
+<h3>8.2 Los perfiles de IA en el presupuesto</h3>
+<p>El presupuesto (Anexo 3) define los perfiles con un código TH.</p>
+<div class="scroll"><table>
+  <tr><th>Código</th><th>Nombre en el presupuesto</th><th>Función</th><th>Dedicación</th></tr>
+  <tr><td><strong>TH082</strong></td><td>Especialista desarrollo AI ("Ingeniero de Integración IA/API")</td><td>"Desarrollo acople base de datos con consulta AI y dashboard de consulta". Perfil: experto en sistemas de información e integración de bases de datos con consulta por IA</td><td>Media jornada, 24 meses</td></tr>
+  <tr><td>TH081</td><td>Líder desarrollo AI</td><td>"Liderar desarrollo plataforma AI" y "desarrollar la interface de AI", siguiendo los hitos del comité científico</td><td>Media jornada, 24 meses</td></tr>
+  <tr><td>TH019</td><td>Experto interface IA</td><td>Coordinar la estructura de la base de datos con la interfaz de IA generativa, "para mayor portabilidad y sostenibilidad". En la versión 2 de los perfiles: UX conversacional, bot de WhatsApp y pertinencia cultural</td><td>Media jornada, 30 meses</td></tr>
+  <tr><td>TH083</td><td>Desarrolladores de software</td><td>Codificación y acople con las bases de datos. En la versión 2 se divide en datos/ETL, backend/frontend y nube/DevOps</td><td>3 personas, 24 meses</td></tr>
+  <tr><td>ST001</td><td>Servicio de IA en la nube y mantenimiento</td><td>Rubro de servicios tecnológicos: nube, procesamiento de IA y "expertisias externas"</td><td>—</td></tr>
+</table></div>
+<div class="callout warn">
+  <p><strong>Por confirmar:</strong> el documento de perfiles versión 2 reformula el TH082 como "Arquitecto de software", y en otros documentos aparece como "Ingeniero de Integración IA/API". Tampoco está escrito qué perfil cubre cada integrante del frente de IA: por la descripción, el otro rol encaja con el TH081 (líder o coordinador de IA) o con el TH019 (UX conversacional). Saberlo define cómo se reparten los frentes.</p>
+</div>
+
+<h3>8.3 Las líneas de trabajo de IA frente a lo que pide el proyecto</h3>
+<div class="scroll"><table>
+  <tr><th>Línea de trabajo</th><th>A qué parte del proyecto responde</th></tr>
+  <tr><td>1. Integración con APIs de IA</td><td>2.2 y 2.3: la app de IA generativa; rubro ST001</td></tr>
+  <tr><td>2. Flujo RAG</td><td>"Respuestas fundamentadas en los datos almacenados" (2.2)</td></tr>
+  <tr><td>3. Embeddings y búsqueda híbrida con términos locales</td><td>Monitoreo comunitario (2.1) y enfoque participativo del OE1</td></tr>
+  <tr><td>4. Tool calling a mediciones, sitios y variables</td><td>Geoportal y dashboard "integrados con la IA" (2.3)</td></tr>
+  <tr><td>5. Contexto e historial</td><td>Bot y app (2.2); "aprendizaje continuo" a partir de las consultas</td></tr>
+  <tr><td>6. Latencia, tokens y trazas</td><td>Riesgo que el Anexo 2 ya identifica: "desempeño del motor de IA"</td></tr>
+  <tr><td>7. Documentación y lineamientos éticos</td><td>Wiki (2.1) y el vacío del Anexo 2, que no habla de datos personales ni de IA</td></tr>
+</table></div>
+<p>En el plan de trabajo del OE2 también aparecen asignadas al frente de IA la seguridad inicial (2.2.8), el prototipo de IA v0 (2.2.9, enero a julio de 2027), el bot de WhatsApp v0 (2.2.10, marzo a septiembre de 2027) y dos subactividades de hardware (2.4.3 y 2.4.4, la interfaz del LI-7810) que no encajan con el perfil de IA y hay que aclarar.</p>
+
+<h3>8.4 Lo que existe hoy</h3>
+<ul>
+  <li><strong>colflux.com</strong>, prototipo v1.0 presentado entre septiembre y octubre de 2026: carga de datos, geoportal, dashboards por metodología, wiki y asistente de IA. Corre en una sola máquina de AWS Lightsail; hay una propuesta para separarla en dos.</li>
+  <li><strong>Dos bases PostgreSQL:</strong> una con PostGIS para mediciones y sitios, y otra con pgvector para entrevistas, textos y observaciones comunitarias.</li>
+  <li><strong>El ejemplo que más muestra el equipo:</strong> el diccionario de lenguaje local. Si alguien dice "huele a huevo podrido", el asistente lo traduce a un concepto medible (metano) y muestra las mediciones del sitio.</li>
+  <li><strong>Bot de Telegram:</strong> un ejercicio de percepción ambiental con fotos en cuatro grupos (Guatavita, Nevados y dos en Chingaza): 31 preguntas por foto, por texto o nota de voz, con ubicación voluntaria. Busca comparar la percepción de las personas con los datos y con la IA.</li>
+  <li><strong>Requisitos</strong> (documento de funcionalidades del 7 de septiembre de 2026): 58 funcionalidades en 12 módulos. Las de IA: chatbot de WhatsApp en lenguaje local que además extrae métricas de las conversaciones (F54, con una alerta pendiente de consentimiento), ingesta multiformato con OCR y procesamiento de lenguaje (F55), recomendación de contenidos (F56) e IA embebida en el geoportal (F08).</li>
+</ul>
+<p>El detalle técnico está en el primer documento de exploración (Anexo 1).</p>
+
+<!-- ───────────────────────── 9 ───────────────────────── -->
+<h2 id="s9">9. Los datos: qué, de dónde y en qué estado</h2>
+<p>La meta del OE2 es reunir en un solo lugar toda la información de carbono de páramos y humedales de Colombia. Los datos llegan por cuatro caminos:</p>
+
+<div class="cards">
+  <div class="card"><h4>1. Históricos del laboratorio</h4><p>Proyectos anteriores de la PUJ: Ecopetrol, IDEAM, SWAMP, Amazonas, Chemonics. Son los que se están cargando hoy.</p></div>
+  <div class="card"><h4>2. Nuevos del OE1</h4><p>Lo que miden los aliados en las ventanas desde agosto de 2026. Todavía no han llegado a la plataforma.</p></div>
+  <div class="card"><h4>3. Información secundaria</h4><p>Datos extraídos de artículos y tesis publicados sobre Colombia (revisión de literatura).</p></div>
+  <div class="card"><h4>4. Externos</h4><p>Registros públicos (RENARE), capas del IDEAM y el IGAC, y bases nacionales e internacionales.</p></div>
+</div>
+
+<h3>9.1 Datos históricos del laboratorio</h3>
+<div class="scroll"><table>
+  <tr><th>Fuente</th><th>Qué es</th><th>Métodos</th><th>Tamaño aproximado</th><th>Estado y problemas</th></tr>
+  <tr><td><strong>Ecopetrol</strong> (PUJ, 2022–2024)</td><td>Siete ecosistemas en los Andes (Cocuy, Guanentá, Yariguíes) y la Orinoquía (Puerto López, Puerto Gaitán)</td><td>Cámaras (CO₂, CH₄, N₂O), COS, biomasa árbol por árbol</td><td>1.562 flujos de CO₂, 480 de CH₄, 717 filas de COS, 2.226 árboles</td><td><span class="tag warn">en revisión</span> El analizador aparece escrito de 11 formas; unidades mezcladas; hay dos versiones de biomasa ("nuevo" y "viejo"); no hay MOM</td></tr>
+  <tr><td><strong>IDEAM</strong> (2013–2021)</td><td>Humedales de alta montaña en los PNN Chingaza y Los Nevados</td><td>Cámaras, COS, biomasa herbácea, MOM</td><td>3.296 flujos de CO₂, 951 de CH₄, 1.795 filas de COS</td><td><span class="tag warn">en proceso</span> <strong>Los flujos de metano están vacíos</strong>: se midieron con viales y hay que calcularlos. Valores imposibles (porcentaje de carbono de 351). COS y biomasa ya tienen versión en plantilla</td></tr>
+  <tr><td><strong>SWAMP</strong> (PUJ, 2021–2025)</td><td>Una turbera de alta montaña drenada por una zanja en Guatavita (Cundinamarca)</td><td>Cámaras</td><td>1.653 flujos de CO₂, 1.162 de CH₄, 76 parcelas</td><td><span class="tag ok">cargado, falta validar</span> Los metadatos más completos. Unidades mezcladas (incluso <code>nomol</code> por nmol)</td></tr>
+  <tr><td><strong>Amazonas</strong> (PUJ y una tesis, 2021–2024)</td><td>Turberas de la Amazonía y la Orinoquía</td><td>COS profundo, cámaras, biomasa</td><td>2.713 filas de COS, 405 flujos, 383 árboles</td><td><span class="tag bad">no cargado</span> Datos crudos en varios formatos; una duda abierta en el cálculo del COS; un archivo mezcla datos del IDEAM</td></tr>
+  <tr><td><strong>Chemonics</strong> (operador de USAID)</td><td>Restauración en Cauca, Tolima y el Eje Cafetero</td><td>Cámaras, COS, biomasa agregada</td><td>335 flujos, 275 filas de COS</td><td><span class="tag bad">no cargado</span> Sin coordenadas; trae una columna con nombres de propietarios (dato personal)</td></tr>
+</table></div>
+<div class="callout">
+  <p><strong>Un hallazgo útil:</strong> el Objetivo 1 ya tiene una base <strong>armonizada</strong> de flujos para sus artículos: 4.439 flujos de CO₂ y 1.800 de CH₄ de Ecopetrol, IDEAM y los dos proyectos SWAMP, con las unidades unificadas, una marca de control de calidad por medición y <strong>el metano del IDEAM ya calculado</strong>. Es más limpia que los archivos del OE2. Vale la pena preguntar si la plataforma debería cargar desde ahí.</p>
+</div>
+
+<h3>9.2 Información secundaria</h3>
+<p>Es una <strong>revisión sistemática de literatura</strong>: unos 126 artículos en PDF repartidos entre cinco personas, de los que se extrajeron los datos a una matriz de 239 filas con el mismo esquema de la plantilla (bibliografía, ubicación, cobertura, compartimentos). Hay un catálogo bibliográfico aparte de 53 documentos. Sirve para la sección de publicaciones y como referencia de rangos válidos. Tiene celdas combinadas, coordenadas en varios formatos y códigos sin documentar.</p>
+
+<h3>9.3 Externos: RENARE y capas geográficas</h3>
+<ul>
+  <li><strong>RENARE</strong> es el registro nacional de iniciativas de reducción de emisiones, del Ministerio de Ambiente. La base general tiene 372 iniciativas (proyectos forestales, REDD+, MDL); es un catálogo, no trae mediciones.</li>
+  <li>De los proyectos que publican soportes en EcoRegistry, el equipo eligió los conjuntos de prueba <strong>"fácil"</strong> (La Clara y Suebrá, unos 2.900 árboles) y <strong>"difícil"</strong> (Recuperación de suelos degradados, Finagro, unos 9.600 árboles con coordenadas escritas como texto en grados, minutos y segundos). Son plantaciones forestales, no páramos ni humedales: sirven para probar la carga de archivos externos.</li>
+  <li><strong>Capas base:</strong> coberturas, ecosistemas y bosque/no bosque del IDEAM, y cartografía 1:25.000 del IGAC.</li>
+</ul>
+
+<h3>9.4 Lo que va a llegar</h3>
+<div class="scroll"><table>
+  <tr><th>Origen</th><th>Qué traerá</th><th>¿Hay plantilla?</th></tr>
+  <tr><td>Torres Eddy Covariance (Inírida, Casanare, Amacayacu, Chingaza)</td><td>Series continuas de alta frecuencia; meses o años de datos</td><td><span class="tag bad">no</span> Hay plantilla de metadatos de la torre (58 campos), pero no de la serie de tiempo</td></tr>
+  <tr><td>Experimento de calentamiento (Chingaza)</td><td>Flujos de cámara y series de sensores de 24 parcelas</td><td><span class="tag warn">parcial</span></td></tr>
+  <tr><td>Transporte de carbono en ríos</td><td>Gases disueltos y química del agua, varias campañas al año</td><td><span class="tag bad">no</span></td></tr>
+  <tr><td>Ventanas locales (los aliados)</td><td>Biomasa, MOM, COS y flujos con los protocolos del IFN y AFOLU, cada aliado en su formato</td><td><span class="tag ok">sí</span>, pero cada formato es distinto: este es el reto del ETL</td></tr>
+  <tr><td>Datación de turba</td><td>Edades y tasas de acumulación</td><td><span class="tag bad">no</span></td></tr>
+  <tr><td>Sensores redox (préstamo del Smithsonian)</td><td>Series continuas en turberas de Inírida</td><td><span class="tag bad">no</span></td></tr>
+  <tr><td>Monitoreo comunitario</td><td>Fotos, audios, encuestas y relatos (hoy por Telegram)</td><td><span class="tag warn">a medias</span> Va a la base vectorial del asistente</td></tr>
+  <tr><td>Sensores de CO₂ de bajo costo</td><td>Hay una revisión de sensores con Arduino o ESP32; no dice para qué</td><td>—</td></tr>
+</table></div>
+
+<!-- ───────────────────────── 10 ───────────────────────── -->
+<h2 id="s10">10. Cómo viaja un dato del campo a la plataforma</h2>
+<div class="diagram"><pre class="mermaid">
+flowchart TD
+  A["1. Metadatos del sitio y la parcela<br/>formato de campo, vocabulario controlado"] --> B["2. Medición en campo<br/>formatos en papel o archivo del equipo"]
+  B --> C["3. Laboratorio y cálculo<br/>flujo, densidad, alometría"]
+  C --> D["4. Base de trabajo del laboratorio<br/>hoja ancha de 60 a 110 columnas"]
+  D --> E["5. Separación en metadatos + datos<br/>unidos por un código compuesto"]
+  E --> F["6. Plantilla de carga<br/>hojas Metadato, Dato, Diccionario"]
+  F --> G{"¿Viene en la plantilla?"}
+  G -- "sí" --> I["7. Importación"]
+  G -- "no" --> H["Mapeo de columnas<br/>hoy a mano; aquí entra la IA"]
+  H --> I
+  I --> J["8. Validación<br/>reglas, rangos y revisión del OE1"]
+  J --> K["Geoportal, dashboard,<br/>descargas y asistente"]
+</pre></div>
+<p class="caption">Figura 2. Recorrido de un dato según los formatos de campo, las plantillas y el mapeo de columnas.</p>
+<ul>
+  <li><strong>Metadatos:</strong> una parte se llena una vez por sitio (proyecto, región, disturbio, estado de conservación) y otra por parcela (coordenadas con su sistema EPSG, coberturas, microtopografía). Casi todo usa vocabulario controlado.</li>
+  <li><strong>El código compuesto</strong> une metadatos y datos, por ejemplo <code>PROYECTO_GAS_ECOSISTEMA_SITIO_…</code>. El importador lo descompone con expresiones regulares.</li>
+  <li><strong>El documento más útil para entender el modelo</strong> es el diccionario de datos de la plantilla de COS: relaciona cada campo con su <code>Entidad.atributo</code> en la plataforma.</li>
+  <li><strong>La validación</strong> combina reglas de calidad (el flujo no puede estar vacío, listas cerradas de disturbios), rangos por ecosistema (por ejemplo, flujo de CO₂ de cámara entre −45 y 70 µmol/m²/s) y la revisión del Objetivo 1.</li>
+  <li><strong>Lo que se pierde hoy:</strong> según el informe de homologación, muchas variables de contexto se cargan pero la plataforma las ignora (región, vereda, cobertura, estado), y otras no tienen campo (pH, volumen de la cámara, materia orgánica).</li>
+</ul>
+
+<!-- ───────────────────────── 11 ───────────────────────── -->
+<h2 id="s11">11. Para qué se usan los datos</h2>
+<div class="scroll"><table>
+  <tr><th>Quién</th><th>Para qué</th></tr>
+  <tr><td>IDEAM y política climática</td><td>Factores de emisión y datos de actividad para el inventario nacional, la NDC y los reportes internacionales. El IDEAM validaría los datos para oficializarlos</td></tr>
+  <tr><td>Parques Nacionales</td><td>Planes de manejo y prioridades de conservación; los datos se cargan en su sistema de información</td></tr>
+  <tr><td>Comunidades campesinas e indígenas</td><td>Datos propios, capacidad de negociar frente a intermediarios y mercados, defensa territorial y planeación. La devolución es con cartillas, talleres, documentales y la plataforma</td></tr>
+  <tr><td>Gestores territoriales y corporaciones</td><td>Planeación municipal y departamental</td></tr>
+  <tr><td>Academia</td><td>Artículos, libro, datos descargables y red de investigadores</td></tr>
+  <tr><td>Mercados de carbono</td><td>Las comunidades los pidieron, pero <strong>quedaron fuera del alcance</strong> de la plataforma. El mensaje oficial es que COLFLUX "no regula, no vende, no restringe: informa y fortalece capacidades". Por el riesgo de especulación se acordaron niveles de acceso</td></tr>
+</table></div>
+<p>Lo que esperan los usuarios, según los talleres de cocreación: respuestas específicas sobre su territorio, lenguaje claro, narración en voz, una versión sin internet y, como prioridad alta, <strong>el chatbot con IA y WhatsApp</strong>.</p>
+
+<!-- ───────────────────────── 12 ───────────────────────── -->
+<h2 id="s12">12. Cómo va el proyecto</h2>
+<h3>12.1 Línea de tiempo</h3>
+<div class="scroll"><table>
+  <tr><th>Fecha</th><th>Hito</th></tr>
+  <tr><td>10 oct. 2025</td><td>Inicio formal</td></tr>
+  <tr><td>Dic. 2025</td><td>Primeros comités; se acuerdan niveles de acceso diferenciados a los datos y se plantea la migración a servidores propios al final</td></tr>
+  <tr><td>Feb. 2026</td><td>Llega la mayoría del equipo técnico</td></tr>
+  <tr><td>Mar. 2026</td><td>Taller de protocolos con los aliados; primera modificación del proyecto (perfiles)</td></tr>
+  <tr><td>Abr.–may. 2026</td><td>Aval de Chingaza; visitas a territorio; taller de mayo con equipos territoriales, que dio origen al diccionario local; <strong>suspensión temporal de salidas</strong> por problemas de viajes y contratación</td></tr>
+  <tr><td>Jul. 2026</td><td>Avance reportado al DNP: OE1 6,8 %, OE2 9,4 %, OE3 4,2 %. Aval de Amacayacu</td></tr>
+  <tr><td>Ago. 2026</td><td>Arrancan las campañas de campo continuas; primera salida de transporte de carbono</td></tr>
+  <tr><td>Sep.–oct. 2026</td><td>Documento de funcionalidades; prototipo v1.0 y bot de Telegram; visita de supervisión de Minciencias</td></tr>
+  <tr><td>27 nov. 2026</td><td>8.º comité técnico: compromiso de hacer mesas de validación del prototipo con los aliados</td></tr>
+  <tr><td>Dic. 2026</td><td>Llega el frente de IA y diseño; salidas a La Chorrera, Casanare, Inírida y Pasto</td></tr>
+  <tr><td>2027</td><td>Prototipo de IA v0 y bot de WhatsApp v0 (según el plan); cinco salidas de transporte de carbono; campaña en esteros; artículos de la PUJ</td></tr>
+  <tr><td>Mayo 2028</td><td>Cierre técnico: plataforma en TRL 6</td></tr>
+</table></div>
+<div class="callout warn">
+  <p><strong>Tres cifras de avance que no cuadran:</strong> 18 % al mes 5, 1,17 % avalado por la supervisión en el mismo mes y 12 % al mes 7. Parecen medir cosas distintas. Además, varias tareas del plan del OE2 terminan en diciembre de 2028 o enero de 2029, después del cierre técnico.</p>
+</div>
+
+<h3>12.2 Riesgos que discuten los comités</h3>
+<ul>
+  <li><strong>Contratación lenta:</strong> comités nuevos en la PUJ; un contrato tarda unos 40 días y una modificación de 3 a 4 meses. Los perfiles del OE2 han sido difíciles de cubrir.</li>
+  <li><strong>Convenios sin firmar</strong> por la Ley de Garantías, incluido el del IDEAM.</li>
+  <li><strong>Logística de campo:</strong> anticipos, operadores locales que no facturan, compras con anticipos altos.</li>
+  <li><strong>Datos sensibles:</strong> especulación con bonos de carbono, choque entre datos abiertos y el pedido de Nariño de poner todo detrás de un inicio de sesión, y consentimiento para extraer datos de los chats.</li>
+  <li><strong>Sostenibilidad de la plataforma después de 2028:</strong> quién paga la nube; se estimaron hasta 40 TB.</li>
+  <li><strong>Productos:</strong> la supervisión espera artículos publicados, no solo sometidos.</li>
+</ul>
+
+<!-- ───────────────────────── 13 ───────────────────────── -->
+<h2 id="s13">13. Qué implica para el frente de IA</h2>
+<p>Son conclusiones propias, para discutir con William y con el equipo.</p>
+<ol>
+  <li><strong>El ETL es el cuello de botella de todo el proyecto.</strong> Cada aliado mide con protocolos parecidos pero entrega en su propio formato, y casi nada ha llegado todavía. Un mapeo asistido por IA, con aprobación humana, tiene un impacto directo sobre el producto principal. Los conjuntos de RENARE sirven de prueba, pero el caso real son las bases de los aliados.</li>
+  <li><strong>Normalizar antes de mapear.</strong> Los problemas que se repiten en todas las fuentes son mecánicos: unidades mezcladas, vocabularios escritos de varias formas, espacios sobrantes, profundidades como texto, coordenadas en grados, minutos y segundos. Mucho se resuelve con reglas; la IA aporta en lo ambiguo.</li>
+  <li><strong>El asistente debe conocer unidades y calidad.</strong> Si mezcla µmol/m²/s con g/m²/h, o promedia valores marcados como atípicos, responde mal con mucha seguridad. Las marcas de calidad del Objetivo 1 y los rangos por ecosistema pueden ir como contexto de las herramientas.</li>
+  <li><strong>Los datos personales aparecen en los archivos fuente</strong> (correos de responsables, nombres de propietarios). El ETL y el asistente no deberían indexarlos.</li>
+  <li><strong>Las ubicaciones son sensibles por varias razones a la vez:</strong> las condiciones de Parques, los resguardos indígenas, la especulación con bonos y la privacidad de quien reporta. Esto refuerza el hallazgo de que hoy se exponen las coordenadas de los archivos subidos.</li>
+  <li><strong>Las series de tiempo de las torres son otro tipo de dato:</strong> alto volumen, sin plantilla. El asistente tendrá que consultar agregados (diarios o mensuales), no filas crudas.</li>
+  <li><strong>El IDEAM como validador da un criterio claro de calidad:</strong> si los datos van a terminar en el inventario nacional, la trazabilidad (de dónde sale cada valor, quién lo validó) no es opcional. Eso aplica también a las respuestas del asistente: citar la fuente.</li>
+  <li><strong>El monitoreo comunitario es lo que más valoran las comunidades</strong> y lo que el Anexo 2 compromete (WhatsApp, lenguaje local, voz). Los lineamientos éticos son prerrequisito, no un anexo: consentimiento, uso de la voz y la ubicación, y qué sale hacia APIs externas.</li>
+</ol>
+
+<!-- ───────────────────────── 14 ───────────────────────── -->
+<h2 id="s14">14. Preguntas candidatas</h2>
+<p>No están en el cuestionario del 7 de diciembre. Son para decidir cuáles se hacen y a quién.</p>
+<h3>Rol y alcance</h3>
+<ol>
+  <li>¿Qué código de perfil tiene William (TH081, TH019 u otro) y cómo se reparten las funciones entre los dos?</li>
+  <li>El documento de perfiles versión 2 llama al TH082 "Arquitecto de software". ¿Cuál es la descripción vigente?</li>
+  <li>¿Las subactividades 2.4.3 y 2.4.4 (interfaz del LI-7810 y hardware) son parte de nuestro alcance?</li>
+  <li>¿Telegram se acepta como cumplimiento del compromiso de WhatsApp, o hay que migrar antes del cierre?</li>
+</ol>
+<h3>Datos</h3>
+<ol start="5">
+  <li>¿La plataforma debería cargar los flujos desde las bases armonizadas del Objetivo 1, que ya traen unidades unificadas, control de calidad y el metano del IDEAM?</li>
+  <li>¿Cuál es la versión vigente de los archivos duplicados (Ecopetrol "nuevo" y "viejo"; IDEAM en dos carpetas)?</li>
+  <li>¿Cuándo empiezan a llegar los datos de los aliados y en qué formato? ¿Hay una fecha acordada?</li>
+  <li>¿Qué formato se prevé para las series de las torres y los sensores? ¿Se guardan crudas o agregadas?</li>
+  <li>¿Cuál es el procedimiento concreto para que el IDEAM "oficialice" los datos? ¿Qué estándar exige?</li>
+</ol>
+<h3>Parques, comunidades y acceso</h3>
+<ol start="10">
+  <li>¿Qué resolución espacial se puede publicar para sitios dentro de parques y resguardos?</li>
+  <li>¿Se va a usar SMART o la estructura de Parques? ¿Quién hace esa entrega al cierre?</li>
+  <li>¿Cuál es la matriz definitiva de niveles de acceso (público, investigador acreditado, entidad)?</li>
+</ol>
+<h3>Proyecto</h3>
+<ol start="13">
+  <li>¿Cuál es la cifra oficial de avance del OE2 y qué hitos de TI fijó el comité científico?</li>
+  <li>¿Quién certifica el TRL 6 y con qué evidencia?</li>
+  <li>¿Hay una decisión sobre dónde vive la plataforma después de 2028 (PUJ o IDEAM) y quién paga la nube?</li>
+</ol>
+
+<!-- ───────────────────────── 15 ───────────────────────── -->
+<h2 id="s15">15. Glosario</h2>
+<dl class="gloss">
+  <dt>AFOLU</dt><dd>Sector del inventario de GEI que cubre agricultura, bosques y otros usos de la tierra. El IDEAM tiene un protocolo AFOLU para alta montaña.</dd>
+  <dt>Alometría</dt><dd>Ecuación que estima la biomasa de una planta a partir de medidas fáciles, como el diámetro y la altura, sin cortarla.</dd>
+  <dt>Biomasa aérea y subterránea</dt><dd>Masa seca de las plantas sobre el suelo y en las raíces. Cerca de la mitad es carbono.</dd>
+  <dt>Cámara de flujo</dt><dd>Campana sobre un anillo en el suelo; se mide cuánto sube la concentración de gas en unos minutos.</dd>
+  <dt>CO₂ equivalente</dt><dd>Unidad que expresa cualquier GEI como la cantidad de CO₂ que calentaría lo mismo.</dd>
+  <dt>COS</dt><dd>Carbono orgánico del suelo. Casi siempre la reserva más grande.</dd>
+  <dt>DAP y CAP</dt><dd>Diámetro y circunferencia del tronco a 1,3 m de altura. DAP = CAP / π.</dd>
+  <dt>Densidad aparente</dt><dd>Peso del suelo seco por volumen (g/cm³). Convierte el porcentaje de carbono en toneladas por hectárea.</dd>
+  <dt>Eddy Covariance</dt><dd>Técnica de las torres: calcula el flujo de todo el ecosistema a partir del viento vertical y la concentración de gas, medidos 10 veces por segundo.</dd>
+  <dt>Factor de emisión</dt><dd>Cuánto emite o captura una hectárea de un ecosistema por año, según su estado.</dd>
+  <dt>Datos de actividad</dt><dd>Cuántas hectáreas cambian de estado. Multiplicados por el factor de emisión dan las emisiones.</dd>
+  <dt>FAIR</dt><dd>Principios de datos que se pueden encontrar, son accesibles, interoperables y reutilizables.</dd>
+  <dt>Flujo</dt><dd>Intercambio de gas por área y tiempo. Positivo es emisión; negativo, captura.</dd>
+  <dt>GEI</dt><dd>Gases de efecto invernadero: CO₂, CH₄ y N₂O.</dd>
+  <dt>IFN</dt><dd>Inventario Forestal Nacional del IDEAM: red de parcelas con un protocolo estándar que COLFLUX adapta.</dd>
+  <dt>Inventario nacional de GEI</dt><dd>Contabilidad oficial de emisiones de Colombia, a cargo del IDEAM.</dd>
+  <dt>Metadato</dt><dd>En COLFLUX, la descripción del sitio y la parcela (dónde, qué ecosistema, qué estado, qué diseño) que acompaña a cada medición.</dd>
+  <dt>MOM o necromasa</dt><dd>Materia orgánica muerta: hojarasca y madera caída.</dd>
+  <dt>MRV</dt><dd>Medición, reporte y verificación. Es lo que da credibilidad a un dato de emisiones o a un crédito de carbono.</dd>
+  <dt>NDC</dt><dd>Contribución Nacionalmente Determinada: el compromiso climático de Colombia ante el Acuerdo de París.</dd>
+  <dt>Nivel freático</dt><dd>Profundidad del agua en el suelo. En las turberas define si se emite CO₂ o metano.</dd>
+  <dt>PAR</dt><dd>Luz que usan las plantas para la fotosíntesis (400 a 700 nm). La mide el ceptómetro.</dd>
+  <dt>REDD+</dt><dd>Mecanismo que paga por evitar la deforestación. Hoy no incluye páramos ni humedales.</dd>
+  <dt>RENARE</dt><dd>Registro nacional de iniciativas de reducción de emisiones, del Ministerio de Ambiente.</dd>
+  <dt>Sumidero / fuente</dt><dd>Ecosistema que captura más carbono del que emite, o al revés.</dd>
+  <dt>TRL</dt><dd>Escala de madurez tecnológica de 1 a 9. COLFLUX debe pasar de TRL 2 (idea) a TRL 6 (prototipo en entorno real).</dd>
+  <dt>Turbera</dt><dd>Ecosistema con suelo de turba, formado por restos vegetales acumulados durante miles de años.</dd>
+  <dt>Ventana</dt><dd>Sitio piloto local donde se concentra el trabajo de campo.</dd>
+</dl>
+
+<!-- ───────────────────────── 16 ───────────────────────── -->
+<h2 id="s16">16. Fuentes</h2>
+<ul>
+  <li>Anexo 2, documento técnico del proyecto, versión 7 del 10 de marzo de 2025.</li>
+  <li>Anexo 3, presupuesto del proyecto (febrero de 2025), hoja de talento humano, y documento de perfiles de tecnología versión 2.</li>
+  <li>Plan de trabajo del Objetivo 2, versión actualizada de marzo de 2026.</li>
+  <li>Carpeta de datos del Objetivo 2: proyectos, metadatos, plantillas de carga, informe de homologación, informe de EcoRegistry, base de RENARE (julio de 2026) y documentos de calidad de datos.</li>
+  <li>Bases del Objetivo 1: matriz de información secundaria, bases armonizadas de flujos y planes de artículos.</li>
+  <li>Actas y presentaciones de los comités técnico (1.º a 8.º) y directivo (1.º a 4.º), entre noviembre de 2025 y noviembre de 2026.</li>
+  <li>Avales de investigación de los PNN Chingaza y Amacayacu, y documentos del PNN El Cocuy.</li>
+  <li>Documento de funcionalidades de la plataforma (7 de septiembre de 2026), presentación del prototipo, análisis de nube e instructivo del bot de Telegram.</li>
+  <li>Reuniones del 1 y el 2 de diciembre de 2026 con el equipo del Objetivo 2.</li>
+</ul>
+
+</main>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script>
+  (function () {
+    var root = document.documentElement.getAttribute('data-theme');
+    var dark = root === 'dark' || (root !== 'light' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    mermaid.initialize({ startOnLoad: true, theme: dark ? 'dark' : 'neutral', securityLevel: 'strict',
+                         flowchart: { htmlLabels: true, curve: 'basis' } });
+  })();
+</script>
+</body>
+</html>

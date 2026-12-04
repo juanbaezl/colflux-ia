@@ -1,0 +1,21 @@
+# Estado de la interfaz de Obsidian (cambia constantemente, genera conflictos)
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/workspaces.json
+
+# Papelera de Obsidian
+.trash/
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Graphify: la caché es local; graph.json y GRAPH_REPORT.md sí se versionan
+graphify-out/cache/
+.claude/settings.local.json
+graphify-out/graph.html
+graphify-out/.graphify_build_state.json
+graphify-out/.graphify_partition_cache.json
+graphify-out/.graphify_labels.pending.json
+graphify-out/.graphify_python

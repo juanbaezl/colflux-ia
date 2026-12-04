@@ -1,0 +1,5 @@
+# Lo que graphify no debe meter en el grafo
+.obsidian/
+.trash/
+.claude/
+graphify-out/

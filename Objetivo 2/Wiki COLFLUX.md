@@ -1,0 +1,40 @@
+---
+tipo: producto
+estado: rediseño previsto
+---
+# Wiki COLFLUX
+
+Hay dos "wikis" y conviene no confundirlas.
+
+## 1. Wiki del equipo (`context`)
+
+- Publicada en [colflux.github.io/context](https://colflux.github.io/context/). Repositorio: [`colflux/context`](https://github.com/colflux/context), hecho con MkDocs Material.
+- Es la documentación interna del Objetivo 2. Tiene 123 páginas, y está pensada **también como contexto para trabajar con IA**.
+- **Secciones:**
+  - arquitectura: repositorios, C4, Git, desarrollo local, modelos de datos, plantillas y calidad de datos;
+  - requisitos: el catálogo F01–F63;
+  - roadmap;
+  - conocimiento: cómo se mide el carbono, EddyPro/ReddyProc, el estándar BADM, cobertura, disturbio, ecosistema y unidad de muestreo;
+  - FAQ de interpretación de datos;
+  - guías;
+  - marca, que incluye un *prompt* de identidad visual para la IA;
+  - social: los 14 territorios y los encuentros.
+- La enlaza el menú "Wiki" de colflux.com.
+- ⚠️ Partes están desactualizadas. Por ejemplo, dice que `ia-functions` no está desplegado en producción, y sí lo está. La revisión de funcionalidades es de octubre de 2026.
+
+Lo que Juan sacó de esta wiki está en [[Arquitectura y repositorios]], [[Motor de IA (ia-functions)]], [[Catálogo de funcionalidades y roadmap]] y [[Carga de datos y plantillas]].
+
+## 2. Wiki para el usuario final
+
+- El inventario de la wiki menciona un repo `colflux/wiki` para el usuario final, con los datos del proyecto, la explicación de los flujos de carbono y guías de uso. Pero **ese repo no aparece** en la organización (2 de diciembre de 2026).
+- Está pendiente decidir de dónde saca su contenido la sección Wiki del frontend.
+
+## Rediseño
+
+[[Paola Lozano]] y [[Fabio Rodríguez]] lo van a hacer. El catálogo prevé un glosario no técnico (F24) y una wiki colaborativa con historial (F25).
+
+## Para el asistente
+
+La wiki es una **fuente natural para el RAG** del [[Asistente IA y bot]]: el glosario, las FAQ y el "cómo se mide el carbono".
+
+Relacionado: [[Objetivo 2]]

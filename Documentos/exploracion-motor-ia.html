@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagnóstico motor IA</title>
+<style>
+  :root {
+    --bg: #fbfaf7; --surface: #ffffff; --ink: #1d2320; --muted: #5b6660;
+    --line: #dfe3dc; --accent: #1f6f4a; --accent-soft: #e6f2ea;
+    --warn: #8a5a00; --warn-soft: #fff4dc; --bad: #9b2c2c; --bad-soft: #fde8e8;
+    --ok: #1f6f4a; --code: #f1f3ef;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #141816; --surface: #1b201d; --ink: #e6ebe7; --muted: #9aa69f;
+      --line: #2e3631; --accent: #6cc795; --accent-soft: #1e3427;
+      --warn: #f0b34a; --warn-soft: #3a2e14; --bad: #f08a8a; --bad-soft: #3b1f1f;
+      --ok: #6cc795; --code: #232a26;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #141816; --surface: #1b201d; --ink: #e6ebe7; --muted: #9aa69f;
+    --line: #2e3631; --accent: #6cc795; --accent-soft: #1e3427;
+    --warn: #f0b34a; --warn-soft: #3a2e14; --bad: #f08a8a; --bad-soft: #3b1f1f;
+    --ok: #6cc795; --code: #232a26;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 32px 16px 80px; }
+  header.doc { border-bottom: 2px solid var(--accent); padding-bottom: 20px; margin-bottom: 28px; }
+  header.doc .kicker { color: var(--accent); font-weight: 600; letter-spacing: .04em; text-transform: uppercase; font-size: 13px; }
+  h1 { font-size: 30px; line-height: 1.2; margin: 6px 0 12px; }
+  h2 { font-size: 22px; margin: 44px 0 12px; padding-top: 8px; border-top: 1px solid var(--line); }
+  h3 { font-size: 18px; margin: 28px 0 8px; }
+  p, li { max-width: 72ch; }
+  .meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px 24px;
+          font-size: 14px; color: var(--muted); }
+  .meta b { color: var(--ink); font-weight: 600; }
+  nav.toc { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 20px; font-size: 15px; }
+  nav.toc ol { margin: 6px 0; padding-left: 20px; columns: 2; column-gap: 32px; }
+  nav.toc a { color: var(--ink); text-decoration: none; }
+  nav.toc a:hover { color: var(--accent); }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 20px; font-size: 14.5px; background: var(--surface); }
+  th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--accent-soft); font-weight: 600; }
+  .scroll { overflow-x: auto; }
+  code { background: var(--code); padding: 1px 5px; border-radius: 4px; font-size: .9em; overflow-wrap: anywhere; }
+  .callout { border-left: 4px solid var(--accent); background: var(--accent-soft); padding: 12px 16px; border-radius: 6px; margin: 16px 0; }
+  .callout.warn { border-color: var(--warn); background: var(--warn-soft); }
+  .callout.bad { border-color: var(--bad); background: var(--bad-soft); }
+  .callout p { margin: 4px 0; }
+  .diagram { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin: 14px 0 6px; overflow-x: auto; }
+  .diagram .mermaid { display: flex; justify-content: center; }
+  .caption { font-size: 13px; color: var(--muted); margin: 0 0 18px; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; white-space: nowrap; }
+  .tag.ok { background: var(--accent-soft); color: var(--ok); }
+  .tag.warn { background: var(--warn-soft); color: var(--warn); }
+  .tag.bad { background: var(--bad-soft); color: var(--bad); }
+  .prop { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 4px 20px 12px; margin: 16px 0; }
+  .prop h3 { margin-top: 16px; }
+  .prop dl { display: grid; grid-template-columns: 150px 1fr; gap: 6px 16px; margin: 8px 0; font-size: 15px; }
+  .prop dt { font-weight: 600; color: var(--muted); }
+  .prop dd { margin: 0; }
+  @media (max-width: 640px) {
+    nav.toc ol { columns: 1; }
+    .prop dl { grid-template-columns: 1fr; }
+    .prop dt { margin-top: 6px; }
+    h1 { font-size: 25px; }
+  }
+  @media print {
+    body { background: #fff; color: #000; font-size: 11.5pt; }
+    main { max-width: none; padding: 0; }
+    nav.toc { break-after: page; }
+    h2 { break-before: page; border-top: none; }
+    .diagram, .prop, table { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+<header class="doc">
+  <div class="kicker">Anexo 1 · Proyecto COLFLUX · Objetivo 2</div>
+  <h1>Exploración y diagnóstico del motor de inteligencia artificial</h1>
+  <div class="meta">
+    <div><b>Actividad del proyecto:</b> 2.2 Prototipo de la plataforma (por confirmar)</div>
+    <div><b>Elaborado por:</b> Juan Baez, Ingeniero de Integración IA/API</div>
+    <div><b>Fecha:</b> 2 de diciembre de 2026</div>
+    <div><b>Versión:</b> 0.1.1 · borrador para revisar con el equipo</div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Contenido">
+  <strong>Contenido</strong>
+  <ol>
+    <li><a href="#s1">Introducción</a></li>
+    <li><a href="#s2">Metodología</a></li>
+    <li><a href="#s3">Lo que entiendo del proyecto</a></li>
+    <li><a href="#s4">Arquitectura actual</a></li>
+    <li><a href="#s5">Cómo responde una pregunta</a></li>
+    <li><a href="#s6">Orquestación actual de los modelos</a></li>
+    <li><a href="#s7">Diagnóstico</a></li>
+    <li><a href="#s8">Dudas abiertas</a></li>
+    <li><a href="#s9">Propuestas de cambio</a></li>
+    <li><a href="#s10">Conclusiones</a></li>
+    <li><a href="#s11">Fuentes</a></li>
+  </ol>
+</nav>
+
+<!-- ───────────────────────── 1 ───────────────────────── -->
+<h2 id="s1">1. Introducción</h2>
+<p>Este documento recoge la primera exploración del componente de inteligencia artificial de la plataforma COLFLUX: el asistente del chat web, el bot de Telegram y los servicios que los soportan. Se hizo durante las dos primeras semanas de trabajo del frente de IA, que el equipo definió como etapa de inducción.</p>
+<p>Tiene tres propósitos:</p>
+<ol>
+  <li>dejar por escrito <strong>cómo funciona hoy</strong> el motor de IA, con diagramas sacados del código y no de la documentación, que en varios puntos está desactualizada;</li>
+  <li>listar las <strong>dudas</strong> que quedan, para resolverlas con el equipo;</li>
+  <li>proponer <strong>cambios que no rompan lo que existe</strong>: se mantienen las variables de entorno, los endpoints, los nombres de las herramientas y las tablas actuales.</li>
+</ol>
+
+<!-- ───────────────────────── 2 ───────────────────────── -->
+<h2 id="s2">2. Metodología</h2>
+<ul>
+  <li><strong>Lectura del código</strong> de los repositorios <code>ia-functions</code> (rama <code>main</code>, commit <code>633e716</code> del 2 de diciembre de 2026), <code>backend</code> y <code>frontend</code> de la organización del proyecto en GitHub, incluidas las <em>specs</em> de cada funcionalidad.</li>
+  <li><strong>Revisión documental:</strong> el documento técnico del proyecto (Anexo 2), el plan de trabajo del Objetivo 2, los análisis de infraestructura de la carpeta compartida y la wiki del equipo.</li>
+  <li><strong>Reuniones:</strong> bienvenida y reunión semanal del Objetivo 2 (1 de diciembre) y revisión técnica de la plataforma (2 de diciembre).</li>
+  <li><strong>Pruebas de uso</strong> del asistente en la plataforma, como usuario registrado.</li>
+</ul>
+<p>Donde la documentación y el código no coinciden, este documento sigue el código.</p>
+
+<!-- ───────────────────────── 3 ───────────────────────── -->
+<h2 id="s3">3. Lo que entiendo del proyecto</h2>
+<ul>
+  <li><strong>COLFLUX</strong> es un proyecto del Sistema General de Regalías (BPIN 2024000100129) que ejecuta la Pontificia Universidad Javeriana entre 2025 y 2028. Cuantifica el carbono y los gases de efecto invernadero en ecosistemas no forestales (páramos, humedales, sabanas inundables y morichales) y busca que esa información sea abierta.</li>
+  <li><strong>El Objetivo 2</strong> construye la plataforma: geoportal, dashboard, wiki, carga de datos y asistente de IA. El compromiso es llevarla de <strong>TRL 2 a TRL 6</strong>, es decir, de una idea formulada a un prototipo validado en un entorno real.</li>
+  <li><strong>Lo que el documento técnico pide para la IA:</strong> IA generativa integrada al geoportal y al dashboard, un asistente conversacional por <strong>WhatsApp</strong> (API oficial de Meta, a través de un proveedor autorizado) y una IA que mejore de forma continua con las consultas de los territorios.</li>
+  <li><strong>El frente de IA</strong> cubre la integración con proveedores de IA, el RAG, los embeddings y la búsqueda híbrida, las herramientas de consulta, el contexto y el historial, el monitoreo de tokens y latencia, la documentación y los lineamientos éticos.</li>
+  <li><strong>Prioridades acordadas el 2 de diciembre:</strong>
+    <ol>
+      <li>revisar a fondo lo que existe antes de cambiar nada;</li>
+      <li>el ETL inteligente (que un archivo en otro formato quede en la plantilla correcta) lo lidera el equipo de desarrollo y datos, con nuestro apoyo;</li>
+      <li>documentar desarrollos y pruebas, porque el proyecto los exige.</li>
+    </ol>
+  </li>
+</ul>
+
+<!-- ───────────────────────── 4 ───────────────────────── -->
+<h2 id="s4">4. Arquitectura actual</h2>
+<p>Todo corre hoy en <strong>una sola máquina</strong> de AWS Lightsail (4 GB de RAM, 2 vCPU, 80 GB de disco), con nginx al frente y dos bases de datos PostgreSQL administradas. La memoria está al máximo y el disco se está quedando corto.</p>
+
+<div class="diagram"><pre class="mermaid">
+flowchart LR
+  subgraph Canales
+    WEB["Chat web<br/>(React)"]
+    TGU["Telegram<br/>@COLFLUXBOT"]
+  end
+  subgraph Servidor["Máquina Lightsail colflux-4gb"]
+    NGINX["nginx<br/>HTTPS"]
+    subgraph IAF["ia-functions (Docker Compose)"]
+      API["api · FastAPI<br/>/ia/chat, /ia/documentos"]
+      MCP["mcp-backend<br/>servidor MCP"]
+      TGS["telegram<br/>bot + Whisper small"]
+    end
+    BE["backend Django<br/>/api"]
+  end
+  subgraph Datos["Bases y archivos"]
+    DBIA[("COLFLUX-IA<br/>PostgreSQL 18 + pgvector")]
+    DB[("colflux-DB<br/>PostgreSQL 16 + PostGIS")]
+    S3[("Bucket Lightsail")]
+  end
+  subgraph Externos["Servicios externos"]
+    LLM["Cerebras → Groq<br/>gpt-oss-120b"]
+    GEM["Gemini Flash<br/>imágenes"]
+    WIKI["Wiki del equipo<br/>(MkDocs)"]
+  end
+  WEB --> NGINX --> API
+  NGINX --> BE
+  TGU <--> TGS
+  TGS -->|"POST /chat"| API
+  API --> MCP -->|HTTP| BE --> DB
+  API --> DBIA
+  API --> S3
+  API --> LLM
+  API --> GEM
+  API -.->|"sincroniza cada 24 h"| WIKI
+</pre></div>
+<p class="caption">Figura 1. Componentes en producción y cómo se conectan.</p>
+
+<table>
+  <tr><th>Pieza</th><th>Qué hace</th></tr>
+  <tr><td><code>api</code></td><td>El cerebro: recibe las preguntas, orquesta el modelo y las herramientas, gestiona la subida de archivos y los grupos de observación.</td></tr>
+  <tr><td><code>mcp-backend</code></td><td>Servidor MCP que traduce las herramientas de datos (sitios, mediciones, datos de campo) en llamadas a la API del backend Django. El núcleo nunca llama directamente al backend para consultar datos.</td></tr>
+  <tr><td><code>telegram</code></td><td>El bot de Telegram. Consulta Telegram de forma periódica (sin webhook), reenvía el texto al mismo <code>/chat</code> de la web y transcribe los audios de los grupos con Whisper.</td></tr>
+  <tr><td>COLFLUX-IA</td><td>Fragmentos indexados (wiki, diccionario, archivos), conversaciones, confirmaciones pendientes, mediciones dictadas por chat y observaciones de los grupos.</td></tr>
+  <tr><td>Proveedores</td><td>Cerebras es el principal; si se le acaba la cuota, el código pasa solo a Groq. Gemini revisa las imágenes. Hay adaptadores también para Anthropic y Ollama.</td></tr>
+</table>
+<p>El código sigue una <strong>arquitectura hexagonal</strong>: los puertos y la lógica están en <code>app/domain</code>, las implementaciones concretas en <code>app/adapters</code>, y un único archivo (<code>app/bootstrap/container.py</code>) decide qué implementación usar según las variables de entorno. Eso facilita mucho los cambios propuestos en la sección 9.</p>
+
+<!-- ───────────────────────── 5 ───────────────────────── -->
+<h2 id="s5">5. Cómo responde una pregunta</h2>
+<p>Las dos entradas (chat web y Telegram) terminan en el mismo servicio: <code>AgentOrchestrator.respond()</code>. Este es el recorrido completo, tal como está en el código:</p>
+
+<div class="diagram"><pre class="mermaid">
+flowchart TD
+  A(["Mensaje"]) --> W{"¿De dónde viene?"}
+  W -->|"Web: token + usuario"| C
+  W -->|"Telegram"| T1{"¿Texto?<br/>¿Menos de 20 msj/hora?"}
+  T1 -->|"No"| T2["Aviso fijo<br/>(solo texto / límite)"]
+  T1 -->|"Sí · usuario telegram-id, sin token"| C
+  C{"¿Escribió «confirmo»?"} -->|"Sí"| CF["Ejecuta la herramienta<br/>pendiente y guarda"]
+  C -->|"No"| H["Carga el historial<br/>6 turnos · 30 min · 6.000 caracteres"]
+  H --> F{"¿Saludo o<br/>«qué puedes hacer»?"}
+  F -->|"Sí"| FX["Respuesta fija<br/>sin llamar al modelo"]
+  F -->|"No"| R["Elige herramientas<br/>ToolRouter: las 3 más parecidas<br/>+ listar_sitios siempre<br/>+ observaciones si hay sesión<br/>+ exportables si pide Excel"]
+  R --> D["Diccionario anticipado<br/>si un término se parece ≥ 0,86<br/>o la pregunta lo nombra"]
+  D --> L["Llama al LLM<br/>FailoverProvider<br/>Cerebras → Groq"]
+  L --> Q{"¿Pidió herramientas?"}
+  Q -->|"Sí"| X["Ejecuta cada herramienta<br/>· consultas encadenadas<br/>· reglas del diccionario<br/>· filas del Excel aparte<br/>· propuesta por confirmar"]
+  X -->|"Vuelta 2 a 7:<br/>declara todas las herramientas"| L
+  Q -->|"No"| P["Posproceso por código<br/>quita markdown, tablas y citas<br/>agrega frase del diccionario<br/>ofrece Excel solo si hubo datos"]
+  P --> S["Guarda el turno"] --> OUT(["Respuesta + fuentes<br/>+ enlace al Excel"])
+</pre></div>
+<p class="caption">Figura 2. Flujo de una pregunta en <code>/chat</code> (agent_orchestrator.py, bot.py, tool_router.py).</p>
+
+<h3>Decisiones de diseño que vale la pena conservar</h3>
+<ul>
+  <li><strong>El código hace lo que el modelo hace mal.</strong> Quitar tablas y asteriscos, ofrecer el Excel, agregar la frase del diccionario o ejecutar la consulta encadenada: todo lo decide el código, porque el modelo no lo cumplía de forma confiable.</li>
+  <li><strong>El modelo nunca escribe sin confirmación.</strong> Las herramientas que guardan datos (por ejemplo, <code>registrar_medicion</code>) dejan una propuesta y solo se ejecutan cuando la persona escribe «confirmo».</li>
+  <li><strong>Las filas del Excel no pasan por el modelo.</strong> Se guardan aparte y el modelo solo sabe cuántas son, lo que ahorra miles de tokens.</li>
+  <li><strong>El enrutador de herramientas</strong> declara solo las tres más parecidas a la pregunta (usando el modelo de embeddings local). Así el costo fijo bajó de 2.314 a 941 tokens por llamada. Si algo falla, declara todas.</li>
+  <li><strong>Respuestas fijas</strong> para saludos y preguntas sobre el asistente: cero tokens.</li>
+</ul>
+
+<h3>Herramientas disponibles para el agente</h3>
+<div class="scroll"><table>
+  <tr><th>Herramienta</th><th>Dónde vive</th><th>Para qué</th></tr>
+  <tr><td><code>listar_sitios</code></td><td>MCP</td><td>Sitios con y sin mediciones, por lugar, nombre o coordenada</td></tr>
+  <tr><td><code>consultar_promedio</code>, <code>consultar_ultima_medicion</code>, <code>consultar_mediciones</code></td><td>MCP</td><td>Flujos, biomasa y COS; nunca promedian unidades distintas</td></tr>
+  <tr><td><code>consultar_datos_campo</code></td><td>MCP</td><td>Materia orgánica muerta y variables ambientales</td></tr>
+  <tr><td><code>buscar_documentos</code>, <code>buscar_diccionario</code></td><td>Local (RAG)</td><td>Búsqueda semántica en la wiki, los documentos y el diccionario de campo</td></tr>
+  <tr><td><code>consultar_archivos_subidos</code></td><td>Local</td><td>Archivos subidos desde el chat</td></tr>
+  <tr><td><code>registrar_medicion</code> → <code>guardar_medicion</code></td><td>Local</td><td>Mediciones dictadas, con confirmación; quedan en <code>mediciones_chat</code> como <code>pendiente_etl</code></td></tr>
+  <tr><td><code>consultar_mediciones_chat</code></td><td>Local</td><td>Consultar y exportar las mediciones dictadas</td></tr>
+  <tr><td><code>consultar_observaciones_grupo</code></td><td>Local</td><td>Fotos y descripciones de los grupos de Telegram (exige sesión)</td></tr>
+</table></div>
+
+<h3>RAG</h3>
+<ul>
+  <li><strong>Fuentes:</strong> la wiki completa (sincronizada cada 24 horas, solo lo que cambió), el diccionario de campo y los archivos subidos desde el chat.</li>
+  <li><strong>Almacenamiento:</strong> los fragmentos y sus vectores quedan guardados en <code>document_chunks</code> (PostgreSQL con pgvector). En cada pregunta solo se calcula el vector de la pregunta. La wiki no se vuelve a procesar entera: se descarga su índice, se compara con lo guardado y solo se recalculan las páginas que cambiaron. Como el contador de 24 horas vive en memoria, cada reinicio del servicio vuelve a descargar la wiki completa con la primera pregunta.</li>
+  <li><strong>Embeddings:</strong> <code>multilingual-e5</code> en producción, con fragmentos de unos 900 caracteres cortados por párrafo.</li>
+  <li><strong>Búsqueda:</strong> similitud de coseno sobre toda la tabla, sin índice vectorial ni búsqueda por texto combinada.</li>
+</ul>
+
+<!-- ───────────────────────── 6 ───────────────────────── -->
+<h2 id="s6">6. Orquestación actual de los modelos</h2>
+<div class="callout">
+  <p><strong>Hoy no hay varios agentes que se pasen tareas.</strong> Hay <strong>un solo agente conversacional</strong> con herramientas, y alrededor de él varias <strong>llamadas puntuales</strong> a un modelo, cada una con su propio prompt, para tareas concretas de la subida de archivos y de los grupos de observación. Este mapa muestra cuáles son y en qué momento se usan.</p>
+</div>
+
+<div class="diagram"><pre class="mermaid">
+flowchart LR
+  subgraph E1["Pregunta en el chat o en Telegram"]
+    AG["Agente conversacional<br/>AgentOrchestrator<br/>LLM con herramientas"]
+    TR["ToolRouter<br/>embeddings, sin LLM"]
+    RD["Reglas del diccionario<br/>código, sin LLM"]
+  end
+  subgraph E2["Subida de un archivo desde el chat"]
+    RDESC["Revisor de la descripción<br/>LLM"]
+    RCONT["Revisor del contenido<br/>LLM"]
+    RIMG["Revisor de imágenes<br/>Gemini"]
+    VAL["Validador de datos<br/>contra los campos del ETL<br/>LLM"]
+  end
+  subgraph E3["Grupos de observación en Telegram"]
+    OBS["Observador de fotos<br/>Gemini"]
+    DET["Descripción detallada<br/>Gemini, en segundo plano"]
+    FIL["Filtro de descripciones<br/>LLM"]
+    WHI["Transcriptor<br/>Whisper small, CPU"]
+  end
+  TR --> AG
+  AG --> RD
+  WHI --> FIL
+  OBS --> DET
+</pre></div>
+<p class="caption">Figura 3. Componentes que usan un modelo, agrupados por punto de entrada.</p>
+
+<div class="scroll"><table>
+  <tr><th>Componente</th><th>Modelo</th><th>Qué decide</th><th>Archivo</th></tr>
+  <tr><td>Agente conversacional</td><td>LLM principal con respaldo</td><td>Qué herramientas usar y cómo redactar la respuesta</td><td><code>agent_orchestrator.py</code></td></tr>
+  <tr><td>Revisor de la descripción</td><td>LLM principal</td><td>Si lo que la persona dice que va a subir tiene que ver con COLFLUX</td><td><code>carga_documentos.py</code></td></tr>
+  <tr><td>Revisor del contenido</td><td>LLM principal</td><td>Si el archivo coincide con la descripción y es del proyecto</td><td><code>carga_documentos.py</code></td></tr>
+  <tr><td>Validador de datos</td><td>LLM principal</td><td>Qué campos obligatorios del ETL le faltan a un archivo de datos</td><td><code>validacion_datos.py</code></td></tr>
+  <tr><td>Revisor de imágenes</td><td>Gemini</td><td>Si la imagen subida es del proyecto y qué se ve</td><td><code>gemini_vision.py</code></td></tr>
+  <tr><td>Observador de fotos</td><td>Gemini</td><td>Si la foto del grupo sirve y qué atributos del sitio se ven, antes de que la gente la describa</td><td><code>gemini_observador.py</code></td></tr>
+  <tr><td>Filtro de descripciones</td><td>LLM principal</td><td>Si un mensaje del grupo es una descripción y qué atributos menciona</td><td><code>filtro_descripciones.py</code></td></tr>
+  <tr><td>Transcriptor</td><td>Whisper <code>small</code>, int8, CPU</td><td>El texto de los audios, con un glosario de 258 términos (56 siempre en el contexto) y una segunda pasada cuando sale una palabra parecida a un término</td><td><code>transcriptor.py</code></td></tr>
+</table></div>
+
+<h3>6.1 Subida de un archivo desde el chat</h3>
+<div class="diagram"><pre class="mermaid">
+flowchart TD
+  U(["Persona con nivel reportador"]) --> P1["1 · Describe qué va a subir"]
+  P1 --> L1{"Revisor de la descripción<br/>¿es de COLFLUX?"}
+  L1 -->|"No"| NO1["Se detiene"]
+  L1 -->|"Sí"| P2["2 · Dice de dónde es<br/>coordenadas o municipio"]
+  P2 --> P3["3 · Elige el archivo<br/>máx. 25 MB · sin duplicados (sha256)"]
+  P3 --> K{"¿Qué tipo es?"}
+  K -->|"Imagen"| G["Revisor de imágenes (Gemini)<br/>+ GPS del EXIF"]
+  K -->|"PDF, Word, Excel, CSV"| TXT["Extrae el texto<br/>Excel grande: revisión automática de calidad"]
+  TXT --> L2{"Revisor del contenido<br/>¿coincide con la descripción?"}
+  L2 -->|"Datos"| V{"Validador<br/>¿tiene los campos del ETL?"}
+  V -->|"Faltan"| PEND["Pide lo que falta<br/>y la persona lo completa"]
+  V -->|"Completo"| SAVE
+  L2 -->|"Documento"| SAVE
+  G --> SAVE["Guarda en el bucket<br/>e indexa como texto consultable"]
+</pre></div>
+<p class="caption">Figura 4. Subida de archivos (routes.py y carga_documentos.py). Los datos quedan consultables como texto, <strong>no como mediciones</strong> de la plataforma.</p>
+
+<h3>6.2 Grupos de observación en Telegram</h3>
+<div class="diagram"><pre class="mermaid">
+flowchart TD
+  M(["Mensaje en un grupo activo"]) --> TY{"Tipo"}
+  TY -->|"Foto"| F1["Observador (Gemini)<br/>¿sirve? + atributos visibles"]
+  F1 --> F2["GPS del EXIF, si lo trae"]
+  F2 --> F3["Guarda en el bucket"]
+  F3 --> F4["Descripción detallada<br/>en segundo plano"]
+  TY -->|"Audio"| A1["Whisper small<br/>+ glosario + segunda pasada"]
+  A1 --> FIL
+  TY -->|"Texto"| FIL{"Filtro de descripciones<br/>¿es una descripción?"}
+  FIL -->|"Sí"| SAVE["Guarda con sus atributos"]
+  FIL -->|"No (saludos, coordinación)"| DROP["No se guarda"]
+  F4 --> PRIV["Cada persona describe la foto en privado<br/>preguntas del instrumento o descripción libre"]
+  PRIV --> SAVE
+  SAVE --> REV["El equipo revisa y corrige<br/>/transcripcion · /corregir<br/>se conserva la versión de Whisper"]
+</pre></div>
+<p class="caption">Figura 5. Grupos de observación (registro_grupos.py, api/grupos.py). Los audios se borran a los 5 días; la transcripción se queda.</p>
+
+<!-- ───────────────────────── 7 ───────────────────────── -->
+<h2 id="s7">7. Diagnóstico</h2>
+<h3>Lo que está bien hecho</h3>
+<ul>
+  <li>Arquitectura hexagonal limpia: cambiar de proveedor de modelo es cambiar una variable.</li>
+  <li>Integraciones por MCP: agregar una fuente de datos es agregar otro servidor.</li>
+  <li>Respaldo automático entre proveedores, con pausas inteligentes ante los límites de cuota.</li>
+  <li>Muchas decisiones tomadas con evidencia y documentadas en <em>specs</em>, con un ambiente de laboratorio separado.</li>
+  <li>Buen control del costo: enrutador de herramientas, respuestas fijas y filas fuera del modelo.</li>
+</ul>
+
+<h3>Lo que falta o hay que revisar</h3>
+<div class="scroll"><table>
+  <tr><th>Tema</th><th>Estado</th><th>Detalle</th></tr>
+  <tr><td>Respuestas fuera del tema</td><td><span class="tag bad">Falta</span></td><td>La regla de responder solo sobre COLFLUX está únicamente en el prompt. En las pruebas, el asistente respondió sobre la Segunda Guerra Mundial y escribió código en Python, gastando tokens.</td></tr>
+  <tr><td>Evaluación de calidad</td><td><span class="tag bad">Falta</span></td><td>Las pruebas son manuales, con un banco de preguntas que no está versionado ni documentado. No hay pruebas automáticas en ningún repositorio.</td></tr>
+  <tr><td>Métricas de tokens y latencia</td><td><span class="tag warn">Parcial</span></td><td>Hay trazas en el registro del contenedor, pero no hay métricas agregadas ni un tablero. Son la base de un informe periódico de desempeño y de las recomendaciones de la DTI.</td></tr>
+  <tr><td>Mapeo de columnas con IA (ETL)</td><td><span class="tag warn">Parcial</span></td><td>El backend y el frontend ya tienen su parte, pero las herramientas <code>proponer_mapeo_columnas</code> y <code>confirmar_mapeo_columnas</code> están solo en una rama de trabajo (<code>feature/test-vivi</code>), sin integrar a <code>main</code>.</td></tr>
+  <tr><td>Mediciones dictadas por chat</td><td><span class="tag warn">Parcial</span></td><td>Quedan en <code>pendiente_etl</code> y no llegan a la plataforma, porque el backend no tiene un endpoint de escritura con campo de origen.</td></tr>
+  <tr><td>Búsqueda</td><td><span class="tag warn">Parcial</span></td><td>No hay índice vectorial ni búsqueda híbrida: los embeddings no distinguen bien términos exactos como códigos de sitio o fórmulas.</td></tr>
+  <tr><td>Enrutador de herramientas</td><td><span class="tag warn">Parcial</span></td><td>Solo mira la última pregunta, no el historial. Un seguimiento como «¿y el promedio?» puede quedar mal enrutado.</td></tr>
+  <tr><td>Privacidad del historial</td><td><span class="tag bad">Revisar</span></td><td>La identidad del historial depende de un dato que envía el cliente. El detalle se compartió aparte con el equipo de desarrollo.</td></tr>
+  <tr><td>Archivos subidos</td><td><span class="tag bad">Revisar</span></td><td>Todo lo que se sube queda en una base de conocimiento compartida, junto con la ubicación desde donde se subió. Cualquier persona puede pedir la lista completa. Falta confirmar si es intencional (duda 7).</td></tr>
+  <tr><td>Retención de datos</td><td><span class="tag bad">Falta</span></td><td>Las conversaciones se guardan para siempre, con el texto completo, y las propuestas pendientes de «confirmo» no vencen. Solo los audios (5 días) y los Excel del chat (7 días) tienen plazo. La tabla <code>conversations</code> se crea pero no se usa.</td></tr>
+  <tr><td>Glosario de Whisper</td><td><span class="tag warn">Parcial</span></td><td>Whisper trabaja por ventanas de 30 segundos y, con la configuración actual, el glosario solo se le entrega en la primera. En un audio largo, el resto se transcribe sin el vocabulario de campo.</td></tr>
+  <tr><td>Infraestructura</td><td><span class="tag bad">Revisar</span></td><td>Una sola máquina saturada. El modelo de embeddings (más de 1 GB) se descarga en cada despliegue. Whisper corre en CPU con el modelo <code>small</code>.</td></tr>
+  <tr><td>WhatsApp</td><td><span class="tag bad">Falta</span></td><td>Lo pide el documento técnico y es lo que más valoran las comunidades; no existe todavía.</td></tr>
+  <tr><td>Consentimiento y Habeas Data</td><td><span class="tag bad">Falta</span></td><td>No hay un flujo de consentimiento para fotos, audios y ubicación en el bot ni en los grupos.</td></tr>
+</table></div>
+
+<!-- ───────────────────────── 8 ───────────────────────── -->
+<h2 id="s8">8. Dudas abiertas</h2>
+<ol>
+  <li><strong>Modelo local o por API:</strong> la decisión depende de lineamientos institucionales. ¿Qué criterios pesan (costo, privacidad de los datos, capacidad), para preparar las métricas que la sustenten?</li>
+  <li><strong>DTI:</strong> ¿qué dicen exactamente sus recomendaciones de seguridad y de IA, y cuándo es la revisión de vulnerabilidades?</li>
+  <li><strong>Mapeo con IA:</strong> ¿la rama <code>feature/test-vivi</code> se va a integrar? ¿Quién la retoma y qué le falta?</li>
+  <li><strong>Mediciones del chat:</strong> ¿cómo y cuándo pasan de <code>pendiente_etl</code> a la plataforma? ¿Quién las valida?</li>
+  <li><strong>Evaluación:</strong> ¿dónde está el banco de preguntas que se ha usado? ¿Podemos versionarlo como conjunto de prueba?</li>
+  <li><strong>Wiki:</strong> el asistente indexa toda la wiki, incluidas las páginas internas del equipo. ¿Conviene separar lo público de lo interno?</li>
+  <li><strong>Archivos subidos:</strong> hoy cualquier persona, incluso sin sesión, puede pedirle al asistente la lista de todos los archivos subidos y ver desde dónde se subió cada uno, incluidas las coordenadas del dispositivo. ¿Es lo que se busca? Además de la privacidad, listar todo sin filtro puede generar carga innecesaria en el servidor. Si no es intencional, se podría limitar la lista a quien subió el archivo o a los reportadores, quitar del índice las coordenadas del dispositivo y paginar la lista.</li>
+  <li><strong>Whisper:</strong> ¿qué tanto error tiene hoy con el glosario? Las correcciones del equipo ya conservan la versión original, así que se puede medir.</li>
+  <li><strong>Telegram:</strong> ¿sigue en pie vincular la cuenta de la plataforma, para subir archivos y registrar mediciones desde el bot?</li>
+  <li><strong>WhatsApp:</strong> ¿con qué proveedor autorizado, de qué rubro sale el costo y en qué fecha? El roadmap lo deja para abril–septiembre de 2027.</li>
+  <li><strong>Unidades:</strong> ¿cuál es la unidad canónica de cada gas? Sin esa decisión, el geoportal promedia unidades distintas.</li>
+  <li><strong>Retención:</strong> ¿cuánto tiempo se deben guardar las conversaciones del chat? ¿Se borran o se anonimizan después de un plazo? Conviene decidirlo con el equipo de ética y con jurídica.</li>
+</ol>
+
+<!-- ───────────────────────── 9 ───────────────────────── -->
+<h2 id="s9">9. Propuestas de cambio</h2>
+
+<h3>9.1 Lo que se mantiene igual</h3>
+<div class="callout">
+  <p>Ninguna propuesta cambia lo que hoy usan el frontend, el bot o el despliegue. Cada cambio entra <strong>apagado por defecto</strong>, con una variable nueva y opcional, y se prueba primero en el ambiente de laboratorio.</p>
+</div>
+<div class="scroll"><table>
+  <tr><th>Se mantiene</th><th>Detalle</th></tr>
+  <tr><td>Variables de entorno</td><td><code>LLM_PROVIDER</code>, <code>LLM_RESPALDO</code>, <code>CEREBRAS_*</code>, <code>GROQ_*</code>, <code>GEMINI_*</code>, <code>ANTHROPIC_*</code>, <code>OLLAMA_*</code>, <code>EMBEDDING_MODEL</code>, <code>DATABASE_URL</code>, <code>RETRIEVAL_TOP_K</code>, <code>MCP_SERVERS</code>, <code>BACKEND_API_BASE_URL</code>, <code>BUCKET_*</code>, <code>IMAGE_MODEL</code>, <code>WIKI_*</code>, <code>TELEGRAM_*</code>, <code>GRUPOS_*</code>, <code>WHISPER_MODELO</code>, <code>ALERTA_*</code>. Ninguna cambia de nombre ni de significado.</td></tr>
+  <tr><td>Endpoints</td><td><code>/chat</code> (mismos campos de entrada y salida), <code>/chat/historial</code>, <code>/documentos/*</code>, <code>/descargas/excel</code>, <code>/bienvenida</code>, <code>/grupos/*</code>.</td></tr>
+  <tr><td>Herramientas</td><td>Los mismos nombres y parámetros, para que el historial guardado y el patrón «confirmo» sigan funcionando.</td></tr>
+  <tr><td>Datos</td><td>Las tablas actuales de COLFLUX-IA. Lo nuevo va en tablas nuevas.</td></tr>
+  <tr><td>Arquitectura</td><td>Hexagonal: cada propuesta es un puerto nuevo con su adaptador, conectado en <code>container.py</code>.</td></tr>
+  <tr><td>Flujo de trabajo</td><td>Specs en <code>specs/</code>, ramas <code>feature/*</code>, pull request revisado por el equipo y despliegue automático.</td></tr>
+</table></div>
+
+<h3>9.2 Flujo propuesto</h3>
+<p>Une la idea de William Herrera (un orquestador con agentes especializados y un auditor) con la de detectar el tipo de entrada por código para no gastar modelo. Los pasos nuevos están en verde; el resto es el flujo de hoy.</p>
+<div class="diagram"><pre class="mermaid">
+flowchart TD
+  IN(["Mensaje: web, Telegram o, más adelante, WhatsApp"]) --> TIPO["Tipo de entrada por código<br/>texto · imagen · audio · archivo"]
+  TIPO -->|"Audio"| WH["Whisper"] --> GUARD
+  TIPO -->|"Texto"| GUARD{"Filtro de tema<br/>clasificador barato"}
+  TIPO -->|"Imagen o archivo"| CARGA["Flujo de subida actual"]
+  GUARD -->|"Fuera del tema"| FUERA["Respuesta fija<br/>«Solo puedo ayudarte con COLFLUX»"]
+  GUARD -->|"Del tema"| INT{"Intención"}
+  INT -->|"Datos y sitios"| A1["Agente de datos<br/>herramientas MCP"]
+  INT -->|"Proyecto y documentos"| A2["Agente de documentos<br/>RAG híbrido"]
+  INT -->|"Campo y diccionario"| A3["Agente de campo<br/>diccionario + mediciones"]
+  INT -->|"Registrar o cargar"| A4["Agente de carga<br/>mediciones y mapeo ETL"]
+  A1 & A2 & A3 & A4 --> POST["Posproceso actual"]
+  POST --> OUT(["Respuesta"])
+  POST -.-> MET[("Métricas<br/>tokens · latencia · herramientas")]
+  POST -.-> AUD["Auditor fuera de línea<br/>reporta preguntas sin respuesta<br/>y palabras no reconocidas"]
+  classDef nuevo fill:#e6f2ea,stroke:#1f6f4a,color:#1d2320
+  class TIPO,GUARD,FUERA,INT,A1,A2,A3,A4,MET,AUD nuevo
+</pre></div>
+<p class="caption">Figura 6. Flujo propuesto. Cada agente especializado es el mismo <code>AgentOrchestrator</code> con un prompt más corto y un subconjunto de herramientas; no se reescribe el motor.</p>
+
+<h3>9.3 Propuestas</h3>
+
+<div class="prop">
+  <h3>P1 · Filtro de tema antes del agente</h3>
+  <dl>
+    <dt>Problema</dt><dd>El asistente responde cualquier cosa y gasta tokens en preguntas que no son del proyecto.</dd>
+    <dt>Propuesta</dt><dd>Un puerto <code>FiltroTema</code> que se ejecuta antes del agente y que, si la pregunta no es del proyecto, devuelve una respuesta fija. Hay tres opciones de implementación:
+      <ul>
+        <li>similitud con los embeddings que ya corren, sin costo adicional;</li>
+        <li>un clasificador barato como JEV, de Typesafe;</li>
+        <li>una llamada corta al LLM.</li>
+      </ul>
+      Se escoge midiendo con el conjunto de evaluación de la P3.</dd>
+    <dt>Compatibilidad</dt><dd>Variable nueva <code>FILTRO_TEMA</code> (<code>off</code> por defecto). El contrato de <code>/chat</code> no cambia.</dd>
+  </dl>
+</div>
+
+<div class="prop">
+  <h3>P2 · Agentes especializados por intención</h3>
+  <dl>
+    <dt>Problema</dt><dd>Un solo agente con un prompt muy largo y todas las herramientas pierde precisión, y cada regla nueva alarga el prompt de todas las llamadas.</dd>
+    <dt>Propuesta</dt><dd>Clasificar la intención (datos, documentos, campo, carga) y usar el mismo orquestador con un prompt corto y solo las herramientas de esa intención. Las reglas comunes se quedan en un prompt base.</dd>
+    <dt>Compatibilidad</dt><dd>Reutiliza <code>AgentOrchestrator</code>, <code>ToolRegistry</code> y <code>ToolRouter</code>. Variable <code>AGENTES_POR_INTENCION</code> (<code>false</code> por defecto).</dd>
+  </dl>
+</div>
+
+<div class="prop">
+  <h3>P3 · Evaluación automática</h3>
+  <dl>
+    <dt>Problema</dt><dd>Las pruebas son manuales y no quedan documentadas, así que no se puede comparar un modelo con otro ni saber si un cambio empeoró algo.</dd>
+    <dt>Propuesta</dt><dd>Un banco de preguntas versionado en el repositorio, con la respuesta o el dato esperado. Un script lo corre contra el ambiente de laboratorio y un modelo fuerte califica cada respuesta como juez. El resultado es un reporte por categoría (datos, wiki, diccionario, fuera del tema).<br>El banco se arma con tres fuentes: el banco que el equipo ya usa, preguntas generadas desde la wiki con la página que las responde como referencia (revisadas por una persona) y preguntas que hoy faltan, como las fuera del tema y las de herramientas con el valor esperado sacado de la base.<br>Para Whisper: un conjunto de audios reales con su transcripción revisada (las correcciones del equipo ya conservan la versión original). Se mide el error por palabra (WER), el porcentaje de términos del glosario bien escritos, los términos que aparecen sin haberse dicho y el tiempo por minuto de audio.</dd>
+    <dt>Compatibilidad</dt><dd>Es una carpeta nueva y un script aparte; no toca el servicio. Puede correr en GitHub Actions de forma manual o programada.</dd>
+  </dl>
+</div>
+
+<div class="prop">
+  <h3>P4 · Métricas de tokens, latencia y herramientas</h3>
+  <dl>
+    <dt>Problema</dt><dd>Las trazas solo están en el registro del contenedor. No hay forma de responder cuánto cuesta el asistente al mes, ni de justificar la compra de tokens.</dd>
+    <dt>Propuesta</dt><dd>Guardar por cada llamada el proveedor, los tokens de entrada y salida, la latencia, las herramientas usadas y el canal, en una tabla nueva (<code>metricas_llamadas</code>). Con eso se arma un reporte semanal de desempeño.</dd>
+    <dt>Compatibilidad</dt><dd>Se envuelve el <code>FailoverProvider</code> con un adaptador que mide, sin cambiar su interfaz. Las líneas de registro actuales se mantienen.</dd>
+  </dl>
+</div>
+
+<div class="prop">
+  <h3>P5 · Búsqueda híbrida e índice vectorial</h3>
+  <dl>
+    <dt>Problema</dt><dd>Los embeddings no distinguen bien términos exactos, y cada búsqueda recorre la tabla completa.</dd>
+    <dt>Propuesta</dt><dd>Un índice HNSW de pgvector, más la búsqueda de texto en español de PostgreSQL, combinadas con fusión por ranking (RRF). Es lo que las propias <em>specs</em> del repositorio dejaron como pendiente.</dd>
+    <dt>Compatibilidad</dt><dd>Mismo puerto <code>VectorStore</code>. Variable <code>BUSQUEDA_HIBRIDA</code> (<code>false</code> por defecto). La migración del índice no borra datos.</dd>
+  </dl>
+</div>
+
+<div class="prop">
+  <h3>P6 · Integrar el mapeo de columnas con IA</h3>
+  <dl>
+    <dt>Problema</dt><dd>El ETL asistido por IA, que es la prioridad del equipo, tiene el backend y el frontend listos, pero las herramientas del motor no están en <code>main</code>.</dd>
+    <dt>Propuesta</dt><dd>Revisar con Viviana Bautista y Daniel Ubaque la rama <code>feature/test-vivi</code>, actualizarla contra <code>main</code> y probarla con los conjuntos de RENARE.</dd>
+    <dt>Compatibilidad</dt><dd>Son herramientas nuevas que se agregan al servidor MCP; no cambian las existentes.</dd>
+  </dl>
+</div>
+
+<div class="prop">
+  <h3>P7 · Identidad verificada en el historial</h3>
+  <dl>
+    <dt>Problema</dt><dd>El historial depende de un dato que envía el cliente.</dd>
+    <dt>Propuesta</dt><dd>En la web, sacar el usuario del token verificado con el backend. Telegram es un servicio interno: debe identificarse con su propio token de servicio.</dd>
+    <dt>Compatibilidad</dt><dd>El campo <code>usuario</code> se sigue aceptando; solo deja de ser la fuente de verdad cuando hay token. Los historiales <code>telegram-&lt;id&gt;</code> se conservan.</dd>
+  </dl>
+</div>
+
+<div class="prop">
+  <h3>P8 · Pruebas y seguridad en cada pull request</h3>
+  <dl>
+    <dt>Problema</dt><dd>Hoy GitHub Actions solo despliega; nada se verifica antes.</dd>
+    <dt>Propuesta</dt><dd>Un flujo de verificación en cada PR: pruebas con pytest, análisis de seguridad con Bandit y revisión de dependencias con pip-audit. Revisiones con criterios OWASP antes de cada cambio grande.</dd>
+    <dt>Compatibilidad</dt><dd>Es un flujo nuevo; el de despliegue no se toca.</dd>
+  </dl>
+</div>
+
+<div class="prop">
+  <h3>P9 · Infraestructura del componente de IA</h3>
+  <dl>
+    <dt>Problema</dt><dd>Todo comparte una máquina saturada, y la IA es lo que más memoria pide (embeddings, Whisper y, a futuro, un modelo propio).</dd>
+    <dt>Propuesta</dt><dd>En la fase del segundo prototipo, poner <code>ia-functions</code> en su propia máquina, con un volumen de caché para los modelos (que hoy se descargan en cada despliegue), y evaluar una GPU según las métricas de la P4.</dd>
+    <dt>Compatibilidad</dt><dd>Mismas imágenes de Docker y mismo <code>.env</code>; solo cambian las direcciones en nginx y <code>BACKEND_API_BASE_URL</code>.</dd>
+  </dl>
+</div>
+
+<div class="prop">
+  <h3>P10 · Vocabulario de campo en todo el audio</h3>
+  <dl>
+    <dt>Problema</dt><dd>El glosario solo llega a la primera ventana de 30 segundos de cada audio. Además, la segunda pasada solo se activa si una palabra se parece por escrito a un término del glosario, así que se le escapan las palabras que Whisper escribió muy distinto.</dd>
+    <dt>Propuesta</dt><dd>
+      <ul>
+        <li>Entregar el glosario con el parámetro <code>hotwords</code> de faster-whisper, que se aplica a todas las ventanas. El límite de tamaño es el mismo, así que los términos se eligen según el sitio de cada grupo, más los generales.</li>
+        <li>Activar la segunda pasada también cuando Whisper tenga baja confianza en una palabra.</li>
+        <li>Proponer términos nuevos para el glosario a partir de las correcciones del equipo, con aprobación humana.</li>
+      </ul>
+      No se corrige el texto después de transcribir, porque puede dañar palabras correctas. Tampoco se limpia el ruido por defecto: solo se normaliza el volumen, y se prueba quitar el ruido si la evaluación lo justifica. Cada variante se compara con la evaluación de la P3 antes de activarla.</dd>
+    <dt>Compatibilidad</dt><dd>Mismo <code>glosario_campo.txt</code> y mismas variables <code>WHISPER_*</code>. Variable nueva <code>WHISPER_HOTWORDS</code> (<code>false</code> por defecto).</dd>
+  </dl>
+</div>
+
+<div class="prop">
+  <h3>P11 · Retención y exposición de datos</h3>
+  <dl>
+    <dt>Problema</dt><dd>Las conversaciones se guardan para siempre, las propuestas pendientes no vencen y lo que se sube queda consultable por cualquiera, junto con la ubicación desde donde se subió.</dd>
+    <dt>Propuesta</dt><dd>Según lo que decidan el equipo, ética y jurídica (dudas 7 y 12):
+      <ul>
+        <li>una tarea diaria que borre o anonimice las conversaciones vencidas, igual a la que ya borra los audios;</li>
+        <li>que las propuestas de «confirmo» venzan, por ejemplo a los 30 minutos;</li>
+        <li>no indexar las coordenadas del dispositivo, o reducir su precisión, y paginar o restringir la lista de archivos subidos.</li>
+      </ul></dd>
+    <dt>Compatibilidad</dt><dd>Variables nuevas con un valor por defecto que conserva el comportamiento actual (por ejemplo, <code>CHAT_DIAS_RETENCION</code> vacía significa sin borrado). Las tablas no cambian.</dd>
+  </dl>
+</div>
+
+<h3>9.4 Orden sugerido</h3>
+<div class="scroll"><table>
+  <tr><th>Orden</th><th>Propuesta</th><th>Por qué en este orden</th><th>Esfuerzo</th></tr>
+  <tr><td>1</td><td>P3 Evaluación y P4 Métricas</td><td>Sin medir no se puede decidir nada de lo demás ni justificar gastos.</td><td>Medio</td></tr>
+  <tr><td>2</td><td>P1 Filtro de tema</td><td>Ahorra tokens de inmediato y es el cambio más visible para los usuarios.</td><td>Bajo</td></tr>
+  <tr><td>3</td><td>P6 Mapeo con IA</td><td>Es la prioridad del equipo para el ETL.</td><td>Medio</td></tr>
+  <tr><td>4</td><td>P8 CI, P7 Identidad y P11 Retención</td><td>Protegen todo lo que viene y coinciden con la revisión de la DTI. La P11 depende de lo que decidan ética y jurídica.</td><td>Bajo</td></tr>
+  <tr><td>5</td><td>P10 Vocabulario de Whisper</td><td>El cambio es pequeño, pero se activa solo si la evaluación de la P3 muestra que mejora.</td><td>Bajo</td></tr>
+  <tr><td>6</td><td>P5 Búsqueda híbrida</td><td>Se valida con el conjunto de evaluación de la P3.</td><td>Medio</td></tr>
+  <tr><td>7</td><td>P2 Agentes por intención</td><td>El cambio más grande. Conviene hacerlo con las métricas y la evaluación ya funcionando.</td><td>Alto</td></tr>
+  <tr><td>8</td><td>P9 Infraestructura</td><td>Depende de la compra autorizada y de las métricas.</td><td>Medio</td></tr>
+</table></div>
+<p>WhatsApp no aparece en el orden porque depende de decisiones de presupuesto y de proveedor (ver la duda 10). Técnicamente es un cliente más de <code>/chat</code>, como Telegram, así que entraría por la misma puerta del flujo propuesto.</p>
+
+<!-- ───────────────────────── 10 ───────────────────────── -->
+<h2 id="s10">10. Conclusiones</h2>
+<ul>
+  <li>El motor de IA está más avanzado de lo que dice la documentación: tiene RAG, herramientas, respaldo entre proveedores, subida de archivos, mediciones por chat y grupos de observación con transcripción.</li>
+  <li>Hoy funciona con <strong>un solo agente</strong> y varias llamadas puntuales a un modelo. No hay orquestación entre agentes, ni filtro de tema, ni evaluación o métricas sistemáticas.</li>
+  <li>Hay que definir con el equipo de ética y con jurídica qué datos personales se exponen y por cuánto tiempo se guardan: hoy las conversaciones no vencen y la ubicación de quien sube un archivo queda consultable.</li>
+  <li>La arquitectura hexagonal permite agregar todo lo propuesto <strong>sin romper</strong> las variables, endpoints, herramientas ni tablas actuales.</li>
+  <li>El primer paso es <strong>medir</strong> (evaluación y métricas). De ahí salen las decisiones sobre el filtro, los agentes, el modelo y la infraestructura, y también el soporte de los gastos.</li>
+</ul>
+
+<!-- ───────────────────────── 11 ───────────────────────── -->
+<h2 id="s11">11. Fuentes</h2>
+<ul>
+  <li>Repositorios <code>ia-functions</code>, <code>backend</code> y <code>frontend</code> de la organización COLFLUX en GitHub, consultados el 2 de diciembre de 2026.</li>
+  <li>Anexo 2, Documento técnico del proyecto COLFLUX, versión 7 (10 de marzo de 2025).</li>
+  <li>Plan de trabajo del Objetivo 2 y análisis de infraestructura (carpeta compartida del proyecto).</li>
+  <li>Wiki del equipo COLFLUX, secciones de arquitectura, tecnología y requerimientos.</li>
+  <li>Reuniones del 1 y el 2 de diciembre de 2026 con el equipo del Objetivo 2.</li>
+</ul>
+
+</main>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script>
+  (function () {
+    var root = document.documentElement.getAttribute('data-theme');
+    var dark = root === 'dark' || (root !== 'light' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    mermaid.initialize({ startOnLoad: true, theme: dark ? 'dark' : 'neutral', securityLevel: 'strict',
+                         flowchart: { htmlLabels: true, curve: 'basis' } });
+  })();
+</script>
+</body>
+</html>
