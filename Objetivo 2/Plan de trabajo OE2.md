@@ -36,13 +36,13 @@ El plan también menciona un **"Coordinador de integración de inteligencia arti
 
 Salen de la hoja de talento humano del Anexo 3 y del documento de perfiles de tecnología versión 2 (revisados el 3 de diciembre de 2026):
 
-| Código | Nombre | Función | Dedicación |
-| --- | --- | --- | --- |
-| **TH082** | Especialista desarrollo AI | "Desarrollo acople base de datos con consulta AI y dashboard de consulta". La versión 2 de los perfiles lo reformula como "Arquitecto de software" | Media jornada, 24 meses |
-| TH081 | Líder desarrollo AI (en la versión 2: coordinador de integración de IA) | Liderar el desarrollo de la plataforma de IA y su interfaz, según los hitos del comité científico | Media jornada, 24 meses |
-| TH019 | Experto interface IA (en la versión 2: interfaz IA y UX conversacional) | Coordinar la base de datos con la interfaz de IA generativa; bot de WhatsApp y pertinencia cultural | Media jornada, 30 meses |
-| TH083 | Desarrolladores de software (en la versión 2: datos/ETL, backend/frontend y nube/DevOps) | Codificación y acople con las bases de datos | 3 personas, 24 meses |
-| ST001 | Servicio de IA en la nube y mantenimiento | Rubro de servicios tecnológicos | — |
+| Código    | Nombre                                                                                   | Función                                                                                                                                            | Dedicación              |
+| --------- | ---------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------- |
+| **TH082** | Especialista desarrollo AI                                                               | "Desarrollo acople base de datos con consulta AI y dashboard de consulta". La versión 2 de los perfiles lo reformula como "Arquitecto de software" | Media jornada, 24 meses |
+| TH081     | Líder desarrollo AI (en la versión 2: coordinador de integración de IA)                  | Liderar el desarrollo de la plataforma de IA y su interfaz, según los hitos del comité científico                                                  | Media jornada, 24 meses |
+| TH019     | Experto interface IA (en la versión 2: interfaz IA y UX conversacional)                  | Coordinar la base de datos con la interfaz de IA generativa; bot de WhatsApp y pertinencia cultural                                                | Media jornada, 30 meses |
+| TH083     | Desarrolladores de software (en la versión 2: datos/ETL, backend/frontend y nube/DevOps) | Codificación y acople con las bases de datos                                                                                                       | 3 personas, 24 meses    |
+| ST001     | Servicio de IA en la nube y mantenimiento                                                | Rubro de servicios tecnológicos                                                                                                                    | —                       |
 
 Por la descripción, William encaja con el TH081 o con el TH019, pero no está escrito.
 

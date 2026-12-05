@@ -39,15 +39,15 @@ flowchart LR
 
 ## Mensaje normalizado (contrato)
 
-| Campo | Tipo | Notas |
-| --- | --- | --- |
-| `canal` | enum | telegram, whatsapp, instagram, web |
-| `usuario_id` | texto | identificador interno, no el número ni el handle |
-| `tipo` | enum | texto, audio, imagen, ubicación, archivo |
-| `contenido` | objeto | texto, URL temporal o referencia al archivo |
-| `ubicacion` | objeto opcional | con precisión y marca de tiempo |
-| `consentimiento` | objeto | versión del texto aceptada y fecha |
-| `mensaje_id` | texto | para idempotencia (no procesar dos veces) |
+| Campo            | Tipo            | Notas                                            |
+| ---------------- | --------------- | ------------------------------------------------ |
+| `canal`          | enum            | telegram, whatsapp, instagram, web               |
+| `usuario_id`     | texto           | identificador interno, no el número ni el handle |
+| `tipo`           | enum            | texto, audio, imagen, ubicación, archivo         |
+| `contenido`      | objeto          | texto, URL temporal o referencia al archivo      |
+| `ubicacion`      | objeto opcional | con precisión y marca de tiempo                  |
+| `consentimiento` | objeto          | versión del texto aceptada y fecha               |
+| `mensaje_id`     | texto           | para idempotencia (no procesar dos veces)        |
 
 ## Decisiones propuestas
 
