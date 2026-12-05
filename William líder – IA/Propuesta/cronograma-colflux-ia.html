@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COLFLUX IA · Cronograma por tramos (24 meses)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--niebla:#E8ECE6;--hoja:#F4F7F2;--turba:#1F2A26;--tinta:#4A5751;--frailejon:#4F7A62;--laguna:#2F5A6B;--ocre:#B8792A;--linea:#C4CEC6;--serif:"Newsreader",Georgia,serif;--sans:"Instrument Sans",system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--niebla);color:var(--turba);font:15px/1.55 var(--sans);padding:0 0 48px}
+.wrap{max-width:1100px;margin:0 auto;padding:34px 28px}
+h1{font:500 36px/1.08 var(--serif);margin:0}
+h2{font:500 22px/1.2 var(--serif);margin:34px 0 8px}
+p{margin:8px 0;max-width:72ch}
+.small{font-size:13.5px;color:var(--tinta)}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--hoja)}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--linea);vertical-align:top}
+th{font-weight:600;color:var(--tinta);font-size:13px;background:var(--niebla)}
+td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+.tramo{border-left:3px solid var(--frailejon);padding-left:14px}
+.aviso{border-left:3px solid var(--ocre);padding:4px 0 4px 12px;font-size:13.5px;color:var(--tinta);max-width:80ch;margin-top:12px}
+@media print{body{background:#fff}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Cronograma por tramos</h1>
+  <p class="small">Proyecto COLFLUX · componente de IA · rol TH081 (24 meses, 20 horas por semana) · propuesta para revisión. Las fechas son de tramo de cuatro meses; cada tramo cierra con entregables que funcionan por sí solos.</p>
+
+  <h2>Antes del primer tramo</h2>
+  <table>
+    <thead><tr><th>Asunto</th><th>Por qué importa</th><th>Quién decide</th></tr></thead>
+    <tbody>
+      <tr><td>Cómo se firma cada tramo siguiente</td><td>No hay cláusula de renovación. Cada tramo necesita una modificación escrita firmada (cláusula 19). Si se retrasa, el trabajo se frena.</td><td>Supervisor y Javeriana</td></tr>
+      <tr><td>Máquina para IA: opción A, B, C o D</td><td>Define costo, capacidad y si los datos personales salen de la infraestructura (cláusula 21).</td><td>Líder de IA con el equipo</td></tr>
+      <tr><td>Uso de n8n Community</td><td>Revisar la licencia de uso sostenible con la Universidad (cláusula 8).</td><td>Líder de IA y Universidad</td></tr>
+      <tr><td>Asistente único</td><td>Hoy hay dos copias: una en el backend y otra en ia-functions.</td><td>Líder de IA</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Tramos</h2>
+  <table>
+    <thead><tr><th>Tramo</th><th>Período</th><th>Objetivo</th><th>Entregables</th></tr></thead>
+    <tbody>
+      <tr><td class="n">1</td><td class="n">dic 2026 a mar 2027</td><td>Piloto de IA en Telegram, con máquina dedicada y seguridad de la API resuelta.</td><td>Informe mensual y cronograma mensual. Documento de arquitectura de IA. Informe de prueba de carga con 15, 50 y 100 usuarios.</td></tr>
+      <tr><td class="n">2</td><td class="n">abr a jul 2027</td><td>Consulta directa sin modelo, auditor, tablas de interacciones y resúmenes.</td><td>Informe mensual y cronograma mensual. Catálogo de casos de uso y flujos de consulta en lenguaje natural. Informe de pruebas.</td></tr>
+      <tr><td class="n">3</td><td class="n">ago a nov 2027</td><td>WhatsApp, con cambio de alcance por escrito.</td><td>Informe mensual y cronograma mensual. Canal de WhatsApp en piloto. Informe de pruebas.</td></tr>
+      <tr><td class="n">4</td><td class="n">dic 2027 a mar 2028</td><td>Criterios de validación para documentos, imágenes, audio y mediciones (cláusula 1.1.e).</td><td>Informe mensual y cronograma mensual. Criterios de validación. Reporte de pruebas de rendimiento.</td></tr>
+      <tr><td class="n">5</td><td class="n">abr a jul 2028</td><td>Escalamiento según mediciones. GPU solo si la prueba lo pide.</td><td>Informe mensual y cronograma mensual. Decisión de capacidad documentada con cifras.</td></tr>
+      <tr><td class="n">6</td><td class="n">ago a nov 2028</td><td>Modelo de nivel 2 si la consulta directa no alcanza. Entrega y transferencia.</td><td>Informe mensual y cronograma mensual. Documentación de operación. Acta de entrega.</td></tr>
+    </tbody>
+  </table>
+  <p class="aviso">El rol está presupuestado para 24 meses; el proyecto dura 36 meses (Anexo 2). Los seis tramos cubren los 24 meses del rol. Las fechas de cada tramo dependen de que su modificación se firme a tiempo.</p>
+
+  <h2>Detalle del tramo 1 (dic 2026 a mar 2027)</h2>
+  <table>
+    <thead><tr><th>Mes</th><th>Actividades</th><th>Entregable del mes</th></tr></thead>
+    <tbody>
+      <tr><td class="n">Dic</td><td>Reunión con el equipo. Decidir la máquina (A, B, C o D) y n8n. Documentar lo existente en Archify y plano de código.</td><td>Informe de actividades y cronograma mensual. Decisiones registradas.</td></tr>
+      <tr><td class="n">Ene</td><td>Cerrar la autenticación de la API del backend. Separar la IA en su propia máquina con un contenedor por servicio.</td><td>Informe mensual. Registro de cambios de seguridad.</td></tr>
+      <tr><td class="n">Feb</td><td>Piloto en Telegram: cola y límite por persona en Redis, indicador de escritura renovado, asistente único. Aviso de registro en colflux.com (lo hace quien mantiene el sitio).</td><td>Informe mensual. Piloto funcionando.</td></tr>
+      <tr><td class="n">Mar</td><td>Prueba de carga con 15, 50 y 100 usuarios simultáneos. Ajustar N de trabajadores según resultados.</td><td>Informe mensual. Informe de prueba de carga. Cierre del tramo 1.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Responsables por frente</h2>
+  <p class="small">Columna propuesta para completar en la reunión. Lo que no esté asignado queda como pendiente, no como responsabilidad del líder de IA.</p>
+  <table>
+    <thead><tr><th>Frente</th><th>Responsable</th><th>Entregable mensual</th></tr></thead>
+    <tbody>
+      <tr><td>Arquitectura de IA y máquina</td><td>Líder de IA</td><td>Documento de arquitectura, cronograma</td></tr>
+      <tr><td>Seguridad de la API del backend</td><td>Por asignar</td><td>Registro de cambios de seguridad</td></tr>
+      <tr><td>Sitio colflux.com y aviso de registro</td><td>Por asignar</td><td>Confirmación del aviso publicado</td></tr>
+      <tr><td>Pruebas de carga y rendimiento</td><td>Líder de IA con apoyo por asignar</td><td>Informe de pruebas</td></tr>
+      <tr><td>Canal WhatsApp</td><td>Por asignar (tramo 3)</td><td>Cambio de alcance firmado</td></tr>
+    </tbody>
+  </table>
+</div>
+</body>
+</html>
