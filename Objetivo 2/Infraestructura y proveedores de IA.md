@@ -119,10 +119,13 @@ Comparación hecha el 7 de diciembre de 2026, a pedido de Juan, para cumplir las
 
 **No compiten, se complementan:** Prometheus y Grafana vigilan la infraestructura; Langfuse vigila y evalúa la IA.
 
-**Recomendación preliminar de Juan:**
-- **Langfuse** para el frente de IA: resuelve el flujo de evaluación (precisión frente a costo), el banco de preguntas y el tablero de consumo que pide la DTI. Al principio puede correr en el servidor de pruebas de William; en producción necesita su propia máquina, por ClickHouse.
-- **Prometheus y Grafana** para la infraestructura, cuando se separen las máquinas. Es liviano y cubre la recomendación 15. Grafana además puede leer los datos de Langfuse o de PostgreSQL y mostrar todo en un solo tablero.
-- Si solo se puede uno al comienzo: Langfuse para la IA, y para el servidor los monitores y alarmas básicos que ya trae Lightsail (falta verificar cuáles son).
+> [!important] Decisión del frente de IA (decisión de Juan, 7 de diciembre de 2026)
+> Se prioriza la eficiencia: **no se usa Langfuse**.
+> 1. **Medición propia de tokens y costo** en el motor, con la evaluación de precisión en la misma tabla. Cubre la recomendación 1 de la DTI y el riesgo del Anexo 2 sobre respuestas poco precisas. Diseño en [[Motor de IA (ia-functions)#Costo por llamada (tokens)]] y [[Motor de IA (ia-functions)#Evaluación con banco de preguntas y modelo juez]].
+> 2. **Prometheus y Grafana en versión liviana** para la infraestructura: Prometheus con exportadores pequeños (servidor, contenedores y chequeo de URLs) y Grafana, unos pocos cientos de MB de RAM. Cumplen la fila de monitoreo del Anexo 2 y la recomendación 15 de la DTI, y ayudan a demostrar el TRL 6 (la plataforma funcionando en condiciones reales).
+> 3. **Grafana también lee la tabla de tokens** en PostgreSQL: un solo tablero para la infraestructura y el consumo de IA.
+>
+> Como la máquina actual está al límite de RAM, Prometheus y Grafana van en la máquina nueva cuando se separe la infraestructura, o en el servidor de pruebas de William mientras tanto.
 
 ## Decisiones pendientes
 

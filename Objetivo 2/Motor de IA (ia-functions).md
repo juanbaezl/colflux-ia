@@ -67,6 +67,32 @@ flowchart LR
 - Se probó quitar las declaraciones de herramientas después del primer turno y **se descartó**: el modelo empezaba a inventar resultados.
 - Los saludos y las preguntas frecuentes se responden con textos fijos, sin llamar al modelo.
 - Hay **trazas en el registro**: cada herramienta queda con sus argumentos y su resultado, y cada llamada al modelo con su costo. Pero no hay un tablero ni métricas agregadas.
+- **El costo del registro es una estimación**: `openai_compatible.py` divide los caracteres entre 4 antes de llamar. Los proveedores devuelven el conteo real en cada respuesta (`usage`; en Gemini, `usage_metadata`), pero **el código no lo lee** (revisado el 7 de diciembre de 2026, commit `633e716`).
+
+### Medición propia de tokens y costo
+
+Decisión de Juan, 7 de diciembre de 2026.
+
+1. **Leer el conteo real** de cada respuesta: tokens de entrada y salida, modelo, proveedor y latencia.
+2. **Sumar por turno y por conversación** en el orquestador, contando las llamadas extra a herramientas y los cambios de proveedor cuando uno falla.
+3. **Guardar cada llamada** en una tabla propia de la base del asistente, con la conversación, el canal y, si es una corrida de evaluación, su identificador.
+4. **Calcular el costo** con una tabla de precios por modelo en configuración, no en el código.
+5. **Mostrarlo al cerrar el chat solo al equipo** (chat web con sesión de administrador). A las comunidades no se les muestra; en Telegram queda solo en el registro.
+6. **Totales diarios y alerta** por umbral configurable. El tablero lo arma Grafana leyendo la tabla ([[Infraestructura y proveedores de IA#Monitoreo: Prometheus y Grafana frente a Langfuse]]).
+
+### Evaluación con banco de preguntas y modelo juez
+
+Decisión de Juan, 7 de diciembre de 2026.
+
+**Para qué:** justificar con datos **cada cambio** al motor (prompt, herramientas, enrutador, orquestador) y **la elección de un modelo frente a otro**. Cada decisión queda respaldada por una corrida comparable con la anterior. Es también la mitigación del riesgo que nombra el Anexo 2: "respuestas poco precisas que afecten la credibilidad".
+
+- **Banco de preguntas versionado** en el repositorio. Cada pregunta lleva la respuesta esperada o los criterios para calificarla, su categoría (tema, tipo de entrada, herramienta que debería usar) y su fuente. Parte del banco que tiene Dani y de `pruebas-ia/bateria.py`; se le suman preguntas fuera de tema, que el bot debe rechazar, y términos del diccionario de campo.
+- **Corrida:** el banco completo contra una configuración (modelo, prompt, versión del código). Las respuestas, los tokens, el costo y la latencia van a la misma tabla de la medición, marcados con el identificador de la corrida.
+- **Juez:** un modelo distinto del evaluado, con temperatura 0 y una rúbrica fija: exactitud frente a los datos de la plataforma, herramienta correcta, unidades, rechazo de lo que no es del proyecto y claridad para la comunidad.
+- **Calibración:** una parte del banco la califica una persona, para comprobar que el juez coincide. Si no coincide, se ajusta la rúbrica antes de confiar en él.
+- **Resultado:** gráfica de **precisión frente a costo** por configuración y un informe corto por corrida. La primera corrida, con el modelo actual, es la **línea base**.
+- **Más adelante:** correr el banco automáticamente en cada pull request que toque el prompt, las herramientas o el modelo.
+- **Whisper va aparte:** se evalúa con audios de referencia y su tasa de error por palabra ([[#Transcripción con Whisper]]).
 
 ## RAG y embeddings
 

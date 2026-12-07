@@ -14,7 +14,6 @@ Las que van a la reunión del lunes 7 de diciembre están ordenadas por persona 
 - **Banco de preguntas** con que se ha probado el asistente (`pruebas-ia/bateria.py`) y las bases de reentrenamiento y de fallos: Dani dijo el 7 de diciembre que los comparte. Falta recibirlos ([[2026-12-07 Dudas COLFLUX]]).
 - **¿Cuánto tiempo se deben guardar las conversaciones del chat?** Se define en la reunión con jurídica del **14 de diciembre de 2026** ([[2026-12-07 Dudas COLFLUX]]). Hoy `messages` guarda el texto completo de cada turno para siempre, sin forma de pedir que se borre. ¿Se define un plazo (por ejemplo, 90 días) o se anonimiza después de un tiempo? Hay que decidirlo con el equipo de ética y con jurídica ([[Motor de IA (ia-functions)#Lo que falta (verificado en el código)]], [[Insumos para lineamientos éticos]]).
   - **Decisión del frente de IA (Respuesta de Juan, 7 de diciembre de 2026):** sin esperar a jurídica, se diseña con **anonimización**, **borrado de chats e información a pedido del usuario**, **borrado periódico configurable** (para ajustarlo a lo que digan los abogados) y el criterio de que **si se roban la base de datos, no se vean datos relevantes**. Detalle en [[Insumos para lineamientos éticos#Decisiones de diseño del frente de IA]].
-- **¿Prometheus y Grafana van o no?** El Anexo 2 los planeaba y la DTI pide monitoreo y tableros (recomendaciones 1 y 15). Comparación con Langfuse en [[Infraestructura y proveedores de IA#Monitoreo: Prometheus y Grafana frente a Langfuse]]. Falta decidir.
 - **Validaciones del bot** para darse por aceptado (TRL 6, comité científico, DTI): queda para la semana del 14 de diciembre.
 
 ### Para más adelante
@@ -29,6 +28,7 @@ Las que van a la reunión del lunes 7 de diciembre están ordenadas por persona 
 
 ### Resueltas
 
+- ~~¿Prometheus y Grafana van o no?~~ Sí, en versión liviana para la infraestructura; el consumo de IA se mide con un flujo propio, sin Langfuse (decisión de Juan, 7 de diciembre de 2026). Ver [[Infraestructura y proveedores de IA#Monitoreo: Prometheus y Grafana frente a Langfuse]].
 - ~~¿Conviene separar lo público de lo interno en la wiki que indexa el asistente?~~ Sí: **el asistente indexa solo lo público** (`conocimiento/`, `social/`, `faq/`, `guias/`, `institucional/`, `roles/`) (decisión de Juan, 7 de diciembre de 2026). Ver [[Motor de IA (ia-functions)#RAG y embeddings]].
 - ~~¿Qué modelo de Whisper corre en producción?~~ `small` (Respuesta de Juan, 7 de diciembre de 2026).
 - ~~¿Qué versión del diccionario de campo está cargada?~~ La **v2**, con las reglas cuantitativas (Respuesta de Juan, 7 de diciembre de 2026).
