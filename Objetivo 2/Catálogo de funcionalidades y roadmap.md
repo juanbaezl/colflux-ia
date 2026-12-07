@@ -47,6 +47,9 @@ El estado de cada funcionalidad de IA está en [[Motor de IA (ia-functions)#Lo q
 
 ## Roles de acceso (F57)
 
+> [!important] Lo último decidido: dos roles (7 de diciembre de 2026)
+> Según Dani, por solicitud de [[Juan Carlos Benavides]] habrá **solo dos roles: registrado y no registrado**. Cualquiera consulta; solo el registrado sube y descarga archivos completos, y falta un filtro que verifique en el registro si la persona es del proyecto o de los aliados. **Puede cambiar** ([[2026-12-07 Dudas COLFLUX]]). La tabla de abajo es lo que está construido hoy.
+
 Cada nivel incluye los permisos del anterior:
 
 | Nivel | Puede | Pestañas del menú |

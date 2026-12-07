@@ -10,6 +10,12 @@ Es el centro del trabajo del frente de IA.
 
 El asistente está en [colflux.com](https://colflux.com). Hay que estar **registrado** para reportar y descargar, para saber quién sube y quién consume la información.
 
+> [!note] Roles e inicio de sesión (7 de diciembre de 2026)
+> - **Lo último decidido son dos roles:** registrado y no registrado. Puede cambiar ([[Catálogo de funcionalidades y roadmap#Roles de acceso (F57)]]).
+> - **Cualquiera** pregunta por el proyecto y consulta la información de un punto del geoportal. **Solo el registrado** sube datos, fotos o archivos y descarga archivos completos. Falta un filtro en el registro que verifique si la persona es del proyecto o de los aliados.
+> - Ya hay una herramienta MCP que consulta si hay sesión iniciada.
+> - **El inicio de sesión desde WhatsApp o Telegram va a existir**; falta definir cómo, quizás por correo ([[2026-12-07 Dudas COLFLUX]]).
+
 - **Consultar** los datos que ya están cargados en la plataforma ([[Geoportal]]).
 - **Descargar** la información disponible.
 - **Subir fotos.** La validación funciona en dos pasos:
@@ -37,6 +43,7 @@ El asistente está en [colflux.com](https://colflux.com). Hay que estar **regist
   - No existe ninguna integración con WhatsApp en el código (F54 y F40).
   - En el roadmap está para abril–septiembre de 2027. Ver [[Catálogo de funcionalidades y roadmap]].
   - Las opciones están en [[#Opciones para WhatsApp]].
+  - **Se pueden tener los dos canales:** Telegram puede quedar como respaldo cuando llegue WhatsApp. El equipo no ha investigado aún cómo montar WhatsApp. El proyecto ya tiene Facebook; para amarrarlo con WhatsApp en Meta Business hacen falta el ID y el token de la cuenta, que se verán con [[Juan Carlos Benavides]] ([[2026-12-07 Dudas COLFLUX]]).
 - **Formulario web "Reportar":** el avistamiento es una demo: confirma en pantalla, pero no envía nada, y la "foto" es un elemento decorativo. En el backend no hay ningún modelo para estos reportes.
 - **Chat web:** no muestra markdown, no acepta audio (el bot de Telegram sí), y guarda el historial solo en memoria. Ver [[Backend y frontend (código)#Frontend (React)]].
 

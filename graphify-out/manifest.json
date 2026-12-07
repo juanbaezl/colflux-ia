@@ -36,10 +36,10 @@
     "semantic_hash": "2fc3de04e7e9ac38e4cd70bbde9656e6"
   },
   "Objetivo 2/Asistente IA y bot.md": {
-    "mtime": 1796396429.236163,
-    "seen": 1796397278.1725485,
-    "ast_hash": "4e6879171ba69c6c939698d435c12360",
-    "semantic_hash": "4e6879171ba69c6c939698d435c12360"
+    "mtime": 1796677632.0853622,
+    "seen": 1796677680.5492346,
+    "ast_hash": "669aceede98ea36e4f5e9cb862eeb5ce",
+    "semantic_hash": ""
   },
   "Objetivo 2/Backend y frontend (c\u00f3digo).md": {
     "mtime": 1796310410.0641747,
@@ -48,16 +48,16 @@
     "semantic_hash": "7918696b96da139ffe4c55e4040fc995"
   },
   "Objetivo 2/Carga de datos y plantillas.md": {
-    "mtime": 1796394573.3958988,
-    "seen": 1796395874.4117603,
-    "ast_hash": "0c4dace9c048707923911404f9ea5ee5",
-    "semantic_hash": "0c4dace9c048707923911404f9ea5ee5"
+    "mtime": 1796677632.0938761,
+    "seen": 1796677680.5492346,
+    "ast_hash": "e12393002057ad2e7941311ae3d2a63d",
+    "semantic_hash": ""
   },
   "Objetivo 2/Cat\u00e1logo de funcionalidades y roadmap.md": {
-    "mtime": 1796396429.236163,
-    "seen": 1796397278.1725485,
-    "ast_hash": "3d90f7ee053c0bed2e2f8e995403d755",
-    "semantic_hash": "3d90f7ee053c0bed2e2f8e995403d755"
+    "mtime": 1796677632.0848615,
+    "seen": 1796677680.5492346,
+    "ast_hash": "e69f4eac3f7ad6a6fc903f8d6eaa4fb7",
+    "semantic_hash": ""
   },
   "Objetivo 2/Dashboard.md": {
     "mtime": 1796231243.820112,
@@ -78,16 +78,16 @@
     "semantic_hash": "18b2699b1e3c5a243573935686926e9f"
   },
   "Objetivo 2/Hallazgos de seguridad y calidad.md": {
-    "mtime": 1796394596.4940302,
-    "seen": 1796395874.4117603,
-    "ast_hash": "83207cbfca2a963558cd53f3fd755c3d",
-    "semantic_hash": "83207cbfca2a963558cd53f3fd755c3d"
+    "mtime": 1796677632.0948775,
+    "seen": 1796677680.5492346,
+    "ast_hash": "610c41e66e0aa615500878af6ea41f8a",
+    "semantic_hash": ""
   },
   "Objetivo 2/Infraestructura y proveedores de IA.md": {
-    "mtime": 1796394596.8028555,
-    "seen": 1796395874.4117603,
-    "ast_hash": "86ba08f10161abf7c27fc3f774bd216d",
-    "semantic_hash": "86ba08f10161abf7c27fc3f774bd216d"
+    "mtime": 1796677602.8308449,
+    "seen": 1796677680.5492346,
+    "ast_hash": "12f708b55839fa31ad6ffe3dd30b2529",
+    "semantic_hash": ""
   },
   "Objetivo 2/Insumos para lineamientos \u00e9ticos.md": {
     "mtime": 1796396429.2371664,
@@ -96,10 +96,10 @@
     "semantic_hash": "55f7b16e6b4c44f4e29baa18c3dea563"
   },
   "Objetivo 2/Motor de IA (ia-functions).md": {
-    "mtime": 1796396429.2376733,
-    "seen": 1796397278.1725485,
-    "ast_hash": "9bd763f76abf96ef2bff77d06dc800a2",
-    "semantic_hash": "9bd763f76abf96ef2bff77d06dc800a2"
+    "mtime": 1796677671.2987802,
+    "seen": 1796677680.5492346,
+    "ast_hash": "cf600d757d8e43c61343f39526fc5dd8",
+    "semantic_hash": ""
   },
   "Objetivo 2/Objetivo 2.md": {
     "mtime": 1796396429.2376733,
@@ -132,10 +132,10 @@
     "semantic_hash": "fbc533d15e917529da0e0746a5a6aa0e"
   },
   "Pendientes.md": {
-    "mtime": 1796396429.2382326,
-    "seen": 1796397278.1725485,
-    "ast_hash": "b5b8b744a104078e60ff6e1617c341df",
-    "semantic_hash": "b5b8b744a104078e60ff6e1617c341df"
+    "mtime": 1796677632.0963776,
+    "seen": 1796677680.5492346,
+    "ast_hash": "54016638ac855ddf52e9a75ccfeaa9ab",
+    "semantic_hash": ""
   },
   "Personas/Alex Gonz\u00e1lez.md": {
     "mtime": 1796231351.317363,
@@ -150,10 +150,10 @@
     "semantic_hash": "867724e0b93068c3a99322a5b1b1446d"
   },
   "Personas/C\u00e9sar Melo.md": {
-    "mtime": 1796396272.0433545,
-    "seen": 1796397278.1725485,
-    "ast_hash": "3b25379304019232d10591670821dc7d",
-    "semantic_hash": "3b25379304019232d10591670821dc7d"
+    "mtime": 1796677136.7557955,
+    "seen": 1796677680.5492346,
+    "ast_hash": "86d079c96f1a1ec21533912a0d131a29",
+    "semantic_hash": ""
   },
   "Personas/Daniel Ubaque.md": {
     "mtime": 1796394659.59092,
@@ -180,10 +180,10 @@
     "semantic_hash": "1aa84c8d20f474b33c3acd6f6dd8995c"
   },
   "Personas/Juan Carlos Benavides.md": {
-    "mtime": 1796396429.2390466,
-    "seen": 1796397278.1725485,
-    "ast_hash": "5ce77ff39e48213af793422696a82918",
-    "semantic_hash": "5ce77ff39e48213af793422696a82918"
+    "mtime": 1796677632.0953763,
+    "seen": 1796677680.5492346,
+    "ast_hash": "c0fbc58e929c5cb9e3e71bcf21437707",
+    "semantic_hash": ""
   },
   "Personas/Liana Padilla.md": {
     "mtime": 1796396272.0440218,
@@ -228,10 +228,10 @@
     "semantic_hash": "4dd7fa5907f2b691100037ed4e743e46"
   },
   "Personas/William Herrera.md": {
-    "mtime": 1796394664.2156515,
-    "seen": 1796395874.412264,
-    "ast_hash": "18584c7aab92ebc2192a66d6714d54c9",
-    "semantic_hash": "18584c7aab92ebc2192a66d6714d54c9"
+    "mtime": 1796677632.0958776,
+    "seen": 1796677680.5492346,
+    "ast_hash": "f14609e52acc28f1b1a6261f0e9ff130",
+    "semantic_hash": ""
   },
   "Personas/Yeraldin Roa.md": {
     "mtime": 1796396272.044577,
@@ -240,10 +240,10 @@
     "semantic_hash": "54e384255bda781a7035f243d70c2e68"
   },
   "Preguntas abiertas.md": {
-    "mtime": 1796396429.2390466,
-    "seen": 1796397278.1725485,
-    "ast_hash": "5c9b2d9f281721662f1cdd48da2ced71",
-    "semantic_hash": "5c9b2d9f281721662f1cdd48da2ced71"
+    "mtime": 1796677602.8328512,
+    "seen": 1796677680.5492346,
+    "ast_hash": "3133d708896e69ad46619c26181932a7",
+    "semantic_hash": ""
   },
   "Proyecto/Aliados.md": {
     "mtime": 1796394478.2232177,
@@ -300,10 +300,10 @@
     "semantic_hash": "5ce90e6d0245c564abd2b1179b90f8f4"
   },
   "Reuniones/2026-12-02 Preparaci\u00f3n reuni\u00f3n t\u00e9cnica.md": {
-    "mtime": 1796396429.241062,
-    "seen": 1796397278.1725485,
-    "ast_hash": "f66a6a8d572d20e6af3f4fbb51e97327",
-    "semantic_hash": "f66a6a8d572d20e6af3f4fbb51e97327"
+    "mtime": 1796677602.8323507,
+    "seen": 1796677680.5492346,
+    "ast_hash": "b056b7bf7419cc10e29ebfe100631e2b",
+    "semantic_hash": ""
   },
   "Reuniones/2026-12-02 Revisi\u00f3n de la plataforma.md": {
     "mtime": 1796394759.9522655,
@@ -318,9 +318,15 @@
     "semantic_hash": "377b49d9861da82d4d7d3a581b1bb106"
   },
   "Reuniones/2026-12-07 Cuestionario t\u00e9cnico.md": {
-    "mtime": 1796394771.7253377,
-    "seen": 1796395874.412264,
-    "ast_hash": "480997fd0b625143c217aed137b8ea4d",
-    "semantic_hash": "480997fd0b625143c217aed137b8ea4d"
+    "mtime": 1796677644.64482,
+    "seen": 1796677680.5492346,
+    "ast_hash": "3e54c146a1523e6f303225e8e846e378",
+    "semantic_hash": ""
+  },
+  "Reuniones/2026-12-07 Dudas COLFLUX.md": {
+    "mtime": 1796677563.04622,
+    "seen": 1796677680.5492346,
+    "ast_hash": "c9b105c408f766bf05ef47346d29e268",
+    "semantic_hash": ""
   }
 }

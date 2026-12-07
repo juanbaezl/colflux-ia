@@ -52,9 +52,9 @@ Es el resumen para leer durante la reunión técnica de seguimiento que se acord
 **Avances que ya tiene Juan:**
 - Leyó los repos, la wiki, el Anexo 2 y el plan de trabajo.
 - Identificó dónde puede aportar sin duplicar lo que ya existe:
-  - **búsqueda híbrida e índice vectorial** (actividad 3). Las propias specs del repo lo marcan como pendiente;
-  - **métricas de tokens y latencia** (actividad 6). Hoy solo hay registros sueltos;
-  - **consentimiento y Habeas Data** (actividad 7). No existe nada en el código;
+  - **búsqueda híbrida e índice vectorial**. Las propias specs del repo lo marcan como pendiente;
+  - **métricas de tokens y latencia**. Hoy solo hay registros sueltos;
+  - **consentimiento y Habeas Data**. No existe nada en el código;
   - **WhatsApp**, que es lo que más valoran las comunidades ([[Cocreación con aliados]]).
 
 **Para tratar en privado con Dani y Viviana, no en la reunión general** ([[Hallazgos de seguridad y calidad]]):

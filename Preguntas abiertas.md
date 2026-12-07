@@ -11,19 +11,16 @@ Las que van a la reunión del lunes 7 de diciembre están ordenadas por persona 
 
 ### Abiertas
 
-- ¿Qué dicen exactamente las recomendaciones de seguridad y de IA de la DTI? ¿Cuándo es la revisión de vulnerabilidades? **Hay que pedirlas** ([[Infraestructura y proveedores de IA#Infraestructura actual y próxima fase]]).
-- ¿**De qué depende** usar un modelo local (con GPU propia) o un LLM por API? La decisión no depende del equipo sino de lineamientos de más arriba. Lo que sirve saber es qué criterios pesan: costo, privacidad de los datos, capacidad u otros ([[Infraestructura y proveedores de IA#Infraestructura actual y próxima fase]]).
 - ¿Qué modelo de Whisper corre en producción? Juan sabe que es `small`; se deja por si acaso ([[Motor de IA (ia-functions)#Transcripción con Whisper]]).
 - ¿Qué versión del **diccionario de campo** está cargada en producción? Es el diccionario del asistente, no el glosario de Whisper; la v2 trae las reglas cuantitativas ([[Motor de IA (ia-functions)#RAG y embeddings]]).
-- **Pedir el banco de preguntas** con que se ha probado el asistente (`pruebas-ia/bateria.py`) y las bases de reentrenamiento y de fallos. Dani dice que la evaluación ha sido manual y va a compartir un anexo con el flujo ([[Motor de IA (ia-functions)]]).
+- **Banco de preguntas** con que se ha probado el asistente (`pruebas-ia/bateria.py`) y las bases de reentrenamiento y de fallos: Dani dijo el 7 de diciembre que los comparte. Falta recibirlos ([[2026-12-07 Dudas COLFLUX]]).
 - ¿Conviene **separar lo público de lo interno** en la wiki que indexa el asistente? ([[Motor de IA (ia-functions)#RAG y embeddings]])
-- ¿Sigue en pie **vincular la cuenta de la plataforma con Telegram**, para subir archivos y registrar mediciones desde el bot? ([[Motor de IA (ia-functions)#Bot de Telegram y grupos de observación]])
 - **¿Es intencional que el asistente le muestre a cualquiera lo que otros suben?** Hoy cualquier persona, incluso sin sesión en la web o por Telegram, puede:
   - pedir la lista de **todos** los archivos subidos;
   - ver la **ubicación desde donde se subió cada uno**, incluidas las coordenadas del dispositivo con su precisión en metros.
 
   Además del tema de privacidad, listar todo sin filtro puede generar carga innecesaria en el servidor y gastar tokens. Si no es intencional: ¿se limita la lista a quien subió el archivo o a reportadores, se quitan del índice las coordenadas del dispositivo y se pagina la lista? ([[Motor de IA (ia-functions)#Subida de archivos desde el chat]])
-- **¿Cuánto tiempo se deben guardar las conversaciones del chat?** Hoy `messages` guarda el texto completo de cada turno para siempre, sin forma de pedir que se borre. ¿Se define un plazo (por ejemplo, 90 días) o se anonimiza después de un tiempo? Hay que decidirlo con el equipo de ética y con jurídica ([[Motor de IA (ia-functions)#Lo que falta (verificado en el código)]], [[Insumos para lineamientos éticos]]).
+- **¿Cuánto tiempo se deben guardar las conversaciones del chat?** Se define en la reunión con jurídica del **14 de diciembre de 2026** ([[2026-12-07 Dudas COLFLUX]]). Hoy `messages` guarda el texto completo de cada turno para siempre, sin forma de pedir que se borre. ¿Se define un plazo (por ejemplo, 90 días) o se anonimiza después de un tiempo? Hay que decidirlo con el equipo de ética y con jurídica ([[Motor de IA (ia-functions)#Lo que falta (verificado en el código)]], [[Insumos para lineamientos éticos]]).
 - ¿La rama `feature/test-vivi` (mapeo de columnas con IA) se va a integrar? ¿Quién la retoma y qué le falta? ([[Carga de datos y plantillas#Dónde entra la IA]])
 - ¿Cómo y cuándo pasan a la plataforma las **mediciones dictadas por chat** (`mediciones_chat`, estado `pendiente_etl`)? ¿Quién las valida? Falta un endpoint de escritura con campo de origen en el backend. Confirmar también que, si alguien sube una foto de una medición, **la foto se guarda pero el valor no se registra como medición**: son flujos separados ([[Backend y frontend (código)]]).
 - **¿Cómo funciona hoy el ETL?** Es para informarnos, porque nuestro foco es el bot: el recorrido de una carga (bronce → promoción), qué se implementó de verdad en `/etl/upload-bronce`, cómo corre la importación (hoy en hilos), si ya se probó el caso de Excel con varias hojas (posible bug de `hoja` vacía en `ia-carga`) y si llegan coordenadas planas, en metros ([[Carga de datos y plantillas]], [[Hallazgos de seguridad y calidad]]).
@@ -39,6 +36,9 @@ Las que van a la reunión del lunes 7 de diciembre están ordenadas por persona 
 
 ### Resueltas
 
+- ~~¿Qué dicen las recomendaciones de la DTI y cuándo es la revisión de vulnerabilidades?~~ Son 17; resumen en [[Infraestructura y proveedores de IA#Recomendaciones de la DTI]]. La revisión se hará más adelante, sin fecha exacta ([[2026-12-07 Dudas COLFLUX]]).
+- ~~¿De qué depende usar un modelo local o un LLM por API?~~ **Lo decide el equipo**, siempre que funcione y se solicite. Corrige lo anotado antes ("no depende del equipo") ([[2026-12-07 Dudas COLFLUX]]).
+- ~~¿Sigue en pie vincular la cuenta de la plataforma con Telegram?~~ Sí: el inicio de sesión desde WhatsApp o Telegram va a existir; falta definir cómo (quizás por correo) ([[2026-12-07 Dudas COLFLUX]]).
 - ~~¿Cuánto se autorizó el 1 de diciembre para el segundo prototipo y en qué máquinas?~~ No se pregunta: se mencionaron unos créditos específicos y falta ver cómo repartirlos; ya se habló suficiente (3 de diciembre de 2026).
 - ~~¿Quiénes son el diseñador y la programadora que entraron al frontend hace un mes?~~ [[Fabio Rodríguez]] y [[Paola Lozano]].
 - ~~¿Por qué se apagó Insights IA?~~ Nunca usó IA: era un texto de ejemplo. Se deshabilitó para no exponer datos de ejemplo. El commit es `9b82c53` del `frontend`, no `7acfa13` como decía antes ([[Catálogo de funcionalidades y roadmap]]).

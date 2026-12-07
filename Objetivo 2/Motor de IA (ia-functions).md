@@ -75,7 +75,7 @@ flowchart LR
   - El valor por defecto en `config.py` y en `.env.example` sigue siendo MiniLM, pero **en producción corre `multilingual-e5`**. Lo confirmó Dani el 2 de diciembre de 2026, y dijo que los fragmentos son de unos 900 caracteres.
   - El modelo e5 pesa más de 1 GB y se descarga en cada despliegue, porque no hay volumen de caché.
 - **No hay índice vectorial:** cada búsqueda recorre la tabla completa.
-- **No hay búsqueda híbrida.** Las specs dicen que es un pendiente: los embeddings no distinguen términos exactos, como códigos de sitio o fórmulas químicas. La solución propuesta es combinarlos con la búsqueda de texto en español de PostgreSQL. 👉 **Es la actividad 3 de Juan.**
+- **No hay búsqueda híbrida.** Las specs dicen que es un pendiente: los embeddings no distinguen términos exactos, como códigos de sitio o fórmulas químicas. La solución propuesta es combinarlos con la búsqueda de texto en español de PostgreSQL. 👉 **Es uno de los aportes que puede hacer el frente de IA.**
 - **Fuentes del RAG:**
   - **la wiki** (`colflux.github.io/context`): todas sus páginas y los PDF que enlaza, sincronizados cada 24 h, recalculando solo lo que cambió. Cómo funciona (`app/domain/services/wiki.py`, verificado el 2 de diciembre de 2026):
     - **queda guardada en la base:** los fragmentos y sus vectores van a `document_chunks`. En cada pregunta solo se calcula el vector de la pregunta;

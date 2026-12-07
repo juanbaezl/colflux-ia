@@ -24,7 +24,7 @@ Son los análisis que hizo el equipo para decidir qué nube y qué servicios de 
 
 - **Las dos GPU son unos USD 760 de cada mes**, cerca del 65 % del total.
 - La conclusión del documento es que los tres cuestan casi lo mismo, y que la diferencia la hacen los descuentos, los créditos académicos y el uso programado de las GPU.
-- 💡 **Esto se cruza con la actividad 1 de Juan:** si los LLM se consumen por API (Bedrock, Groq, Cerebras o Gemini) en lugar de una GPU propia, ese costo cambia por completo. Hoy el asistente no usa GPU propia ([[Motor de IA (ia-functions)#Proveedores de LLM y capacidad]]).
+- 💡 **Esto se cruza con la integración de proveedores de IA:** si los LLM se consumen por API (Bedrock, Groq, Cerebras o Gemini) en lugar de una GPU propia, ese costo cambia por completo. Hoy el asistente no usa GPU propia ([[Motor de IA (ia-functions)#Proveedores de LLM y capacidad]]).
 
 ## Amazon Bedrock (`Amazon Bedrock.docx`)
 
@@ -62,13 +62,49 @@ Fuente: lo que explicó [[Daniel Ubaque]] en la [[2026-12-02 Revisión de la pla
   - En la reunión se habló de tener **tres**: frontend, backend e IA.
   - Juan propuso servir el frontend en un hosting gratuito (tipo Vercel) y poner la IA en una máquina aparte, porque un modelo propio o Whisper grande van a pedir GPU. [[William Herrera]] cree que la GPU no está lejos.
   - Separar el frontend del backend está previsto para **comienzos de enero de 2027**.
-- **DTI de la Javeriana:** el 1 de diciembre envió recomendaciones de seguridad. Incluyen **monitorear los tokens** y **decidir entre APIs externas o un modelo propio**. La plataforma también debe pasar por el programa de revisión de vulnerabilidades de la DTI. nginx podría cambiarse por un WAF.
+- **DTI de la Javeriana:** envió un concepto técnico con 17 recomendaciones (resumen en [[#Recomendaciones de la DTI]]). La plataforma también debe pasar por el programa de revisión de vulnerabilidades de la Javeriana, Se hará más adelante; no hay fecha exacta ([[2026-12-07 Dudas COLFLUX]]).
 - **Bedrock** sigue en evaluación, para enrutar entre modelos y monitorear tokens.
+
+## Recomendaciones de la DTI
+
+Fuente: informe final de la DTI "Concepto tecnológico de software", solicitud SISSO 596. [[Daniel Ubaque]] lo reenvió por correo el 7 de diciembre de 2026 ([[2026-12-07 Dudas COLFLUX]]). Aquí va un resumen propio; el PDF y el correo los tiene Juan, fuera del repo.
+
+**Datos de la solicitud:**
+- **Estado:** concepto favorable, emitido el **1 de diciembre de 2026** y vigente hasta el **1 de febrero de 2027**. Se emitió por el cierre de compras de 2026, para cotizar y comprar en 2027.
+- **Qué se compra:** servicios de nube de AWS, compra nueva, licenciamiento comercial temporal, con un distribuidor nacional (Geo Oil Energy). **Presupuesto asignado: $266.642.349.**
+- **Quién la pidió:** la solicitud la radicó [[César Melo]] desde el Departamento de Ecología y Territorio; el responsable del software es [[Juan Carlos Benavides]].
+- **Para qué:** un servidor virtual permanente con los tres componentes: la base PostgreSQL con PostGIS (sitios, mediciones y variables ambientales), el servicio de datos (API para consultar, exportar y cargar archivos de campo) y la interfaz web pública (mapas, tableros, reportes). Incluye IP fija, transferencia de datos mensual, **respaldos periódicos con instantáneas del servidor** y control de acceso por reglas de red. La justificación es el **costo mensual fijo** sin comprar hardware.
+
+> [!note] Corrección (7 de diciembre de 2026)
+> El 2 de diciembre se anotó, por lo que contó Dani, que la DTI pedía "decidir entre APIs externas o un modelo propio". El concepto no dice eso: pide revisar los términos de los proveedores de IA. Según Dani, **esa decisión la toma el equipo** ([[2026-12-07 Dudas COLFLUX]]).
+
+| # | Recomendación | Qué hay hoy y qué hacer |
+| --- | --- | --- |
+| 1 | **Tableros y alertas del consumo de IA** (uso y costo, con alertas ante picos) | No hay métricas agregadas. Es la propuesta P4 de la [[Documentos#Exploración del motor de IA\|Exploración del motor de IA]] |
+| 2 | **Proteger las API keys** y restringirlas para que solo se usen desde los servidores del proyecto | Revisar llave por llave qué proveedor permite restringir por IP. Relacionado con [[Hallazgos de seguridad y calidad]] |
+| 3 | **Revisar los términos de los proveedores de IA:** tratamiento, almacenamiento y retención de los datos, y uso de lo que se les envía | Nadie lo ha hecho. Va con los [[Insumos para lineamientos éticos\|lineamientos éticos]] y con las capas gratuitas (Cerebras, Groq, Gemini) |
+| 4 | **Subdominio `.javeriana.edu.co`:** requiere aprobación previa de la Dirección de Comunicaciones | Hoy el dominio es colflux.com |
+| 5 | **WAF y protección contra DDoS** para la web y las API | Dani ya evaluaba cambiar nginx por un WAF |
+| 6 | **Red y comunicaciones:** puertos restringidos, base de datos aislada, cifrado en tránsito y en reposo, HTTPS con certificado válido | HTTPS ya está activo en colflux.com |
+| 7 | **Autenticación:** MFA, CAPTCHA y roles y permisos bien definidos para cargar, consultar y modificar | Ver los dos roles en [[Asistente IA y bot]] y los hallazgos de endpoints sin autenticación |
+| 8 | **Gestión de secretos:** proteger credenciales, llaves y demás secretos | Hoy las llaves viven en la máquina |
+| 9 | **Vulnerabilidades y monitoreo:** aplicar parches según los análisis y registrar los eventos de seguridad | — |
+| 10 | **Continuidad:** respaldos, frecuencia, retención, pruebas de restauración | La solicitud solo menciona instantáneas del servidor. No se sabe si hay respaldos hoy ni si se han probado. Ver [[Preguntas abiertas]] |
+| 11 | **Parches periódicos** de sistema operativo, Docker, nginx, React, Django, FastAPI, PostgreSQL, PostGIS y pgvector, validados antes | — |
+| 12 | **Escaneos periódicos** de servidores, imágenes Docker, dependencias, bases de datos, puertos y aplicaciones web. Los hallazgos se documentan, se clasifican por criticidad y llevan un plan de remediación | Encaja con la propuesta P8 (pruebas y Bandit en cada pull request) |
+| 13 | **Respaldos de todas las capas,** no solo de la base de datos: código, imágenes, archivos del bucket, configuraciones, DNS y certificados, integraciones (Telegram, GitHub, proveedores de IA) y repositorios. Política diaria, semanal, mensual y anual; **respaldos inmutables** (S3 Object Lock) en una cuenta aparte | — |
+| 14 | **Accesos:** MFA en las cuentas de AWS, mínimo privilegio, nada de credenciales compartidas, solo los puertos necesarios, HTTPS/TLS | — |
+| 15 | **Monitoreo y alertas:** disponibilidad, CPU, RAM, disco, bases de datos, errores de los contenedores, integraciones externas, eventos de seguridad y URLs | No hay monitoreo. El Anexo 2 planeaba Prometheus y Grafana |
+| 16 | **Punto único de falla:** todo está en una sola instancia de Lightsail. Evaluar los riesgos, definir RTO y RPO, documentar la recuperación y evaluar redundancia | La separación en dos o tres máquinas ayuda, pero no resuelve la redundancia |
+| 17 | **Gestión de cambios:** revisión y aprobación antes de desplegar, **pruebas en un ambiente distinto al de producción**, escaneo de imágenes, rollback y registro de cambios | Hoy se despliega solo al aprobar el pull request. El servidor de pruebas de William podría servir de ambiente de pruebas ([[2026-12-07 Dudas COLFLUX]]) |
+
+La DTI pide además que todo esto quede en **procedimientos documentados**, con responsables, periodicidad y evidencias, y que se socialice con los aliados externos.
 
 ## Decisiones pendientes
 
-- **¿Cuánto se autorizó exactamente** y en qué máquinas se va a gastar? ¿Dos o tres? ¿Alguna con GPU? Ver [[Preguntas abiertas]].
-- **¿APIs externas o modelo propio?** La DTI pidió decidirlo.
+- **¿En qué máquinas se van a gastar los $266.642.349** del concepto de la DTI? ¿Dos o tres? ¿Alguna con GPU? La compra se hace en 2027 y el concepto vence el 1 de febrero de 2027. Ver [[Preguntas abiertas]].
+- **¿APIs externas o modelo propio?** Lo decide el equipo, con métricas de precisión y costo ([[2026-12-07 Dudas COLFLUX]]).
+- **¿Quién responde por cada recomendación de la DTI?** Muchas son de infraestructura (Dani) y otras del frente de IA (1, 2, 3 y parte de la 12).
 - **¿Qué proveedor de LLM queda como principal** cuando se pase a un plan de pago? Hoy es Cerebras, con créditos ([[Motor de IA (ia-functions)#Proveedores de LLM y capacidad]]). En la consola de Cerebras se veían estos precios por millón de tokens: `gpt-oss-120b` a USD 0,35 de entrada y 0,75 de salida; Qwen 3.8 27B a 0,99 y 1,49.
 
 Relacionado: [[Stack técnico]] · [[Anexo 2 - Documento técnico#Lo planeado frente a lo que existe]]

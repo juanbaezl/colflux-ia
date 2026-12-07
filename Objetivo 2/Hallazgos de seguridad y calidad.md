@@ -21,6 +21,9 @@ Esto salió de leer el código de los tres repos el 2 de diciembre de 2026. **Ni
 | 6 ❌ | ~~**El chat probablemente falla en HTTPS**, porque `VITE_API_URL` quedó como `http:/ia`~~. **Descartado:** el chat funciona en producción (Juan lo confirmó el 3 de diciembre de 2026) | Build del frontend | Ninguno |
 | 7 ✅ | **Los archivos subidos y la ubicación de quien los subió quedan abiertos**: cualquiera, sin sesión, puede pedirle al asistente la lista de todos los archivos y ver las coordenadas del dispositivo con su precisión en metros. Falta confirmar si es intencional ([[Preguntas abiertas]]) | `ia-functions/app/domain/services/carga_documentos.py:554-582` y `consultar_archivos_subidos` | Exposición de la ubicación de personas (Habeas Data) y carga innecesaria en el servidor |
 
+> [!warning] Por ubicar (7 de diciembre de 2026)
+> [[William Herrera]] contó que en un estudio de seguridad que hizo **aparecían claves accesibles desde internet**, pero no recuerda dónde lo anotó. Hay que recuperarlo y cruzarlo con esta lista y con la recomendación 2 de la DTI ([[Infraestructura y proveedores de IA#Recomendaciones de la DTI]], [[2026-12-07 Dudas COLFLUX]]).
+
 ## Prioridad media
 
 - `requiere_nivel` no revisa si el usuario está activo (`is_active`), y **los tokens no expiran**.
@@ -51,7 +54,7 @@ Esto conecta con [[Diseño y accesibilidad]].
 ## Qué propone Juan
 
 1. **Esta semana:** reportar en privado los hallazgos 1 a 5 y 7 (el 6 se descartó). Del 1 al 3 se arreglan con una línea cada uno, agregando el permiso que falta.
-2. **Para el trabajo de Juan:** el 4 le toca a él, porque es parte de "contexto e historial" (actividad 5) y de la protección de datos (actividad 7). La solución es derivar el `usuario` del token verificado y no de lo que manda el cliente.
+2. **Para el trabajo de Juan:** el 4 le toca a él, porque es parte del contexto e historial del asistente y de la protección de datos. La solución es derivar el `usuario` del token verificado y no de lo que manda el cliente.
 3. **Transversal:** la DTI de la Javeriana ya mandó recomendaciones de seguridad, y la plataforma va a pasar por su revisión de vulnerabilidades ([[Infraestructura y proveedores de IA#Infraestructura actual y próxima fase]]). Conviene cruzar estos hallazgos con esas recomendaciones antes de reportarlos. En la [[2026-12-02 Revisión de la plataforma]] Juan propuso agregar Bandit a los Actions y hacer revisiones con criterios OWASP. Además: proponer pruebas mínimas (permisos y endpoints de escritura) y permisos cerrados por defecto en DRF (`DEFAULT_PERMISSION_CLASSES`).
 
 Relacionado: [[Backend y frontend (código)]] · [[Catálogo de funcionalidades y roadmap]]

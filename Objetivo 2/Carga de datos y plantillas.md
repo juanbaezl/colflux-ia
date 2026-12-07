@@ -13,6 +13,14 @@ Así entran hoy los datos estructurados a [colflux.com](https://colflux.com). Es
 4. Si no, hay una **pantalla de mapeo** donde cada columna del archivo se asigna a una entidad y un campo del modelo (*modelo → campo → Mapear*). Las columnas sin asignar quedan como "sin mapear".
 5. Cada columna muestra un contador de **Validación** con los registros que tienen problemas. El botón está pensado para corregir los datos dentro de la plataforma, pero **todavía no hace nada**.
 
+### Reportes desde el asistente (7 de diciembre de 2026)
+
+Según Dani ([[2026-12-07 Dudas COLFLUX]]):
+
+- Se usa la plantilla de "Reportar" de la plataforma, a la que le falta una última revisión de los científicos que van a campo.
+- **La plantilla es la misma para todos; lo que cambia es qué trae cada dato.** Si la Universidad del Rosario no mide la radiación fotosintética y la Javeriana sí, el dato del Rosario no se desecha: se acomoda si cumple los mínimos, y lo que traiga de más se guarda.
+- **Lo reportado hoy queda en la base no estructurada** y por eso **no aparece en el mapa**. A futuro se valida y, si cumple los mínimos (latitud, longitud y una medida), se muestra.
+
 ### Estados y capas de calidad
 
 - **En el backend:** el modelo `CargaArchivo` tiene los estados `subido → mapeado → validado → importado`. Funcionan **por archivo completo, no por registro**.
