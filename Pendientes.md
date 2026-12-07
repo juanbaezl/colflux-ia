@@ -22,8 +22,8 @@ Las tareas usan el formato del plugin Tasks: `📅` es la fecha límite y `⏫` 
 - [ ] Diseñar el flujo de validación de las **mediciones dictadas por chat**: quién valida, con qué reglas, cómo se marca el origen y cómo pasa a la plataforma ([[Motor de IA (ia-functions)#Mediciones dictadas por chat]])
 - [ ] Cambiar el asistente para que muestre la **zona del reporte** y no las coordenadas del dispositivo, en archivos subidos y en mediciones por chat ([[Hallazgos de seguridad y calidad]], hallazgo 7)
 - [ ] Diseñar la privacidad de los chats: anonimización, borrado a pedido, borrado periódico configurable y cifrado de lo sensible ([[Insumos para lineamientos éticos#Decisiones de diseño del frente de IA]])
-- [ ] Decidir qué partes de la wiki indexa el asistente (pública frente a interna) ([[Preguntas abiertas]])
-- [ ] Decidir si se usan Prometheus y Grafana para el monitoreo ([[Preguntas abiertas]])
+- [ ] Hacer que el asistente indexe **solo las secciones públicas de la wiki**: filtrar por ruta en `wiki.py`, con las secciones permitidas en una variable de entorno, y borrar del índice lo interno que ya está cargado ([[Motor de IA (ia-functions)#RAG y embeddings]])
+- [ ] Decidir el monitoreo: Prometheus y Grafana, Langfuse o los dos ([[Infraestructura y proveedores de IA#Monitoreo: Prometheus y Grafana frente a Langfuse]])
 - [ ] Definir las validaciones que debe pasar el bot (TRL 6, comité científico, DTI) 📅 2026-12-18
 - [ ] Revisar a fondo los procesos actuales del motor de IA y proponer mejoras, qué reutilizar y qué cambiar. Es lo primero que pidió Dani ([[Motor de IA (ia-functions)]])
 - [ ] Hacer el **diagrama de flujo del orquestador**: detectar el tipo de entrada, filtrar el tema, clasificar y pasar a agentes especializados, con un auditor. Incluir el costo en tokens de cada paso ([[Motor de IA (ia-functions)#Propuesta de orquestador (2 de diciembre de 2026)]])

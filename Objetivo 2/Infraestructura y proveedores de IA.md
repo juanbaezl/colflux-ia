@@ -100,6 +100,30 @@ Fuente: informe final de la DTI "Concepto tecnológico de software", solicitud S
 
 La DTI pide además que todo esto quede en **procedimientos documentados**, con responsables, periodicidad y evidencias, y que se socialice con los aliados externos.
 
+## Monitoreo: Prometheus y Grafana frente a Langfuse
+
+Comparación hecha el 7 de diciembre de 2026, a pedido de Juan, para cumplir las recomendaciones 1 y 15 de la DTI ([[#Recomendaciones de la DTI]]). Los requisitos de Langfuse salen de su documentación de *self-hosting*.
+
+| | **Prometheus + Grafana** | **Langfuse** |
+| --- | --- | --- |
+| Qué es | Monitoreo general: métricas numéricas en el tiempo (Prometheus) y tableros (Grafana) | Observabilidad específica para aplicaciones con LLM |
+| Qué mide | CPU, RAM, disco, contenedores, bases de datos, URLs, tiempos de respuesta. Los tokens y el costo solo si el código los publica como métricas | **Cada llamada al modelo**: entrada, salida, tokens, costo por modelo, latencia y las herramientas que usó, agrupadas por conversación y usuario |
+| Alertas | Sí, con reglas (Alertmanager o Grafana) | Limitadas; no es su fuerte |
+| Evaluación | No | **Sí:** conjuntos de datos (el banco de preguntas), puntajes, modelo como juez y comparación entre versiones de prompts y modelos |
+| Prompts | No | Gestión y versiones de prompts |
+| Recomendaciones de la DTI | **La 15** completa (servidor, bases de datos, contenedores, URLs) y la 1 si se instrumenta el código | **La 1** (consumo y costo de IA), pero no la 15 |
+| Datos personales | Solo números; no guarda conversaciones | **Guarda las preguntas y respuestas completas.** Hay que alojarlo nosotros, enmascarar lo personal y fijarle retención |
+| Peso | Liviano: un par de contenedores con poca RAM | **Pesado:** web y worker (2 CPU y 4 GB cada uno), PostgreSQL, ClickHouse (2 CPU y 8 GB como mínimo), Redis y almacenamiento tipo S3 |
+| Licencia | Abierta (Apache 2.0 y AGPL) | Núcleo MIT. Algunas funciones empresariales necesitan licencia al alojarlo |
+| Alternativa en la nube | — | Langfuse Cloud, pero mandaría las conversaciones a un tercero. Choca con la recomendación 3 de la DTI y con la privacidad |
+
+**No compiten, se complementan:** Prometheus y Grafana vigilan la infraestructura; Langfuse vigila y evalúa la IA.
+
+**Recomendación preliminar de Juan:**
+- **Langfuse** para el frente de IA: resuelve el flujo de evaluación (precisión frente a costo), el banco de preguntas y el tablero de consumo que pide la DTI. Al principio puede correr en el servidor de pruebas de William; en producción necesita su propia máquina, por ClickHouse.
+- **Prometheus y Grafana** para la infraestructura, cuando se separen las máquinas. Es liviano y cubre la recomendación 15. Grafana además puede leer los datos de Langfuse o de PostgreSQL y mostrar todo en un solo tablero.
+- Si solo se puede uno al comienzo: Langfuse para la IA, y para el servidor los monitores y alarmas básicos que ya trae Lightsail (falta verificar cuáles son).
+
 ## Decisiones pendientes
 
 - **¿En qué máquinas se van a gastar los $266.642.349** del concepto de la DTI? ¿Dos o tres? ¿Alguna con GPU? La compra se hace en 2027 y el concepto vence el 1 de febrero de 2027. Ver [[Preguntas abiertas]].
