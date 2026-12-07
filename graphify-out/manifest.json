@@ -6,10 +6,10 @@
     "semantic_hash": "bc5c234aa0b6e286ab7dff1c49880f9e"
   },
   "Documentos/Documentos.md": {
-    "mtime": 1796394448.3276577,
-    "seen": 1796395874.4117603,
-    "ast_hash": "275edb48f9096397b229938e0f0a6835",
-    "semantic_hash": "275edb48f9096397b229938e0f0a6835"
+    "mtime": 1796681849.1831536,
+    "seen": 1796681873.8518603,
+    "ast_hash": "ea55ed9f18e8ee031a4e76e8b40ea5af",
+    "semantic_hash": ""
   },
   "Documentos/exploracion-motor-ia.html": {
     "mtime": 1796396261.7034147,
@@ -96,9 +96,9 @@
     "semantic_hash": ""
   },
   "Objetivo 2/Motor de IA (ia-functions).md": {
-    "mtime": 1796680725.8923025,
-    "seen": 1796680727.990516,
-    "ast_hash": "a8ea97e92401745ed3c6fc1120d702a1",
+    "mtime": 1796681862.494589,
+    "seen": 1796681873.8518603,
+    "ast_hash": "529adf731acfb9ae0187578a3cf332d4",
     "semantic_hash": ""
   },
   "Objetivo 2/Objetivo 2.md": {
@@ -132,9 +132,9 @@
     "semantic_hash": "fbc533d15e917529da0e0746a5a6aa0e"
   },
   "Pendientes.md": {
-    "mtime": 1796680725.8928049,
-    "seen": 1796680727.990516,
-    "ast_hash": "74afda6e87961a186825bce2a441e10a",
+    "mtime": 1796681862.494589,
+    "seen": 1796681873.8518603,
+    "ast_hash": "4e74ad80d6fd9007bcfe105e994f529c",
     "semantic_hash": ""
   },
   "Personas/Alex Gonz\u00e1lez.md": {
@@ -327,6 +327,12 @@
     "mtime": 1796677563.04622,
     "seen": 1796677680.5492346,
     "ast_hash": "c9b105c408f766bf05ef47346d29e268",
+    "semantic_hash": ""
+  },
+  "Documentos/comparacion-arquitecturas.html": {
+    "mtime": 1796681825.886815,
+    "seen": 1796681873.8518603,
+    "ast_hash": "70ffc0d93b681c1cae2011cc8e55d912",
     "semantic_hash": ""
   }
 }

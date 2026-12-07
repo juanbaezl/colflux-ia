@@ -28,3 +28,13 @@ Versión 0.1.1 del 2 de diciembre de 2026, de Juan Baez.
 ## Resumen para la integración con William
 
 [resumen-integracion-william.html](resumen-integracion-william.html). Resume los dos documentos anteriores y termina con las preguntas del lunes 7 de diciembre. Lo preparó Juan Baez para la [[2026-12-04 Integración con William]].
+
+## Comparación de arquitecturas
+
+[comparacion-arquitecturas.html](comparacion-arquitecturas.html). Compara el asistente actual (`ia-functions` en `main`, commit `633e716`) con el orquestador propuesto por el frente de IA y diseña cómo medirlos con el flujo de evaluación:
+- las dos arquitecturas, pieza por pieza;
+- lo que se espera en costo y los riesgos de la propuesta;
+- las corridas, una pieza a la vez (A0 a A3), el banco, las métricas y la regla de decisión;
+- lo que hace falta para correrla y las preguntas para la reunión del 9 de diciembre.
+
+Versión 0.1 del 7 de diciembre de 2026, de Juan Baez. Todavía no tiene resultados: el desarrollo empieza después de esa reunión.

@@ -65,6 +65,7 @@ flowchart LR
 - Medido antes: sistema 538 + herramientas 1.535 = **2.314 tokens por llamada**, y una pregunta encadena varias llamadas.
 - **`ToolRouter`** compara la pregunta con la descripción de cada herramienta usando el modelo de embeddings local, y solo declara las **3 más parecidas**. Algunas herramientas se declaran siempre, como `listar_sitios`. Con eso el costo fijo bajó a **941 tokens por llamada**.
 - Se probó quitar las declaraciones de herramientas después del primer turno y **se descartó**: el modelo empezaba a inventar resultados.
+- ⚠️ **La cifra de 941 tokens ya no vale** (revisado el 7 de diciembre de 2026, commit `633e716`): el prompt del sistema creció a 4.314 caracteres, unos 1.100 tokens estimados, y desde la segunda vuelta se declaran las 12 herramientas. Hay que volver a medir con el conteo real.
 - Los saludos y las preguntas frecuentes se responden con textos fijos, sin llamar al modelo.
 - Hay **trazas en el registro**: cada herramienta queda con sus argumentos y su resultado, y cada llamada al modelo con su costo. Pero no hay un tablero ni métricas agregadas.
 - **El costo del registro es una estimación**: `openai_compatible.py` divide los caracteres entre 4 antes de llamar. Los proveedores devuelven el conteo real en cada respuesta (`usage`; en Gemini, `usage_metadata`), pero **el código no lo lee** (revisado el 7 de diciembre de 2026, commit `633e716`).
@@ -259,6 +260,8 @@ Salió de la [[2026-12-02 Revisión de la plataforma]], a partir de una idea de 
 6. **Métricas por tipo de entrada** (texto, audio, video), para priorizar lo que más llega.
 
 El primer entregable es un **diagrama de flujo**. Ojo con el costo: cada paso extra gasta tokens ([[Daniel Ubaque]]).
+
+La comparación con la arquitectura actual y el diseño de cómo medirlas (corridas A0 a A3, banco, métricas y regla de decisión) están en [[Documentos#Comparación de arquitecturas]] (7 de diciembre de 2026). Agrega una salida «dudosa o mixta» hacia el agente general, para que una intención mal clasificada no deje al agente sin la herramienta correcta.
 
 ## Dónde la wiki está desactualizada
 
