@@ -11,31 +11,35 @@ Las que van a la reunión del lunes 7 de diciembre están ordenadas por persona 
 
 ### Abiertas
 
-- ¿Qué modelo de Whisper corre en producción? Juan sabe que es `small`; se deja por si acaso ([[Motor de IA (ia-functions)#Transcripción con Whisper]]).
-- ¿Qué versión del **diccionario de campo** está cargada en producción? Es el diccionario del asistente, no el glosario de Whisper; la v2 trae las reglas cuantitativas ([[Motor de IA (ia-functions)#RAG y embeddings]]).
 - **Banco de preguntas** con que se ha probado el asistente (`pruebas-ia/bateria.py`) y las bases de reentrenamiento y de fallos: Dani dijo el 7 de diciembre que los comparte. Falta recibirlos ([[2026-12-07 Dudas COLFLUX]]).
-- ¿Conviene **separar lo público de lo interno** en la wiki que indexa el asistente? ([[Motor de IA (ia-functions)#RAG y embeddings]])
-- **¿Es intencional que el asistente le muestre a cualquiera lo que otros suben?** Hoy cualquier persona, incluso sin sesión en la web o por Telegram, puede:
-  - pedir la lista de **todos** los archivos subidos;
-  - ver la **ubicación desde donde se subió cada uno**, incluidas las coordenadas del dispositivo con su precisión en metros.
-
-  Además del tema de privacidad, listar todo sin filtro puede generar carga innecesaria en el servidor y gastar tokens. Si no es intencional: ¿se limita la lista a quien subió el archivo o a reportadores, se quitan del índice las coordenadas del dispositivo y se pagina la lista? ([[Motor de IA (ia-functions)#Subida de archivos desde el chat]])
+- ¿Conviene **separar lo público de lo interno** en la wiki que indexa el asistente? La wiki tiene páginas de uso del equipo: `requisitos/` (unas 57, borradores SMART), `arquitectura/` (19, con detalles del servidor y del despliegue), `personal/tasks/`, `gestion/`, `roadmap/` y el prompt de identidad visual. Si se indexan, el bot le puede contar a cualquiera cómo está montada la infraestructura. Falta decidir ([[Motor de IA (ia-functions)#RAG y embeddings]]).
 - **¿Cuánto tiempo se deben guardar las conversaciones del chat?** Se define en la reunión con jurídica del **14 de diciembre de 2026** ([[2026-12-07 Dudas COLFLUX]]). Hoy `messages` guarda el texto completo de cada turno para siempre, sin forma de pedir que se borre. ¿Se define un plazo (por ejemplo, 90 días) o se anonimiza después de un tiempo? Hay que decidirlo con el equipo de ética y con jurídica ([[Motor de IA (ia-functions)#Lo que falta (verificado en el código)]], [[Insumos para lineamientos éticos]]).
-- ¿La rama `feature/test-vivi` (mapeo de columnas con IA) se va a integrar? ¿Quién la retoma y qué le falta? ([[Carga de datos y plantillas#Dónde entra la IA]])
-- ¿Cómo y cuándo pasan a la plataforma las **mediciones dictadas por chat** (`mediciones_chat`, estado `pendiente_etl`)? ¿Quién las valida? Falta un endpoint de escritura con campo de origen en el backend. Confirmar también que, si alguien sube una foto de una medición, **la foto se guarda pero el valor no se registra como medición**: son flujos separados ([[Backend y frontend (código)]]).
-- **¿Cómo funciona hoy el ETL?** Es para informarnos, porque nuestro foco es el bot: el recorrido de una carga (bronce → promoción), qué se implementó de verdad en `/etl/upload-bronce`, cómo corre la importación (hoy en hilos), si ya se probó el caso de Excel con varias hojas (posible bug de `hoja` vacía en `ia-carga`) y si llegan coordenadas planas, en metros ([[Carga de datos y plantillas]], [[Hallazgos de seguridad y calidad]]).
-- **¿Qué unidades se usan en cada tipo de dato, y son estándar?** Sin una unidad canónica por tipo, el geoportal promedia unidades distintas. Las preguntas por tipo están en [[2026-12-07 Cuestionario técnico]] ([[Motor de IA (ia-functions)]]).
-- **RENARE:** a qué plantilla y hojas se lleva cada conjunto, si hay un mapeo manual para comparar, cómo se ubican los sitios y si son solo prueba del ETL. Están en [[2026-12-07 Cuestionario técnico]], preguntas 17 a 20 ([[Carga de datos y plantillas#Los conjuntos "fácil" y "difícil"]]).
-- El Anexo 2 planeaba Google Cloud, Prometheus y Grafana, Redis y WhatsApp. Hoy hay AWS Lightsail, Telegram, y no hay monitoreo, Redis ni gestor de tareas. ¿Hay que justificar esas diferencias en el documento técnico de la actividad 2.2? ([[Anexo 2 - Documento técnico#Lo planeado frente a lo que existe]])
-- ¿Qué **nombre y qué tono** va a tener el asistente: más formal o más cercano, de tú o de usted, con o sin emojis, respuestas cortas o detalladas? Quedó pendiente con comunicaciones el 24 de septiembre ([[Infraestructura y proveedores de IA]]).
-- **WhatsApp:** ¿con qué opción (API de Meta directa o proveedor autorizado: Twilio, Vonage o 360dialog), de qué rubro sale el costo y en qué fecha? ¿Quién es dueño de la cuenta de Meta Business? Opciones en [[Asistente IA y bot#Opciones para WhatsApp]].
+  - **Decisión del frente de IA (Respuesta de Juan, 7 de diciembre de 2026):** sin esperar a jurídica, se diseña con **anonimización**, **borrado de chats e información a pedido del usuario**, **borrado periódico configurable** (para ajustarlo a lo que digan los abogados) y el criterio de que **si se roban la base de datos, no se vean datos relevantes**. Detalle en [[Insumos para lineamientos éticos#Decisiones de diseño del frente de IA]].
+- **¿Prometheus y Grafana van o no?** El Anexo 2 los planeaba y la DTI pide monitoreo y tableros (recomendaciones 1 y 15). Juan pidió una explicación para decidir ([[Infraestructura y proveedores de IA#Recomendaciones de la DTI]]).
+- **Validaciones del bot** para darse por aceptado (TRL 6, comité científico, DTI): queda para la semana del 14 de diciembre.
 
 ### Para más adelante
 
 - ¿Hay presupuesto para pasar de las capas gratuitas a APIs de pago? Primero hay que hacer las pruebas y tener métricas; después se pregunta. Dani dijo que un gasto así, por ejemplo USD 20 al mes en tokens, se aprueba más rápido si está documentado ([[2026-12-02 Revisión de la plataforma]]).
+- **Cuando arranque el ETL** (Respuesta de Juan, 7 de diciembre de 2026): por ahora el frente de IA no entra ahí. Quedan abiertas:
+  - la rama `feature/test-vivi` (mapeo de columnas con IA): si se integra, quién la retoma y qué le falta ([[Carga de datos y plantillas#Dónde entra la IA]]);
+  - cómo funciona hoy el ETL: el recorrido de bronce a la promoción, la importación en hilos, el Excel con varias hojas (`hoja` vacía en `ia-carga`) y las coordenadas planas ([[Carga de datos y plantillas]], [[Hallazgos de seguridad y calidad]]);
+  - qué unidad canónica tiene cada tipo de dato y si se sigue el IPCC o FLUXNET (detalle en [[2026-12-07 Cuestionario técnico]]);
+  - los conjuntos de RENARE: plantilla y hojas, mapeo manual de referencia, ubicación de los sitios y propósito ([[Carga de datos y plantillas#Los conjuntos "fácil" y "difícil"]]);
+  - las bases armonizadas del Objetivo 1, los datos de los aliados y los estándares para que el IDEAM los oficialice.
 
 ### Resueltas
 
+- ~~¿Qué modelo de Whisper corre en producción?~~ `small` (Respuesta de Juan, 7 de diciembre de 2026).
+- ~~¿Qué versión del diccionario de campo está cargada?~~ La **v2**, con las reglas cuantitativas (Respuesta de Juan, 7 de diciembre de 2026).
+- ~~¿Es intencional que el asistente le muestre a cualquiera lo que otros suben?~~ **Todos pueden consultar, pero sin las coordenadas del dispositivo:** se muestra la zona del reporte (por ejemplo, Chingaza) y no el punto exacto donde se tomó (Respuesta de Juan, 7 de diciembre de 2026). Ver [[Hallazgos de seguridad y calidad]], hallazgo 7.
+- ~~¿Cómo y cuándo pasan a la plataforma las mediciones dictadas por chat, y quién las valida?~~ **Lo decide el frente de IA:** hay que diseñar el flujo. Cómo está hoy en el código: [[Motor de IA (ia-functions)#Mediciones dictadas por chat]] (Respuesta de Juan, 7 de diciembre de 2026).
+- ~~¿Qué nombre y qué tono va a tener el asistente?~~ Por ahora se mantiene el actual (Respuesta de Juan, 7 de diciembre de 2026).
+- ~~¿Con qué opción se hace WhatsApp?~~ Con la **API de Meta directa**. La implementación empieza cuando [[Juan Carlos Benavides]] dé acceso a la cuenta (Respuesta de Juan, 7 de diciembre de 2026).
+- ~~¿Hay que justificar las diferencias con el Anexo 2?~~ Por ahora no. Cambios confirmados: **AWS en lugar de Google Cloud**, y se van a implementar **Redis** (al menos en la parte del frente de IA) y **WhatsApp** (Respuesta de Juan, 7 de diciembre de 2026). Ver [[Anexo 2 - Documento técnico#Lo planeado frente a lo que existe]].
+- ~~¿Qué ve cada rol en el bot?~~ **Los dos pueden consultar todo;** con sesión se puede además descargar y reportar (Respuesta de Juan, 7 de diciembre de 2026).
+- ~~¿El bot traduce el dato científico al lenguaje de la comunidad?~~ Sí: hoy se está entrenando para que después el bot tenga el **lenguaje propio de cada comunidad y zona** (Respuesta de Juan, 7 de diciembre de 2026).
+- ~~¿Para qué se usan las fotos que sube cualquiera por el chat?~~ Por ahora, para **entrenar cómo ve y cómo interpreta** el asistente (Respuesta de Juan, 7 de diciembre de 2026).
 - ~~¿Qué dicen las recomendaciones de la DTI y cuándo es la revisión de vulnerabilidades?~~ Son 17; resumen en [[Infraestructura y proveedores de IA#Recomendaciones de la DTI]]. La revisión se hará más adelante, sin fecha exacta ([[2026-12-07 Dudas COLFLUX]]).
 - ~~¿De qué depende usar un modelo local o un LLM por API?~~ **Lo decide el equipo**, siempre que funcione y se solicite. Corrige lo anotado antes ("no depende del equipo") ([[2026-12-07 Dudas COLFLUX]]).
 - ~~¿Sigue en pie vincular la cuenta de la plataforma con Telegram?~~ Sí: el inicio de sesión desde WhatsApp o Telegram va a existir; falta definir cómo (quizás por correo) ([[2026-12-07 Dudas COLFLUX]]).

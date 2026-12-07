@@ -22,6 +22,25 @@ Solo estuvo Dani, así que se cubrió una parte ([[2026-12-07 Dudas COLFLUX]]). 
 | 14 | Se pueden tener Telegram y WhatsApp a la vez | Opción, rubro, fecha y cuenta de Meta Business (se verá con Juan Carlos Benavides) |
 | 24 | Lo último decidido son dos roles, registrado y no registrado; puede cambiar | Qué muestra el bot en cada caso, en detalle |
 
+### Lo que respondió Juan después de la reunión
+
+| # | Respuesta |
+| --- | --- |
+| 3 | Sí, `small` |
+| 4 | La v2 |
+| 6 | Falta decidir; se explicó qué páginas son internas ([[Preguntas abiertas]]) |
+| 8 | Todos consultan, pero con la zona del reporte, no las coordenadas del dispositivo |
+| 9 | El flujo de validación lo diseña el frente de IA ([[Motor de IA (ia-functions)#Mediciones dictadas por chat]]) |
+| 10, 11, 16 a 23 | Quedan para cuando arranque el ETL |
+| 12 | El frente de IA diseña anonimización, borrado a pedido y borrado periódico configurable ([[Insumos para lineamientos éticos#Decisiones de diseño del frente de IA]]) |
+| 13 | Se mantiene el actual |
+| 14 | API de Meta directa, cuando Juan Carlos Benavides dé acceso |
+| 15 | No hay que justificar por ahora. AWS en vez de Google Cloud; Redis y WhatsApp sí; Prometheus y Grafana por decidir |
+| 24 | Los dos consultan todo; con sesión se descarga y se reporta |
+| 25 | Queda para la semana del 14 de diciembre |
+| 26 | Sí: se entrena para que el bot tenga el lenguaje de cada comunidad y zona |
+| 27 | Por ahora, para entrenar cómo ve e interpreta el asistente |
+
 ## Para Dani ([[Daniel Ubaque]]): motor de IA e infraestructura
 
 1. **Recomendaciones de la DTI:** ¿nos las puedes compartir? ¿Cuándo es la revisión de vulnerabilidades?

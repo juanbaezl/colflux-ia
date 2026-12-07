@@ -19,6 +19,12 @@ Las tareas usan el formato del plugin Tasks: `📅` es la fecha límite y `⏫` 
 - [ ] Recibir de [[Daniel Ubaque]] el banco de preguntas, las pruebas y el acceso a Cerebras ([[2026-12-07 Dudas COLFLUX]])
 - [ ] Revisar con el equipo qué recomendaciones de la DTI le tocan al frente de IA (1 tableros de consumo, 2 llaves restringidas, 3 términos de los proveedores) ([[Infraestructura y proveedores de IA#Recomendaciones de la DTI]])
 - [ ] [[William Herrera]]: recuperar dónde anotó las claves accesibles desde internet ([[Hallazgos de seguridad y calidad]])
+- [ ] Diseñar el flujo de validación de las **mediciones dictadas por chat**: quién valida, con qué reglas, cómo se marca el origen y cómo pasa a la plataforma ([[Motor de IA (ia-functions)#Mediciones dictadas por chat]])
+- [ ] Cambiar el asistente para que muestre la **zona del reporte** y no las coordenadas del dispositivo, en archivos subidos y en mediciones por chat ([[Hallazgos de seguridad y calidad]], hallazgo 7)
+- [ ] Diseñar la privacidad de los chats: anonimización, borrado a pedido, borrado periódico configurable y cifrado de lo sensible ([[Insumos para lineamientos éticos#Decisiones de diseño del frente de IA]])
+- [ ] Decidir qué partes de la wiki indexa el asistente (pública frente a interna) ([[Preguntas abiertas]])
+- [ ] Decidir si se usan Prometheus y Grafana para el monitoreo ([[Preguntas abiertas]])
+- [ ] Definir las validaciones que debe pasar el bot (TRL 6, comité científico, DTI) 📅 2026-12-18
 - [ ] Revisar a fondo los procesos actuales del motor de IA y proponer mejoras, qué reutilizar y qué cambiar. Es lo primero que pidió Dani ([[Motor de IA (ia-functions)]])
 - [ ] Hacer el **diagrama de flujo del orquestador**: detectar el tipo de entrada, filtrar el tema, clasificar y pasar a agentes especializados, con un auditor. Incluir el costo en tokens de cada paso ([[Motor de IA (ia-functions)#Propuesta de orquestador (2 de diciembre de 2026)]])
 - [ ] Proponer la **evaluación automática**: un banco de preguntas versionado y un modelo como juez que califique a Cerebras. Para Whisper: transcripciones de referencia y extracción automática de los términos que falla. Documentarlo para la wiki

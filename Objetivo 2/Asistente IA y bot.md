@@ -12,7 +12,7 @@ El asistente está en [colflux.com](https://colflux.com). Hay que estar **regist
 
 > [!note] Roles e inicio de sesión (7 de diciembre de 2026)
 > - **Lo último decidido son dos roles:** registrado y no registrado. Puede cambiar ([[Catálogo de funcionalidades y roadmap#Roles de acceso (F57)]]).
-> - **Cualquiera** pregunta por el proyecto y consulta la información de un punto del geoportal. **Solo el registrado** sube datos, fotos o archivos y descarga archivos completos. Falta un filtro en el registro que verifique si la persona es del proyecto o de los aliados.
+> - **Los dos pueden consultar todo.** **Solo con sesión** se puede descargar y reportar (subir datos, fotos o archivos). Falta un filtro en el registro que verifique si la persona es del proyecto o de los aliados.
 > - Ya hay una herramienta MCP que consulta si hay sesión iniciada.
 > - **El inicio de sesión desde WhatsApp o Telegram va a existir**; falta definir cómo, quizás por correo ([[2026-12-07 Dudas COLFLUX]]).
 
@@ -43,6 +43,7 @@ El asistente está en [colflux.com](https://colflux.com). Hay que estar **regist
   - No existe ninguna integración con WhatsApp en el código (F54 y F40).
   - En el roadmap está para abril–septiembre de 2027. Ver [[Catálogo de funcionalidades y roadmap]].
   - Las opciones están en [[#Opciones para WhatsApp]].
+  - **Se hará con la API de Meta directa.** La implementación empieza cuando [[Juan Carlos Benavides]] dé acceso a la cuenta (respuesta de Juan, 7 de diciembre de 2026).
   - **Se pueden tener los dos canales:** Telegram puede quedar como respaldo cuando llegue WhatsApp. El equipo no ha investigado aún cómo montar WhatsApp. El proyecto ya tiene Facebook; para amarrarlo con WhatsApp en Meta Business hacen falta el ID y el token de la cuenta, que se verán con [[Juan Carlos Benavides]] ([[2026-12-07 Dudas COLFLUX]]).
 - **Formulario web "Reportar":** el avistamiento es una demo: confirma en pantalla, pero no envía nada, y la "foto" es un elemento decorativo. En el backend no hay ningún modelo para estos reportes.
 - **Chat web:** no muestra markdown, no acepta audio (el bot de Telegram sí), y guarda el historial solo en memoria. Ver [[Backend y frontend (código)#Frontend (React)]].
@@ -77,6 +78,11 @@ Lo construye el servicio [[Motor de IA (ia-functions)]], que incluye el bot de T
 - ⚠️ El chat probablemente falla en `https://colflux.com`. Ver [[Motor de IA (ia-functions)#Hallazgos de riesgo]].
 
 ## Monitoreo participativo (con el Objetivo 3)
+
+> [!note] Propósito (respuesta de Juan, 7 de diciembre de 2026)
+> - **Lenguaje:** hoy se está entrenando para que después el bot hable con el **lenguaje propio de cada comunidad y zona**. Es el camino inverso del diccionario de campo: del dato científico a algo que la comunidad entienda.
+> - **Fotos que sube cualquiera por el chat:** por ahora sirven para **entrenar cómo ve y cómo interpreta** el asistente.
+> - **Nombre y tono:** se mantiene el actual.
 
 Se hizo con todo el equipo de COLFLUX (Objetivos 1, 2 y 3 y aliados) y **sigue en desarrollo**.
 

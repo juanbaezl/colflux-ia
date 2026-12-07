@@ -34,6 +34,16 @@ Este es el material de base para el **"Documento de lineamientos éticos y técn
 8. **Datos de terceros en archivos subidos**: correos, nombres, fotos de personas.
 9. **Retención:** cuánto tiempo se guardan las conversaciones, las transcripciones y las ubicaciones, y cómo pide una persona que se borren. Hoy solo los audios (5 días) y los Excel del chat (7 días) tienen plazo.
 
+## Decisiones de diseño del frente de IA
+
+Tomadas por Juan el 7 de diciembre de 2026, mientras jurídica define plazos y consentimientos (reunión del 14 de diciembre, [[2026-12-07 Dudas COLFLUX]]):
+
+- **Ubicación por zona:** el asistente muestra la zona del reporte (por ejemplo, Chingaza), nunca las coordenadas del dispositivo.
+- **Anonimización** de los datos personales que se guardan.
+- **Borrado a pedido:** dejar listo el borrado de los chats y de la información de una persona cuando lo pida.
+- **Borrado periódico configurable** de las conversaciones, para ajustar el plazo a lo que digan los abogados sin tocar el código.
+- **Si se roban la base de datos, que no se vea nada relevante:** cifrar o seudonimizar lo sensible. Va con la recomendación 6 de la DTI (cifrado en reposo) ([[Infraestructura y proveedores de IA#Recomendaciones de la DTI]]).
+
 ## Fuentes que hay que consultar
 
 - La política de tratamiento de datos de la PUJ.

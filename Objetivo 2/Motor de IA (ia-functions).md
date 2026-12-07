@@ -81,7 +81,7 @@ flowchart LR
     - **queda guardada en la base:** los fragmentos y sus vectores van a `document_chunks`. En cada pregunta solo se calcula el vector de la pregunta;
     - la sincronización corre en segundo plano y la dispara `buscar_documentos` cuando ya pasaron 24 h (`WIKI_INTERVALO_HORAS`). Descarga `search/search_index.json` de MkDocs y los PDF enlazados, compara los fragmentos con los guardados y solo recalcula los vectores de las páginas que cambiaron; las que desaparecen se retiran;
     - el contador de 24 h vive en memoria, así que **cada reinicio del contenedor vuelve a descargar toda la wiki y sus PDF** con la primera pregunta. No recalcula vectores si nada cambió;
-  - el **diccionario de campo** (colección `dictionary`). No es el glosario de Whisper: es un Excel que se carga con `app/scripts/cargar_diccionario.py`, una fila por término, con las columnas Observación de campo, Definición ecológica, Variable asociada, Variable secundaria, **Regla cuantitativa** e Interpretación. La v2 es la que trae llenas las reglas cuantitativas, y hay que verificar qué versión está cargada en producción;
+  - el **diccionario de campo** (colección `dictionary`; **en producción está la v2**, con reglas cuantitativas, respuesta de Juan, 7 de diciembre de 2026). No es el glosario de Whisper: es un Excel que se carga con `app/scripts/cargar_diccionario.py`, una fila por término, con las columnas Observación de campo, Definición ecológica, Variable asociada, Variable secundaria, **Regla cuantitativa** e Interpretación. La v2 es la que trae llenas las reglas cuantitativas, y hay que verificar qué versión está cargada en producción;
   - los **archivos subidos desde el chat**.
 - **Consulta anticipada del diccionario:** antes del primer turno, se le pasan al modelo hasta 2 términos con parecido ≥ 0,86, o cuyas palabras aparezcan en la pregunta.
 - **Reglas del diccionario evaluadas por código:** por ejemplo, "CH₄ ≥ 0,0735 µmol/m²/s" corresponde a "olor a huevo podrido". La frase la agrega el código, sin convertir unidades.
@@ -105,6 +105,18 @@ flowchart LR
   - el orquestador **saca las filas que se van a exportar a Excel antes de que lleguen al modelo**.
 - El Excel queda en el bucket, bajo `descargas/`, con un enlace temporal de 1 hora.
 
+### Mediciones dictadas por chat
+
+**El flujo lo decide el frente de IA** (respuesta de Juan, 7 de diciembre de 2026). Así está hoy, según el código de `ia-functions` (commit `633e716`, revisado el 7 de diciembre de 2026, `app/adapters/tools/mediciones_chat_tool_provider.py`); va a cambiar:
+
+- **Quién registra:** solo una sesión con nivel reportador o superior, verificada con el backend.
+- **Mínimos:** sitio, fecha, gas, valor, unidad y condición de luz, los mismos que para subir flujos. Las coordenadas se piden solo si el sitio no existe en la plataforma.
+- **Confirmación:** el modelo propone y la herramienta que escribe solo corre cuando la persona escribe «confirmo».
+- **Dónde queda:** en la tabla `mediciones_chat` de la base del asistente, con estado `pendiente_etl`. **Nada cambia ese estado:** no hay validación, ni endpoint en el backend, ni paso a la plataforma. No aparece en el mapa.
+- **Quién la ve:** `consultar_mediciones_chat` **no pide sesión** y devuelve latitud, longitud y el nombre de quien registró. Con la decisión de mostrar solo la zona (ver [[Hallazgos de seguridad y calidad]], hallazgo 7), esto también hay que ajustarlo.
+- **Fotos de una medición:** van por la subida de archivos; se guardan como archivo y no crean una medición.
+- **Lo que falta diseñar:** quién valida y con qué reglas, cómo se marca el origen (chat), cómo pasa a la base de la plataforma y qué se muestra mientras tanto.
+
 ## Subida de archivos desde el chat
 
 Requiere nivel reportador o superior, verificado contra `GET /api/auth/me/` del backend.
@@ -125,7 +137,7 @@ Requiere nivel reportador o superior, verificado contra `GET /api/auth/me/` del 
   - el nombre de quien subió el archivo no se indexa, solo va en los metadatos del bucket;
   - el enlace a las imágenes está abierto a propósito; el original de los documentos solo lo descargan reportadores.
 
-  Está por confirmar si eso es lo que se busca: [[Preguntas abiertas]].
+  **Decisión (respuesta de Juan, 7 de diciembre de 2026):** todos pueden consultar, pero se muestra la **zona** del reporte (por ejemplo, Chingaza) y no las coordenadas del dispositivo.
 - Limitaciones: los datos subidos quedan como texto consultable, no como mediciones. No hay OCR para PDF escaneados. Tampoco hay forma de borrar un archivo desde la plataforma.
 
 ## Bot de Telegram y grupos de observación
@@ -134,7 +146,7 @@ Requiere nivel reportador o superior, verificado contra `GET /api/auth/me/` del 
 - Avisa por correo si se cae; Telegram falló durante horas el 17 de noviembre de 2026.
 - **Grupos de observación** (el ejercicio de fotos que se mencionó en las reuniones):
   - el equipo envía fotos al grupo y cada persona las describe **en privado** con el bot, con las preguntas del instrumento (`app/data/preguntas_foto.csv`) o en descripción libre (PR del 2 de diciembre de 2026);
-  - **los audios se transcriben con faster-whisper** (`small`, int8, en CPU; Dani lo describió como "el modelo más básico" y quiere uno mejor para las entrevistas de campo). Detalle en [[#Transcripción con Whisper]];
+  - **los audios se transcriben con faster-whisper** (`small`, int8, en CPU, confirmado en producción por respuesta de Juan, 7 de diciembre de 2026; Dani lo describió como "el modelo más básico" y quiere uno mejor para las entrevistas de campo). Detalle en [[#Transcripción con Whisper]];
   - el equipo revisa y corrige con `/transcripcion` y `/corregir`, y se conserva la versión de Whisper para medir su error;
   - los audios se borran a los 5 días y la transcripción se queda;
   - se exporta a Excel por sitio.
