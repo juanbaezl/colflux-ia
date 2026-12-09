@@ -6,9 +6,9 @@
     "semantic_hash": "bc5c234aa0b6e286ab7dff1c49880f9e"
   },
   "Documentos/Documentos.md": {
-    "mtime": 1796832573.934224,
-    "seen": 1796832575.58499,
-    "ast_hash": "9d8d1e223c06656d0e9c9a711bde1c8e",
+    "mtime": 1796835601.9198363,
+    "seen": 1796835614.907863,
+    "ast_hash": "4460e1e441c9307ae8b00b038e4df699",
     "semantic_hash": ""
   },
   "Documentos/exploracion-motor-ia.html": {
@@ -96,9 +96,9 @@
     "semantic_hash": ""
   },
   "Objetivo 2/Motor de IA (ia-functions).md": {
-    "mtime": 1796832573.8821685,
-    "seen": 1796832575.58499,
-    "ast_hash": "c2117a08989909d0aada6db3dc90df91",
+    "mtime": 1796835601.9178362,
+    "seen": 1796835614.907863,
+    "ast_hash": "d32f321cde6bca60210076807e079900",
     "semantic_hash": ""
   },
   "Objetivo 2/Objetivo 2.md": {
@@ -132,9 +132,9 @@
     "semantic_hash": "fbc533d15e917529da0e0746a5a6aa0e"
   },
   "Pendientes.md": {
-    "mtime": 1796681862.494589,
-    "seen": 1796681873.8518603,
-    "ast_hash": "4e74ad80d6fd9007bcfe105e994f529c",
+    "mtime": 1796835601.9183364,
+    "seen": 1796835614.907863,
+    "ast_hash": "d912d9f1a0bba74cf55e5225b1857a1a",
     "semantic_hash": ""
   },
   "Personas/Alex Gonz\u00e1lez.md": {
@@ -240,9 +240,9 @@
     "semantic_hash": "54e384255bda781a7035f243d70c2e68"
   },
   "Preguntas abiertas.md": {
-    "mtime": 1796680714.6332102,
-    "seen": 1796680727.990516,
-    "ast_hash": "69d2bae17b205e9902ea32170fa24770",
+    "mtime": 1796835601.9173362,
+    "seen": 1796835614.907863,
+    "ast_hash": "81bc841c0abe6ce57cbf86ed9cc7e361",
     "semantic_hash": ""
   },
   "Proyecto/Aliados.md": {
@@ -330,15 +330,21 @@
     "semantic_hash": ""
   },
   "Documentos/comparacion-arquitecturas.html": {
-    "mtime": 1796832573.8826847,
-    "seen": 1796832575.58499,
-    "ast_hash": "0f89d08bcac9f7ab6a73e2e0246d5a40",
+    "mtime": 1796835601.9188366,
+    "seen": 1796835614.907863,
+    "ast_hash": "52f6b7394663a3d05862f0359e2d2107",
     "semantic_hash": ""
   },
   "Documentos/reunion-equipo-2026-12-09.html": {
-    "mtime": 1796832007.0539646,
-    "seen": 1796832019.1815803,
-    "ast_hash": "33b02318b2f1256ce183774d92f7954c",
+    "mtime": 1796835601.9193368,
+    "seen": 1796835614.907863,
+    "ast_hash": "52e5eeab68a01f0401a03edbedefee51",
+    "semantic_hash": ""
+  },
+  "Objetivo 2/Bater\u00eda de pruebas del asistente.md": {
+    "mtime": 1796835567.517876,
+    "seen": 1796835614.907863,
+    "ast_hash": "33a3da10b1696e995174f705429ed6f8",
     "semantic_hash": ""
   }
 }

@@ -15,7 +15,7 @@ Es el servicio que hay detrás del [[Asistente IA y bot]] y **la pieza central d
 - **Autor principal:** [[Daniel Ubaque]], con unos 40 commits. [[Milena González]] revisa y fusiona los PR.
 - Cada funcionalidad tiene su spec en `specs/`, con contexto, cambios, plan por fases y verificación. **Ese es el estilo que hay que seguir.**
 - Los cambios se prueban en un **ambiente de laboratorio** (su propio backend, base y bucket con prefijo `lab/`) antes de ir a producción.
-- ⚠️ **No hay pruebas automáticas en el repo.** Se menciona una batería `pruebas-ia/bateria.py`, pero no está versionada. Según Dani, la evaluación ha sido **manual**: se arma un banco de preguntas, se revisan las respuestas y se ajusta el contexto. **No está documentada.** Dani tiene un anexo con el flujo básico de pruebas y quedó en compartirlo ([[2026-12-02 Revisión de la plataforma]]).
+- ⚠️ **No hay pruebas automáticas en el repo.** Se menciona una batería `pruebas-ia/bateria.py`, pero no está versionada. Según Dani, la evaluación ha sido **manual**: se arma un banco de preguntas, se revisan las respuestas y se ajusta el contexto. **No está documentada.** Dani tiene un anexo con el flujo básico de pruebas y quedó en compartirlo ([[2026-12-02 Revisión de la plataforma]]). **Lo compartió el 9 de diciembre de 2026:** la batería de 55 preguntas con lo que se espera de cada una, los parámetros de producción y los prompts ([[Batería de pruebas del asistente]]). El script sigue sin estar en el repo.
 - **Despliegue:** cuando se fusiona un PR a `main`, GitHub Actions entra por SSH al servidor y ejecuta `git reset --hard` + `docker compose build` + `up -d --wait`. Ver [[Arquitectura y repositorios]].
 
 ## Arquitectura
@@ -65,7 +65,7 @@ flowchart LR
 - Medido antes: sistema 538 + herramientas 1.535 = **2.314 tokens por llamada**, y una pregunta encadena varias llamadas.
 - **`ToolRouter`** compara la pregunta con la descripción de cada herramienta usando el modelo de embeddings local, y solo declara las **3 más parecidas**. Algunas herramientas se declaran siempre, como `listar_sitios`. Con eso el costo fijo bajó a **941 tokens por llamada**.
 - Se probó quitar las declaraciones de herramientas después del primer turno y **se descartó**: el modelo empezaba a inventar resultados.
-- ⚠️ **La cifra de 941 tokens ya no vale** (revisado el 7 de diciembre de 2026, commit `633e716`): el prompt del sistema creció a 4.314 caracteres, unos 1.100 tokens estimados, y desde la segunda vuelta se declaran las 12 herramientas. Hay que volver a medir con el conteo real.
+- ⚠️ **La cifra de 941 tokens ya no vale** (revisado el 7 de diciembre de 2026, commit `633e716`): el prompt del sistema creció a 4.314 caracteres, unos 1.100 tokens estimados, y desde la segunda vuelta se declaran las 11 herramientas. Hay que volver a medir con el conteo real.
 - Los saludos y las preguntas frecuentes se responden con textos fijos, sin llamar al modelo.
 - Hay **trazas en el registro**: cada herramienta queda con sus argumentos y su resultado, y cada llamada al modelo con su costo. Pero no hay un tablero ni métricas agregadas.
 - **El costo del registro es una estimación**: `openai_compatible.py` divide los caracteres entre 4 antes de llamar. Los proveedores devuelven el conteo real en cada respuesta (`usage`; en Gemini, `usage_metadata`), pero **el código no lo lee** (revisado el 7 de diciembre de 2026, commit `633e716`).
@@ -87,7 +87,7 @@ Decisión de Juan, 7 de diciembre de 2026.
 
 **Para qué:** justificar con datos **cada cambio** al motor (prompt, herramientas, enrutador, orquestador) y **la elección de un modelo frente a otro**. Cada decisión queda respaldada por una corrida comparable con la anterior. Es también la mitigación del riesgo que nombra el Anexo 2: "respuestas poco precisas que afecten la credibilidad".
 
-- **Banco de preguntas versionado** en el repositorio. Cada pregunta lleva la respuesta esperada o los criterios para calificarla, su categoría (tema, tipo de entrada, herramienta que debería usar) y su fuente. Parte del banco que tiene Dani y de `pruebas-ia/bateria.py`; se le suman preguntas fuera de tema, que el bot debe rechazar, y términos del diccionario de campo.
+- **Banco de preguntas versionado** en el repositorio. Cada pregunta lleva la respuesta esperada o los criterios para calificarla, su categoría (tema, tipo de entrada, herramienta que debería usar) y su fuente. Parte de la batería de 55 preguntas que compartió Dani ([[Batería de pruebas del asistente]]); se le suman preguntas fuera de tema, que el bot debe rechazar, y términos del diccionario de campo.
 - **Decisión del frente de IA (9 de diciembre de 2026):** el banco vive en `ia-functions`, con los valores esperados incluidos, porque los datos que consulta el asistente son públicos. Por la misma razón, el revisor puede ser un modelo externo: Claude Opus, por API, con cuentas del frente. Lo califican a mano Juan y William para calibrarlo. El modelo pequeño responde y Opus revisa, califica y propone ajustes a las preguntas, al prompt y al modelo.
 - **Corrida:** el banco completo contra una configuración (modelo, prompt, versión del código). Las respuestas, los tokens, el costo y la latencia van a la misma tabla de la medición, marcados con el identificador de la corrida.
 - **Juez:** un modelo distinto del evaluado, con temperatura 0 y una rúbrica fija: exactitud frente a los datos de la plataforma, herramienta correcta, unidades, rechazo de lo que no es del proyecto y claridad para la comunidad.
@@ -98,6 +98,7 @@ Decisión de Juan, 7 de diciembre de 2026.
 
 ## RAG y embeddings
 
+- **Parámetros de producción** (documento de Dani, 9 de diciembre de 2026): 8 fragmentos recuperados con parecido mínimo de 0,78 (el código trae 4 y 0,3); fragmentos de 900 caracteres, máximo 1.400, con 150 de solapamiento ([[Batería de pruebas del asistente#Parámetros de producción]]).
 - **Fragmentación** por párrafos completos. Si un párrafo es muy largo se corta por frases, y el solapamiento son las frases finales del fragmento anterior.
 - **Embeddings:** el código ya soporta **`multilingual-e5-base`** (768 dimensiones, con los prefijos `query:` y `passage:`). La spec `embeddings-espanol.md` lo midió así: con `all-MiniLM-L6-v2`, el fragmento correcto quedaba en 2.º o 3.º lugar; con e5, 5 de 6 preguntas lo ponen de primero. Al cambiar de modelo, la base se reindexa sola al arrancar.
   - El valor por defecto en `config.py` y en `.env.example` sigue siendo MiniLM, pero **en producción corre `multilingual-e5`**. Lo confirmó Dani el 2 de diciembre de 2026, y dijo que los fragmentos son de unos 900 caracteres.

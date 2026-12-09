@@ -18,7 +18,9 @@ Las tareas usan el formato del plugin Tasks: `📅` es la fecha límite y `⏫` 
 - [ ] Montar **Prometheus y Grafana livianos** (servidor, contenedores, URLs) con un tablero que incluya la tabla de tokens. Primero en el servidor de pruebas de William ([[Infraestructura y proveedores de IA#Monitoreo: Prometheus y Grafana frente a Langfuse]])
 - [ ] Mostrar el flujo de evaluación, el diagrama y la [[Documentos#Comparación de arquitecturas|comparación de arquitecturas]] (acordar la regla de decisión) en la reunión de todo el equipo; William muestra su servidor de contenedores ([[2026-12-07 Dudas COLFLUX]]) 📅 2026-12-09 ⏫
 - [ ] Llevar a la reunión del miércoles las preguntas del cuestionario que quedaron sin responder ([[2026-12-07 Cuestionario técnico]]) 📅 2026-12-09
-- [ ] Recibir de [[Daniel Ubaque]] el banco de preguntas, las pruebas y el acceso a Cerebras ([[2026-12-07 Dudas COLFLUX]])
+- [x] Recibir de [[Daniel Ubaque]] el banco de preguntas y las pruebas ([[Batería de pruebas del asistente]]) ✅ 2026-12-09
+- [ ] Recibir de [[Daniel Ubaque]] el acceso a Cerebras ([[2026-12-07 Dudas COLFLUX]])
+- [ ] Completar el banco con lo que le falta a la batería: preguntas mixtas, válidas que parecen fuera de tema, wiki, registro por chat, Excel, grupos y sesión, más la intención y la herramienta esperadas de cada pregunta ([[Batería de pruebas del asistente#Lo que falta para la comparación de arquitecturas]])
 - [ ] Revisar con el equipo qué recomendaciones de la DTI le tocan al frente de IA (1 tableros de consumo, 2 llaves restringidas, 3 términos de los proveedores) ([[Infraestructura y proveedores de IA#Recomendaciones de la DTI]])
 - [ ] [[William Herrera]]: recuperar dónde anotó las claves accesibles desde internet ([[Hallazgos de seguridad y calidad]])
 - [ ] Diseñar el flujo de validación de las **mediciones dictadas por chat**: quién valida, con qué reglas, cómo se marca el origen y cómo pasa a la plataforma ([[Motor de IA (ia-functions)#Mediciones dictadas por chat]])

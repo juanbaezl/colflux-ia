@@ -113,7 +113,7 @@ flowchart LR
   FIJA -->|"No"| ROUTER["Enrutador por embeddings<br/>3 herramientas + fijas"]
   ROUTER --> DIC["Diccionario anticipado"]
   DIC --> LLM["Un solo agente<br/>prompt único"]
-  LLM <--> TOOLS["12 herramientas<br/>locales y MCP"]
+  LLM <--> TOOLS["11 herramientas<br/>locales y MCP"]
   LLM --> POST["Posproceso"] --> OUT(["Respuesta"])
 </pre></div>
 <p class="caption">Figura 1. Flujo actual de <code>/chat</code> en <code>ia-functions</code> (commit <code>633e716</code>).</p>
@@ -121,7 +121,7 @@ flowchart LR
 <h3>Lo que encontramos al revisarlo</h3>
 <div class="cards">
   <div class="card"><div class="big">~1.100</div><p>tokens estimados del prompt del sistema hoy (4.314 caracteres). Cuando se hizo el enrutador eran 538: cada regla nueva alarga todas las llamadas.</p></div>
-  <div class="card"><div class="big">12</div><p>herramientas declaradas desde la segunda vuelta del agente. El enrutador ahorra solo en la primera.</p></div>
+  <div class="card"><div class="big">11</div><p>herramientas declaradas desde la segunda vuelta del agente. El enrutador ahorra solo en la primera.</p></div>
   <div class="card"><div class="big">÷ 4</div><p>Así se calcula hoy el costo: caracteres entre 4. Los proveedores devuelven el conteo real, pero el código no lo lee.</p></div>
   <div class="card"><div class="big">Solo prompt</div><p>La regla de no responder lo que no es del proyecto vive solo en el prompt, y el modelo la incumple.</p></div>
 </div>

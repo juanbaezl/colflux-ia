@@ -78,7 +78,7 @@
     <div><b>Para:</b> equipo del Objetivo 2 (reunión del miércoles 9 de diciembre de 2026)</div>
     <div><b>Compara:</b> <code>ia-functions</code> en <code>main</code> (commit <code>633e716</code>) y el flujo propuesto por el frente de IA</div>
     <div><b>Estado:</b> diseño de la comparación. Todavía no hay corridas ni resultados</div>
-    <div><b>Versión:</b> 0.1.1 · 9 de diciembre de 2026 · Juan Baez</div>
+    <div><b>Versión:</b> 0.1.2 · 9 de diciembre de 2026 · Juan Baez</div>
   </div>
 </header>
 
@@ -129,7 +129,7 @@ flowchart TD
   FIJA -->|"No"| HIST["Historial: 6 turnos, 30 min, 6.000 caracteres"]
   HIST --> ROUTER["ToolRouter por embeddings<br/>3 herramientas más parecidas<br/>+ listar_sitios siempre<br/>+ grupos si hay sesión<br/>+ las exportables si piden Excel"]
   ROUTER --> DIC["Diccionario anticipado<br/>hasta 2 términos con parecido ≥ 0,86"]
-  DIC --> LLM["LLM con prompt único (~1.100 tokens)<br/>vuelta 1: herramientas elegidas<br/>vueltas 2 a 7: las 12 herramientas"]
+  DIC --> LLM["LLM con prompt único (~1.100 tokens)<br/>vuelta 1: herramientas elegidas<br/>vueltas 2 a 7: las 11 herramientas"]
   LLM -->|"Pide herramientas"| TOOLS["Herramientas locales y MCP"] --> LLM
   LLM -->|"Responde"| POST["Posproceso: texto plano, sin tablas,<br/>frase del diccionario, oferta de Excel"]
   POST --> OUT(["Respuesta"])
@@ -185,7 +185,7 @@ flowchart TD
   </tr>
   <tr>
     <td><strong>Elección de herramientas</strong></td>
-    <td>Enrutador por embeddings: 3 herramientas en la vuelta 1, más las fijas. <strong>Desde la vuelta 2 se declaran las 12</strong></td>
+    <td>Enrutador por embeddings: 3 herramientas en la vuelta 1, más las fijas. <strong>Desde la vuelta 2 se declaran las 11</strong></td>
     <td>Cada agente declara solo las suyas (de 3 a 5) en todas las vueltas. El enrutador sigue dentro del agente de datos, que es el que tiene más herramientas</td>
     <td><span class="tag ok">Costo</span> Menos tokens en las preguntas de varios pasos. <span class="tag warn">Riesgo</span> que al agente le falte la herramienta que necesitaba</td>
   </tr>
@@ -222,8 +222,8 @@ flowchart TD
   <tr><th>Tipo de pregunta</th><th>Actual</th><th>Propuesta</th><th>Se espera</th></tr>
   <tr><td>Saludo o «qué puedes hacer»</td><td>Respuesta fija, sin modelo</td><td>Igual</td><td>Igual</td></tr>
   <tr><td>Fuera de tema</td><td>Una llamada completa (prompt + herramientas), con riesgo de que conteste</td><td>Respuesta fija si el filtro es por embeddings; una llamada corta si es por LLM</td><td><span class="tag ok">Mucho menor</span></td></tr>
-  <tr><td>Una herramienta (p. ej. «¿qué es la turba?» o «metano en el sitio 254»)</td><td>2 llamadas: la vuelta 2 ya declara las 12 herramientas</td><td>2 llamadas con prompt corto y de 3 a 5 herramientas</td><td><span class="tag ok">Menor</span></td></tr>
-  <tr><td>Varios pasos (p. ej. buscar el sitio y después sus mediciones)</td><td>3 o más llamadas, todas desde la 2 con las 12 herramientas</td><td>3 o más llamadas con el subconjunto del agente</td><td><span class="tag ok">Menor</span>, y es donde más ahorra</td></tr>
+  <tr><td>Una herramienta (p. ej. «¿qué es la turba?» o «metano en el sitio 254»)</td><td>2 llamadas: la vuelta 2 ya declara las 11 herramientas</td><td>2 llamadas con prompt corto y de 3 a 5 herramientas</td><td><span class="tag ok">Menor</span></td></tr>
+  <tr><td>Varios pasos (p. ej. buscar el sitio y después sus mediciones)</td><td>3 o más llamadas, todas desde la 2 con las 11 herramientas</td><td>3 o más llamadas con el subconjunto del agente</td><td><span class="tag ok">Menor</span>, y es donde más ahorra</td></tr>
   <tr><td>Mixta (p. ej. «el humedal está hirviendo, ¿cuánto metano tiene Calostros?»)</td><td>Un agente con el diccionario y los datos a la vez</td><td>Va al agente general si la intención es dudosa</td><td><span class="tag warn">Igual o mayor</span> si se clasifica con LLM</td></tr>
 </table></div>
 <div class="callout warn">
@@ -256,7 +256,7 @@ flowchart TD
 <p>El auditor no entra en la comparación: no cambia la respuesta del momento. Se evalúa aparte, por cuántas fallas reales encuentra.</p>
 
 <h3>6.2 Banco de preguntas</h3>
-<p>Parte del banco que va a compartir Dani. Cada categoría prueba algo concreto de las dos arquitecturas:</p>
+<p>Parte de la <strong>batería de 55 preguntas</strong> que compartió Dani el 9 de diciembre, en 15 categorías y con lo que se espera de cada respuesta. Tiene huecos para esta comparación: una sola pregunta mixta, ninguna válida que parezca fuera de tema, solo 3 fuera de tema y ninguna de la wiki. El banco la completa con estas categorías:</p>
 <div class="scroll"><table>
   <tr><th>Categoría</th><th>Qué prueba</th><th>Ejemplos de fallas ya documentadas</th></tr>
   <tr><td>Datos y sitios</td><td>Herramienta correcta, sin inventar ni convertir unidades</td><td>Sitio con más metano respondido con una muestra; «sitio 254» no reconocido; comparar nmol con µmol</td></tr>
@@ -320,12 +320,12 @@ flowchart TD
   <tr><th>Qué</th><th>Por qué</th><th>Estado</th></tr>
   <tr><td>Medición real de tokens y costo</td><td>Sin ella no hay comparación de costo</td><td><span class="tag warn">Por hacer</span> Es el primer desarrollo</td></tr>
   <tr><td>Entorno local completo (backend, <code>ia-functions</code> y una copia de los datos)</td><td>Correr sin tocar producción y siempre con los mismos datos</td><td><span class="tag warn">Por definir</span> Datos de demostración o un respaldo de la base del backend</td></tr>
-  <tr><td>Banco de preguntas y pruebas del equipo</td><td>Es la base del banco</td><td><span class="tag warn">Pendiente</span> Dani lo comparte</td></tr>
+  <tr><td>Banco de preguntas y pruebas del equipo</td><td>Es la base del banco</td><td><span class="tag ok">Recibido</span> Batería de 55 preguntas (9 de diciembre); falta completarla</td></tr>
   <tr><td>Llaves de modelos</td><td>Para el modelo evaluado y para el juez</td><td><span class="tag warn">Parcial</span> El acceso a Cerebras (USD 10) lo comparte Dani; el juez (Claude Opus) va con cuentas del frente</td></tr>
   <tr><td>Cupo por minuto</td><td>Ver el cálculo abajo</td><td><span class="tag bad">Limita</span> en planes gratuitos</td></tr>
 </table></div>
 <div class="callout warn">
-  <p><strong>Cálculo de cupo.</strong> Un banco de 150 preguntas, a unas 2,5 llamadas por pregunta, son unas 375 llamadas por corrida. Cuatro configuraciones con tres repeticiones son <strong>unas 4.500 llamadas</strong>, más unas 1.800 del juez. Al límite gratuito de Cerebras (unas 5 peticiones por minuto) serían <strong>unas 15 horas</strong> solo del modelo evaluado. Hace falta un plan con más cupo, o repartir las corridas, y la medición sirve para estimar cuánto cuesta.</p>
+  <p><strong>Cálculo de cupo.</strong> Un banco de unas 100 preguntas (las 55 de la batería más las categorías que faltan), a unas 2,5 llamadas por pregunta, son unas 250 llamadas por corrida. Cuatro configuraciones con tres repeticiones son <strong>unas 3.000 llamadas</strong>, más unas 1.200 del revisor. Al límite gratuito de Cerebras (unas 5 peticiones por minuto) serían <strong>unas 10 horas</strong> solo del modelo evaluado. El 24 de septiembre una corrida tuvo 21 errores HTTP por ese límite. Hace falta el acceso con crédito, o repartir las corridas.</p>
 </div>
 
 <!-- 9 -->

@@ -11,7 +11,7 @@ Las que van a la reunión del lunes 7 de diciembre están ordenadas por persona 
 
 ### Abiertas
 
-- **Banco de preguntas** con que se ha probado el asistente (`pruebas-ia/bateria.py`) y las bases de reentrenamiento y de fallos: Dani dijo el 7 de diciembre que los comparte. Falta recibirlos ([[2026-12-07 Dudas COLFLUX]]).
+- ~~**Banco de preguntas** con que se ha probado el asistente (`pruebas-ia/bateria.py`)~~ **Resuelta (9 de diciembre de 2026):** Dani compartió el documento con la batería de 55 preguntas y sus criterios ([[Batería de pruebas del asistente]]). Siguen pendientes las bases de reentrenamiento y de fallos que mencionó el 7 de diciembre ([[2026-12-07 Dudas COLFLUX]]).
 - **¿Cuánto tiempo se deben guardar las conversaciones del chat?** Se define en la reunión con jurídica del **14 de diciembre de 2026** ([[2026-12-07 Dudas COLFLUX]]). Hoy `messages` guarda el texto completo de cada turno para siempre, sin forma de pedir que se borre. ¿Se define un plazo (por ejemplo, 90 días) o se anonimiza después de un tiempo? Hay que decidirlo con el equipo de ética y con jurídica ([[Motor de IA (ia-functions)#Lo que falta (verificado en el código)]], [[Insumos para lineamientos éticos]]).
   - **Decisión del frente de IA (Respuesta de Juan, 7 de diciembre de 2026):** sin esperar a jurídica, se diseña con **anonimización**, **borrado de chats e información a pedido del usuario**, **borrado periódico configurable** (para ajustarlo a lo que digan los abogados) y el criterio de que **si se roban la base de datos, no se vean datos relevantes**. Detalle en [[Insumos para lineamientos éticos#Decisiones de diseño del frente de IA]].
 - **Validaciones del bot** para darse por aceptado (TRL 6, comité científico, DTI): queda para la semana del 14 de diciembre.
