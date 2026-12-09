@@ -38,3 +38,7 @@ Versión 0.1.1 del 2 de diciembre de 2026, de Juan Baez.
 - lo que hace falta para correrla y las preguntas para la reunión del 9 de diciembre.
 
 Versión 0.1 del 7 de diciembre de 2026, de Juan Baez. Todavía no tiene resultados: el desarrollo empieza después de esa reunión.
+
+## Presentación de la reunión del 9 de diciembre
+
+[reunion-equipo-2026-12-09.html](reunion-equipo-2026-12-09.html). Es la versión corta de la [[#Comparación de arquitecturas]] para mostrar en la reunión semanal de todo el equipo: el flujo de evaluación, las dos arquitecturas, la regla de decisión, la medición de tokens y lo que el frente de IA necesita del equipo. Preparada por Juan Baez el 9 de diciembre de 2026.

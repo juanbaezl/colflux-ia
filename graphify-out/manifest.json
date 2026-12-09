@@ -6,9 +6,9 @@
     "semantic_hash": "bc5c234aa0b6e286ab7dff1c49880f9e"
   },
   "Documentos/Documentos.md": {
-    "mtime": 1796681849.1831536,
-    "seen": 1796681873.8518603,
-    "ast_hash": "ea55ed9f18e8ee031a4e76e8b40ea5af",
+    "mtime": 1796832014.4775496,
+    "seen": 1796832019.1815803,
+    "ast_hash": "8d3a1b8d8ef33b62aa21d820de57838c",
     "semantic_hash": ""
   },
   "Documentos/exploracion-motor-ia.html": {
@@ -333,6 +333,12 @@
     "mtime": 1796681825.886815,
     "seen": 1796681873.8518603,
     "ast_hash": "70ffc0d93b681c1cae2011cc8e55d912",
+    "semantic_hash": ""
+  },
+  "Documentos/reunion-equipo-2026-12-09.html": {
+    "mtime": 1796832007.0539646,
+    "seen": 1796832019.1815803,
+    "ast_hash": "33b02318b2f1256ce183774d92f7954c",
     "semantic_hash": ""
   }
 }
