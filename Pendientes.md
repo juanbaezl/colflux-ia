@@ -22,7 +22,7 @@ Las tareas usan el formato del plugin Tasks: `📅` es la fecha límite y `⏫` 
 - [ ] Reunión para conocer el ETL (por confirmar) ([[2026-12-09 Reunión semanal del equipo]]) 📅 2026-12-11
 - [ ] Llevar a la reunión del miércoles las preguntas del cuestionario que quedaron sin responder ([[2026-12-07 Cuestionario técnico]]) 📅 2026-12-09
 - [x] Recibir de [[Daniel Ubaque]] el banco de preguntas y las pruebas ([[Batería de pruebas del asistente]]) ✅ 2026-12-09
-- [ ] Recibir de [[Daniel Ubaque]] el acceso a Cerebras. Quedó en darlo entre el 9 y el 10 de diciembre ([[2026-12-07 Dudas COLFLUX]], [[2026-12-09 Reunión semanal del equipo]]) 📅 2026-12-10
+- [ ] Recibir de [[Daniel Ubaque]] el acceso a Cerebras y las claves que usa el equipo, para Juan y para William. Quedó en darlos entre el 9 y el 10 de diciembre; Juan se lo volvió a pedir esa tarde ([[2026-12-07 Dudas COLFLUX]], [[2026-12-09 Reunión semanal del equipo]]) 📅 2026-12-10
 - [x] Completar el banco con lo que le falta a la batería: preguntas mixtas, válidas que parecen fuera de tema, wiki, registro por chat, Excel, grupos y sesión, más la intención y la herramienta esperadas de cada pregunta ([[Batería de pruebas del asistente#Lo que falta para la comparación de arquitecturas]]) → [[Banco de evaluación]] ✅ 2026-12-09
 - [ ] Revisar con el equipo qué recomendaciones de la DTI le tocan al frente de IA (1 tableros de consumo, 2 llaves restringidas, 3 términos de los proveedores) ([[Infraestructura y proveedores de IA#Recomendaciones de la DTI]])
 - [ ] [[William Herrera]]: recuperar dónde anotó las claves accesibles desde internet ([[Hallazgos de seguridad y calidad]])
