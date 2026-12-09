@@ -15,7 +15,7 @@ Centraliza, estandariza y pone a disposición toda la información científica e
 | **Datos** | [[Andrea Chaparro]], [[Jenny Díaz]]. Martín apoya (por confirmar) |
 | **Inteligencia Artificial** | [[William Herrera]], Juan Baez |
 | **Desarrollo** | [[Daniel Ubaque]] (nube, GitHub e infraestructura), [[Viviana Bautista]] (carga y validación de datos) |
-| **Diseño** | [[Fabio Rodríguez]] (accesibilidad y sistema de diseño), [[Paola Lozano]] (arquitectura de información) |
+| **Diseño** | [[Fabio Rodríguez]] (accesibilidad y sistema de diseño; al parecer ya no sigue, 9 de diciembre de 2026), [[Paola Lozano]] (arquitectura de información) |
 
 > [!note] Cómo se ha trabajado hasta ahora
 > El organigrama está desactualizado. Hasta diciembre de 2026 todos trabajaban en todo, porque no había profesionales para cada frente. Con la llegada del equipo de IA y de diseño, la idea es repartir mejor el trabajo. (Fuente: [[2026-12-01 Reunión de inicio]].)

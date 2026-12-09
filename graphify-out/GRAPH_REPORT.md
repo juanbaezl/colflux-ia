@@ -1,17 +1,17 @@
 # Graph Report - Equipo IA  (2026-12-09)
 
 ## Corpus Check
-- 54 files · ~66,399 words
+- 55 files · ~67,137 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 3 file(s) not represented in the graph (top: (none) 3)
 
 ## Summary
-- 512 nodes · 923 edges · 25 communities (23 shown, 2 thin omitted)
-- Extraction: 85% EXTRACTED · 14% INFERRED · 0% AMBIGUOUS · INFERRED: 133 edges (avg confidence: 0.86)
+- 518 nodes · 941 edges · 26 communities (24 shown, 2 thin omitted)
+- Extraction: 86% EXTRACTED · 14% INFERRED · 0% AMBIGUOUS · INFERRED: 133 edges (avg confidence: 0.86)
 - Token cost: 866,901 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `c4a23c96`
+- Built from commit: `bb0247ed`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -21,8 +21,8 @@
 - Hallazgos de seguridad y calidad.md
 - Diagnóstico del motor y propuestas
 - Carga de datos y backend
-- Reunión semanal y diseño
-- Proyecto COLFLUX (Sistema Integrado de Observación y Cuantificación de Carbono)
+- Reunión semanal del equipo — 9 de diciembre de 2026
+- Aliados.md
 - Dudas COLFLUX (7 de diciembre de 2026)
 - Retos técnicos.md
 - Monitoreo comunitario y bot
@@ -31,36 +31,37 @@
 - Exploración y diagnóstico del motor de IA (Anexo 1)
 - Base armonizada de flujos del OE1
 - Arquitectura y repositorios
-- Preguntas abiertas.md
+- Bug: el glosario solo ayuda en los primeros 30 s
 - Emisiones y ubicaciones sensibles
 - OE2, actividades y acceso
 - Cuestionario del lunes
 - Base armonizada de flujos del OE1
-- Inventario nacional de GEI
+- Flujo propuesto: orquestador con agentes por intención
 - Búsqueda y evaluación
 - Apoyo administrativo
 - Anexo 3 presupuesto (talento humano)
+- Proyecto COLFLUX (Sistema Integrado de Observación y Cuantificación de Carbono)
 - Batería de pruebas del asistente
 
 ## God Nodes (most connected - your core abstractions)
 1. `Reunión semanal OB2 (2026-12-01)` - 32 edges
-2. `Revisión de la plataforma (2026-12-02)` - 27 edges
-3. `Motor de IA (ia-functions)` - 26 edges
+2. `Motor de IA (ia-functions)` - 27 edges
+3. `Revisión de la plataforma (2026-12-02)` - 27 edges
 4. `Carga de datos y plantillas` - 26 edges
 5. `Asistente IA y bot de mensajería` - 23 edges
 6. `Preparación reunión técnica (2026-12-02)` - 21 edges
 7. `Cuestionario técnico (2026-12-07)` - 20 edges
 8. `Arquitectura y repositorios` - 20 edges
 9. `Catálogo de funcionalidades y roadmap` - 19 edges
-10. `Daniel Ubaque` - 18 edges
+10. `Daniel Ubaque` - 19 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Exigencia de Nariño de acceso solo con login` --semantically_similar_to--> `Login o datos abiertos`  [INFERRED] [semantically similar]
   Proyecto/Cocreación con aliados.md → Objetivo 2/Retos técnicos.md
-- `Búsqueda híbrida e índice vectorial` --semantically_similar_to--> `Búsqueda híbrida (pgvector + texto en español de PostgreSQL)`  [INFERRED] [semantically similar]
-  Reuniones/2026-12-02 Preparación reunión técnica.md → Objetivo 2/Motor de IA (ia-functions).md
 - `Riesgos técnicos de la plataforma` --semantically_similar_to--> `Tarea: evaluación automática con banco de preguntas y modelo juez`  [INFERRED] [semantically similar]
   Proyecto/Anexo 2 - Documento técnico.md → Pendientes.md
+- `Búsqueda híbrida e índice vectorial` --semantically_similar_to--> `Búsqueda híbrida (pgvector + texto en español de PostgreSQL)`  [INFERRED] [semantically similar]
+  Reuniones/2026-12-02 Preparación reunión técnica.md → Objetivo 2/Motor de IA (ia-functions).md
 - `Tarea: derivar el historial del chat del token verificado` --semantically_similar_to--> `Derivar el usuario del token verificado`  [INFERRED] [semantically similar]
   Pendientes.md → Objetivo 2/Hallazgos de seguridad y calidad.md
 - `Plataforma de TRL 2 a TRL 6` --semantically_similar_to--> `Meta de madurez TRL 2 a TRL 6`  [INFERRED] [semantically similar]
@@ -83,35 +84,35 @@
 - **Propuestas para la arquitectura del bot (2 de diciembre)** — reuniones_2026_12_02_revisión_de_la_plataforma_orquestador_de_agentes, reuniones_2026_12_02_revisión_de_la_plataforma_clasificador_barato, reuniones_2026_12_02_revisión_de_la_plataforma_barreras_de_tema, reuniones_2026_12_02_revisión_de_la_plataforma_herramientas_mcp, reuniones_2026_12_02_revisión_de_la_plataforma_evaluación_automática [INFERRED 0.85]
 - **Reglas de confidencialidad y privacidad del vault** — claude_confidencialidad, claude_sin_temas_personales, claude_seguridad_reportes_privados, claude_graphify_confidencialidad [INFERRED 0.85]
 
-## Communities (25 total, 2 thin omitted)
+## Communities (26 total, 2 thin omitted)
 
 ### Community 0 - "Objetivo 2.md"
-Cohesion: 0.06
-Nodes (55): Formulario web Reportar (demo), Asistente IA y bot de mensajería, Canal WhatsApp (requerido por el Anexo 2; Telegram no cuenta como cumplimiento), ChatWidget, colflux-backend-ia, Frontend React + TypeScript + Vite, Insights IA (deshabilitado), Backend y frontend (codigo) (+47 more)
+Cohesion: 0.05
+Nodes (65): Flujo para reportar un dato, Formulario web Reportar (demo), Asistente IA y bot de mensajería, Opciones para WhatsApp (Cloud API, BSP, sin código, no oficiales), Canal WhatsApp (requerido por el Anexo 2; Telegram no cuenta como cumplimiento), ChatWidget, colflux-backend-ia, Frontend React + TypeScript + Vite (+57 more)
 
 ### Community 1 - "Reuniones y equipo"
-Cohesion: 0.07
-Nodes (46): Inducción del frente de IA por cuestionario, Tarea: armar el cuestionario de dudas, Tarea: reportar en privado los hallazgos de seguridad, Andrea Chaparro, Daniel Ubaque, Martín Otálora, Diccionario de términos de campo (Diccionario.xlsx), Viviana Bautista (+38 more)
+Cohesion: 0.05
+Nodes (74): Frentes del equipo del Objetivo 2, Tarea: armar el cuestionario de dudas, Tarea: reportar en privado los hallazgos de seguridad, Alex González, Andrea Chaparro, Daniel Ubaque, Directorio, Alejo (+66 more)
 
 ### Community 2 - "Hallazgos de seguridad y calidad.md"
-Cohesion: 0.08
-Nodes (26): Ausencia de pruebas automáticas, Configuración insegura por defecto (DEBUG, SECRET_KEY, CORS), Hallazgo 1: reglas de autollenado escriben sin autenticación, Hallazgo 2: instituciones editables sin autenticación, Hallazgo 3: usuarios y responsables públicos sin login, Hallazgo 4: historial del chat no protegido, Hallazgo 5: posible SSRF y lectura de archivos en el ETL, Hallazgo 6: VITE_API_URL http:/ia (descartado) (+18 more)
+Cohesion: 0.06
+Nodes (33): Ajuste de contraste de colores de marca, Criterios MinTIC y WCAG 2.1 y 2.2, Guía de accesibilidad para quien publica contenido, Referente Mapa Pueblos (Alianza por los Bosques), Sistema de diseño v0.0.1, Ausencia de pruebas automáticas, Configuración insegura por defecto (DEBUG, SECRET_KEY, CORS), Hallazgo 1: reglas de autollenado escriben sin autenticación (+25 more)
 
 ### Community 3 - "Diagnóstico del motor y propuestas"
-Cohesion: 0.09
-Nodes (32): AgentOrchestrator (agente conversacional único), Anexo 2 Documento técnico COLFLUX v7, Arquitectura hexagonal (domain, adapters, container.py), Bot de Telegram @COLFLUXBOT, Base COLFLUX-IA (PostgreSQL 18 + pgvector), Lo que se mantiene igual (variables, endpoints, herramientas, tablas), Diagnóstico del motor de IA (faltantes y riesgos), Exploración y diagnóstico del motor de IA (Anexo 1) (+24 more)
+Cohesion: 0.07
+Nodes (39): AgentOrchestrator (agente conversacional único), Anexo 2 Documento técnico COLFLUX v7, Arquitectura hexagonal (domain, adapters, container.py), Bot de Telegram @COLFLUXBOT, Principio: el código hace lo que el modelo hace mal (posproceso), Base COLFLUX-IA (PostgreSQL 18 + pgvector), Lo que se mantiene igual (variables, endpoints, herramientas, tablas), Diagnóstico del motor de IA (faltantes y riesgos) (+31 more)
 
 ### Community 4 - "Carga de datos y backend"
 Cohesion: 0.08
-Nodes (32): Validación de fotos en dos pasos, GET /api/auth/me/, Backend Django (app unica), Endpoints ia-carga (subir, confirmar), Modelo de datos Django, Permisos: DataPortalModelViewSet abierto por defecto, Falta campo de origen por medicion, Estandar BADM de AmeriFlux (+24 more)
+Nodes (30): Validación de fotos en dos pasos, GET /api/auth/me/, Backend Django (app unica), Endpoints ia-carga (subir, confirmar), Modelo de datos Django, Permisos: DataPortalModelViewSet abierto por defecto, Falta campo de origen por medicion, Estandar BADM de AmeriFlux (+22 more)
 
-### Community 5 - "Reunión semanal y diseño"
-Cohesion: 0.08
-Nodes (34): Ajuste de contraste de colores de marca, Criterios MinTIC y WCAG 2.1 y 2.2, Guía de accesibilidad para quien publica contenido, Referente Mapa Pueblos (Alianza por los Bosques), Sistema de diseño v0.0.1, Problemas de UX y accesibilidad del frontend, Frentes del equipo del Objetivo 2, Wiki del equipo (colflux/context, MkDocs Material) (+26 more)
+### Community 5 - "Reunión semanal del equipo — 9 de diciembre de 2026"
+Cohesion: 0.40
+Nodes (5): Asistencia, Decisiones, Lo que presentó el frente de IA, Próximas reuniones, Reunión semanal del equipo — 9 de diciembre de 2026
 
-### Community 6 - "Proyecto COLFLUX (Sistema Integrado de Observación y Cuantificación de Carbono)"
-Cohesion: 0.29
-Nodes (8): Proyecto COLFLUX (Sistema Integrado de Observación y Cuantificación de Carbono), Gobernanza: comités directivo, técnico y científico, Meta TRL 6, 9 ventanas (sitios piloto) en 8 departamentos, César Melo, Liana Padilla, Marian Cabrera, Yeraldin Roa
+### Community 6 - "Aliados.md"
+Cohesion: 0.10
+Nodes (23): Gobernanza: comités directivo, técnico y científico, Validación previa con las comunidades, César Melo, Juan Carlos Benavides, Liana Padilla, Marian Cabrera, Yeraldin Roa, CDA (corporación ambiental de Guainía, Guaviare y Vaupés) (+15 more)
 
 ### Community 7 - "Dudas COLFLUX (7 de diciembre de 2026)"
 Cohesion: 0.20
@@ -130,24 +131,24 @@ Cohesion: 0.12
 Nodes (17): Banco de evaluación del asistente, Campos de cada pregunta, Descarga en Excel (X), En el límite (L): válidas que parecen fuera de tema, Fuera de tema (F), Grupos de observación de Telegram (G), Lenguaje de la comunidad (V), Manipulación (I) (+9 more)
 
 ### Community 11 - "Vault y documentos"
-Cohesion: 0.12
-Nodes (19): Convenciones del vault del frente de IA, Estructura del vault (carpetas y notas), Graphify (grafo de conocimiento de las notas), Exploración del motor de IA (entrada del índice), Exploración del proyecto (exploracion-proyecto.html), Documentos (índice de HTML del frente de IA), Resumen para la integración con William, P8 Pruebas y seguridad en cada pull request (+11 more)
+Cohesion: 0.17
+Nodes (11): Convenciones del vault del frente de IA, Estructura del vault (carpetas y notas), Graphify (grafo de conocimiento de las notas), Exploración del motor de IA (entrada del índice), Exploración del proyecto (exploracion-proyecto.html), Documentos (índice de HTML del frente de IA), Resumen para la integración con William, P8 Pruebas y seguridad en cada pull request (+3 more)
 
 ### Community 12 - "Exploración y diagnóstico del motor de IA (Anexo 1)"
-Cohesion: 0.20
-Nodes (11): Anexo 2 documento técnico v7, Exploración del proyecto COLFLUX (Anexo 2, v0.1), Documento de funcionalidades (58 en 12 módulos; F08, F54-F56), William Herrera, Agentes de datos, documentos, campo y carga, Auditor fuera de línea, Resumen para integrar con William, Filtro de tema (+3 more)
+Cohesion: 0.24
+Nodes (11): Anexo 2 documento técnico v7, Exploración del proyecto COLFLUX (Anexo 2, v0.1), Documento de funcionalidades (58 en 12 módulos; F08, F54-F56), Juan Baez, TH082 Especialista desarrollo AI (Ingeniero de Integración IA/API), William Herrera, Resumen para integrar con William, Juan Baez (+3 more)
 
 ### Community 13 - "Base armonizada de flujos del OE1"
-Cohesion: 0.25
-Nodes (9): Base armonizada de flujos del OE1, Juan Baez, OE1 · Generar (investigación y campo), OE3 · Transferir (apropiación social, OTEC), Preguntas candidatas (rol, datos, parques, proyecto), Deficiencia en generación, gestión y transferencia del conocimiento de carbono, TH082 Especialista desarrollo AI (Ingeniero de Integración IA/API), Juan Baez (+1 more)
+Cohesion: 0.20
+Nodes (10): Base armonizada de flujos del OE1, Datos históricos del laboratorio (Ecopetrol, IDEAM, SWAMP, Amazonas, Chemonics), Datos personales en archivos fuente, Lineamientos éticos como prerrequisito, OE1 · Generar (investigación y campo), OE3 · Transferir (apropiación social, OTEC), Preguntas candidatas (rol, datos, parques, proyecto), Deficiencia en generación, gestión y transferencia del conocimiento de carbono (+2 more)
 
 ### Community 14 - "Arquitectura y repositorios"
-Cohesion: 0.08
-Nodes (35): Base colflux-DB (PostgreSQL 16 + PostGIS), Base COLFLUX-IA (PostgreSQL 18 + pgvector), Desarrollo local con docker compose, Despliegue con GitHub Actions por SSH, Flujo de trabajo con Git (feature/fix por PR), Rutas de nginx, Arquitectura y repositorios, Produccion en AWS Lightsail (+27 more)
+Cohesion: 0.06
+Nodes (44): Base colflux-DB (PostgreSQL 16 + PostGIS), Base COLFLUX-IA (PostgreSQL 18 + pgvector), Desarrollo local con docker compose, Despliegue con GitHub Actions por SSH, Flujo de trabajo con Git (feature/fix por PR), Rutas de nginx, Arquitectura y repositorios, Produccion en AWS Lightsail (+36 more)
 
-### Community 15 - "Preguntas abiertas.md"
-Cohesion: 0.08
-Nodes (31): Cruce de fotos con mediciones (IDEAM, SWAMP), Flujo para reportar un dato, Monitoreo participativo con el Objetivo 3, Opciones para WhatsApp (Cloud API, BSP, sin código, no oficiales), Vocabulario local de los territorios, F58 Protección de datos personales (Habeas Data), F63 Extracción de observaciones cualitativas, Hallazgo 7: archivos subidos y ubicación expuestos (+23 more)
+### Community 15 - "Bug: el glosario solo ayuda en los primeros 30 s"
+Cohesion: 0.67
+Nodes (3): Bug: el glosario solo ayuda en los primeros 30 s, Glosario de campo para Whisper (glosario_campo.txt), Propuesta de hotwords y glosario por sitio para Whisper
 
 ### Community 16 - "Emisiones y ubicaciones sensibles"
 Cohesion: 0.40
@@ -162,16 +163,20 @@ Cohesion: 0.29
 Nodes (8): Cuestionario del lunes 7 de diciembre (27 preguntas), Dani (motor de IA e infraestructura), Frentes para repartir entre Juan y William, Hallazgos de seguridad y privacidad, Historial (6 turnos, 30 min, sin retención), Milena (coordinación y decisiones), Mediciones dictadas en pendiente_etl, Viviana (backend y ETL)
 
 ### Community 19 - "Base armonizada de flujos del OE1"
-Cohesion: 0.17
-Nodes (12): Biomasa (alometría, DAP), Cámaras de flujo, Datos históricos del laboratorio (Ecopetrol, IDEAM, SWAMP, Amazonas, Chemonics), Datos personales en archivos fuente, Factores de emisión, Lineamientos éticos como prerrequisito, Materia orgánica muerta (MOM), Unidades mezcladas en las fuentes (+4 more)
-
-### Community 20 - "Inventario nacional de GEI"
 Cohesion: 0.29
-Nodes (7): Principio: el código hace lo que el modelo hace mal (posproceso), Datos de actividad, IDEAM (gobernanza de datos e inventario de GEI), Inventario nacional de GEI, NDC (compromiso ante el Acuerdo de París), Teledetección (Sentinel-1, ALOS PALSAR, GEE), Trazabilidad y citar la fuente
+Nodes (7): Biomasa (alometría, DAP), Cámaras de flujo, Factores de emisión, Materia orgánica muerta (MOM), Unidades mezcladas en las fuentes, Base armonizada de flujos del OE1, Unidades mezcladas
+
+### Community 20 - "Flujo propuesto: orquestador con agentes por intención"
+Cohesion: 0.50
+Nodes (4): Agentes de datos, documentos, campo y carga, Auditor fuera de línea, Filtro de tema, Flujo propuesto: orquestador con agentes por intención
 
 ### Community 23 - "Anexo 3 presupuesto (talento humano)"
 Cohesion: 0.33
 Nodes (6): Anexo 3 presupuesto (talento humano), TH019 Experto interface IA, TH081 Líder desarrollo AI, TH083 Desarrolladores de software, TH019 Experto interface IA, TH081 Líder desarrollo AI
+
+### Community 24 - "Proyecto COLFLUX (Sistema Integrado de Observación y Cuantificación de Carbono)"
+Cohesion: 0.67
+Nodes (3): Proyecto COLFLUX (Sistema Integrado de Observación y Cuantificación de Carbono), Meta TRL 6, 9 ventanas (sitios piloto) en 8 departamentos
 
 ### Community 26 - "Batería de pruebas del asistente"
 Cohesion: 0.33
@@ -186,23 +191,23 @@ Nodes (6): Batería de pruebas del asistente, Cómo se usa, La batería, Lo que 
   Documentos/resumen-integracion-william.html · relation: conceptually_related_to
 
 ## Knowledge Gaps
-- **103 isolated node(s):** `Ingesta multiformato (audio, archivos, imágenes)`, `Meta: reunir toda la información de carbono de Colombia`, `Pruebas en cada PR + Bandit + revisión OWASP`, `Evaluación automática (LLM genera, responde y califica)`, `Código de perfil de William (TH081 o TH019)` (+98 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 136 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **102 isolated node(s):** `colflux-backend-ia`, `Arquitectura hexagonal (domain/adapters/bootstrap)`, `Actividades 2.2 y 2.3 Prototipo y despliegue`, `Meta ampliada: toda la información de carbono de Colombia`, `2.4.3 Integración del LICOR 7810` (+97 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 139 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **2 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Motor de IA (ia-functions)` connect `Objetivo 2.md` to `Reuniones y equipo`, `Hallazgos de seguridad y calidad.md`, `Diagnóstico del motor y propuestas`, `Carga de datos y backend`, `Reunión semanal y diseño`, `Vault y documentos`, `Arquitectura y repositorios`, `Preguntas abiertas.md`?**
-  _High betweenness centrality (0.409) - this node is a cross-community bridge._
+- **Why does `Motor de IA (ia-functions)` connect `Objetivo 2.md` to `Reuniones y equipo`, `Hallazgos de seguridad y calidad.md`, `Diagnóstico del motor y propuestas`, `Carga de datos y backend`, `Vault y documentos`, `Arquitectura y repositorios`?**
+  _High betweenness centrality (0.413) - this node is a cross-community bridge._
 - **Are the 7 inferred relationships involving `Reunión semanal OB2 (2026-12-01)` (e.g. with `Alejo` and `Camilo Chica`) actually correct?**
   _`Reunión semanal OB2 (2026-12-01)` has 7 INFERRED edges - model-reasoned connections that need verification._
-- **What connects `Ingesta multiformato (audio, archivos, imágenes)`, `Meta: reunir toda la información de carbono de Colombia`, `Pruebas en cada PR + Bandit + revisión OWASP` to the rest of the system?**
-  _103 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **What connects `colflux-backend-ia`, `Arquitectura hexagonal (domain/adapters/bootstrap)`, `Actividades 2.2 y 2.3 Prototipo y despliegue` to the rest of the system?**
+  _102 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Objetivo 2.md` be split into smaller, more focused modules?**
-  _Cohesion score 0.05641025641025641 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.05126452494873548 - nodes in this community are weakly interconnected._
 - **Why does `ia-functions (motor de IA)` connect `Diagnóstico del motor y propuestas` to `Objetivo 2.md`?**
-  _High betweenness centrality (0.355) - this node is a cross-community bridge._
+  _High betweenness centrality (0.354) - this node is a cross-community bridge._
 
 ### Low-confidence Hints
 _AMBIGUOUS edges — the extractor was unsure. Verify before acting on these._

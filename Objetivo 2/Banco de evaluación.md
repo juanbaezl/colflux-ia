@@ -250,11 +250,13 @@ Para medir el filtro de tema quedan **12 preguntas que deben rechazarse** (B43, 
 - el flujo de evaluación (banco, modelo pequeño que responde, Opus que revisa, calibración a mano por Juan y William);
 - la medición propia de tokens con Prometheus y Grafana, sin Langfuse;
 - las corridas A0 a A3 y la regla de decisión;
-- dónde vive el banco (en `ia-functions`).
+- dónde vive el banco (en `ia-functions`);
+- **dónde va el código:** en una rama nueva de `ia-functions` ([[2026-12-09 Reunión semanal del equipo]]);
+- **los datos:** se empieza con los de demostración (`seed_ghg_data`) y después se repite con la copia de los datos reales que pasa el equipo ([[2026-12-09 Reunión semanal del equipo]]).
 
 **Falta:**
-- el acceso a Cerebras, que comparte Dani;
-- la copia de los datos del backend: los de demostración o un respaldo real.
+- el acceso a Cerebras, que Dani quedó en compartir entre el 9 y el 10 de diciembre;
+- la copia de los datos reales, que llega después (mientras tanto se usan los de demostración).
 
 **Orden propuesto:**
 1. Levantar el entorno local completo (backend con datos, `ia-functions` con el diccionario v2 y la wiki).

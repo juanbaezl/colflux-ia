@@ -37,7 +37,7 @@ Versión 0.1.1 del 2 de diciembre de 2026, de Juan Baez.
 - las corridas, una pieza a la vez (A0 a A3), el banco, las métricas y la regla de decisión;
 - lo que hace falta para correrla y las preguntas para la reunión del 9 de diciembre.
 
-Versión 0.1.3 del 9 de diciembre de 2026, de Juan Baez. Todavía no tiene resultados: el desarrollo empieza después de esa reunión.
+Versión 0.1.4 del 9 de diciembre de 2026, de Juan Baez. Todo el equipo la aprobó en la [[2026-12-09 Reunión semanal del equipo]]. Todavía no tiene resultados: el desarrollo empieza en una rama nueva de `ia-functions`.
 
 ## Presentación de la reunión del 9 de diciembre
 

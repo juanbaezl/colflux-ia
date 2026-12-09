@@ -6,9 +6,9 @@
     "semantic_hash": "bc5c234aa0b6e286ab7dff1c49880f9e"
   },
   "Documentos/Documentos.md": {
-    "mtime": 1796835928.677278,
-    "seen": 1796835935.6068556,
-    "ast_hash": "2c9c08f5dda944fd81157ea342172590",
+    "mtime": 1796850209.8385527,
+    "seen": 1796850235.6401482,
+    "ast_hash": "d47160ccf2f75d57bc6a56a5f1aa94e2",
     "semantic_hash": ""
   },
   "Documentos/exploracion-motor-ia.html": {
@@ -96,16 +96,16 @@
     "semantic_hash": ""
   },
   "Objetivo 2/Motor de IA (ia-functions).md": {
-    "mtime": 1796835928.676772,
-    "seen": 1796835935.6068556,
-    "ast_hash": "db13f26cdf44ab5da94d9d190192553b",
+    "mtime": 1796850209.8370056,
+    "seen": 1796850235.6401482,
+    "ast_hash": "9d66edceafadeb62537229cd25b552ba",
     "semantic_hash": ""
   },
   "Objetivo 2/Objetivo 2.md": {
-    "mtime": 1796396429.2376733,
-    "seen": 1796397278.1725485,
-    "ast_hash": "0dbb9c9dc8f3ae079c0db621c5ebc075",
-    "semantic_hash": "0dbb9c9dc8f3ae079c0db621c5ebc075"
+    "mtime": 1796850214.5802176,
+    "seen": 1796850235.6401482,
+    "ast_hash": "cde0597f630a76a496c65177ad1c1137",
+    "semantic_hash": ""
   },
   "Objetivo 2/Plan de trabajo OE2.md": {
     "mtime": 1796396429.2382326,
@@ -132,9 +132,9 @@
     "semantic_hash": "fbc533d15e917529da0e0746a5a6aa0e"
   },
   "Pendientes.md": {
-    "mtime": 1796835928.676772,
-    "seen": 1796835935.6068556,
-    "ast_hash": "a9e4f88fd2d90283dfb616fa8ae5a6be",
+    "mtime": 1796850209.836372,
+    "seen": 1796850235.6401482,
+    "ast_hash": "54cdcccc83e4ed6a2dad44a8b7e808fd",
     "semantic_hash": ""
   },
   "Personas/Alex Gonz\u00e1lez.md": {
@@ -168,10 +168,10 @@
     "semantic_hash": "ea3bcae4b48abfe39ad57fd8d0af3843"
   },
   "Personas/Fabio Rodr\u00edguez.md": {
-    "mtime": 1796231351.257632,
-    "seen": 1796395874.4117603,
-    "ast_hash": "7afe86920671ffe633923648b17bb367",
-    "semantic_hash": "7afe86920671ffe633923648b17bb367"
+    "mtime": 1796850209.8375466,
+    "seen": 1796850235.6401482,
+    "ast_hash": "f85f7a44ff5c91817afd2b8d1d3cb288",
+    "semantic_hash": ""
   },
   "Personas/Jenny D\u00edaz.md": {
     "mtime": 1796231351.2274637,
@@ -330,9 +330,9 @@
     "semantic_hash": ""
   },
   "Documentos/comparacion-arquitecturas.html": {
-    "mtime": 1796835928.677278,
-    "seen": 1796835935.6068556,
-    "ast_hash": "b50fd4441ad05c195b26c79926a63ba8",
+    "mtime": 1796850209.8380501,
+    "seen": 1796850235.6401482,
+    "ast_hash": "764f28ab74510ff40ec6b44fc1079b41",
     "semantic_hash": ""
   },
   "Documentos/reunion-equipo-2026-12-09.html": {
@@ -348,9 +348,15 @@
     "semantic_hash": ""
   },
   "Objetivo 2/Banco de evaluaci\u00f3n.md": {
-    "mtime": 1796835928.6751902,
-    "seen": 1796835935.6068556,
-    "ast_hash": "e240942519d27d91776fd9691289203c",
+    "mtime": 1796850209.836372,
+    "seen": 1796850235.6401482,
+    "ast_hash": "7c6b9dac4fab85c78aea8c1b23c5d4a7",
+    "semantic_hash": ""
+  },
+  "Reuniones/2026-12-09 Reuni\u00f3n semanal del equipo.md": {
+    "mtime": 1796850189.648044,
+    "seen": 1796850235.6401482,
+    "ast_hash": "7e9aaeaac8325e4be43418c032912eda",
     "semantic_hash": ""
   }
 }
