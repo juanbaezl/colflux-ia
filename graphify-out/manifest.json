@@ -6,9 +6,9 @@
     "semantic_hash": "bc5c234aa0b6e286ab7dff1c49880f9e"
   },
   "Documentos/Documentos.md": {
-    "mtime": 1796835601.9198363,
-    "seen": 1796835614.907863,
-    "ast_hash": "4460e1e441c9307ae8b00b038e4df699",
+    "mtime": 1796835928.677278,
+    "seen": 1796835935.6068556,
+    "ast_hash": "2c9c08f5dda944fd81157ea342172590",
     "semantic_hash": ""
   },
   "Documentos/exploracion-motor-ia.html": {
@@ -96,9 +96,9 @@
     "semantic_hash": ""
   },
   "Objetivo 2/Motor de IA (ia-functions).md": {
-    "mtime": 1796835601.9178362,
-    "seen": 1796835614.907863,
-    "ast_hash": "d32f321cde6bca60210076807e079900",
+    "mtime": 1796835928.676772,
+    "seen": 1796835935.6068556,
+    "ast_hash": "db13f26cdf44ab5da94d9d190192553b",
     "semantic_hash": ""
   },
   "Objetivo 2/Objetivo 2.md": {
@@ -132,9 +132,9 @@
     "semantic_hash": "fbc533d15e917529da0e0746a5a6aa0e"
   },
   "Pendientes.md": {
-    "mtime": 1796835601.9183364,
-    "seen": 1796835614.907863,
-    "ast_hash": "d912d9f1a0bba74cf55e5225b1857a1a",
+    "mtime": 1796835928.676772,
+    "seen": 1796835935.6068556,
+    "ast_hash": "a9e4f88fd2d90283dfb616fa8ae5a6be",
     "semantic_hash": ""
   },
   "Personas/Alex Gonz\u00e1lez.md": {
@@ -330,9 +330,9 @@
     "semantic_hash": ""
   },
   "Documentos/comparacion-arquitecturas.html": {
-    "mtime": 1796835601.9188366,
-    "seen": 1796835614.907863,
-    "ast_hash": "52f6b7394663a3d05862f0359e2d2107",
+    "mtime": 1796835928.677278,
+    "seen": 1796835935.6068556,
+    "ast_hash": "b50fd4441ad05c195b26c79926a63ba8",
     "semantic_hash": ""
   },
   "Documentos/reunion-equipo-2026-12-09.html": {
@@ -342,9 +342,15 @@
     "semantic_hash": ""
   },
   "Objetivo 2/Bater\u00eda de pruebas del asistente.md": {
-    "mtime": 1796835567.517876,
-    "seen": 1796835614.907863,
-    "ast_hash": "33a3da10b1696e995174f705429ed6f8",
+    "mtime": 1796835928.6757507,
+    "seen": 1796835935.6068556,
+    "ast_hash": "e3ca77399e0be272d0df151ac0af2f72",
+    "semantic_hash": ""
+  },
+  "Objetivo 2/Banco de evaluaci\u00f3n.md": {
+    "mtime": 1796835928.6751902,
+    "seen": 1796835935.6068556,
+    "ast_hash": "e240942519d27d91776fd9691289203c",
     "semantic_hash": ""
   }
 }

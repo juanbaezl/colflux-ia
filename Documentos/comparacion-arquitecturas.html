@@ -78,7 +78,7 @@
     <div><b>Para:</b> equipo del Objetivo 2 (reunión del miércoles 9 de diciembre de 2026)</div>
     <div><b>Compara:</b> <code>ia-functions</code> en <code>main</code> (commit <code>633e716</code>) y el flujo propuesto por el frente de IA</div>
     <div><b>Estado:</b> diseño de la comparación. Todavía no hay corridas ni resultados</div>
-    <div><b>Versión:</b> 0.1.2 · 9 de diciembre de 2026 · Juan Baez</div>
+    <div><b>Versión:</b> 0.1.3 · 9 de diciembre de 2026 · Juan Baez</div>
   </div>
 </header>
 
@@ -256,7 +256,7 @@ flowchart TD
 <p>El auditor no entra en la comparación: no cambia la respuesta del momento. Se evalúa aparte, por cuántas fallas reales encuentra.</p>
 
 <h3>6.2 Banco de preguntas</h3>
-<p>Parte de la <strong>batería de 55 preguntas</strong> que compartió Dani el 9 de diciembre, en 15 categorías y con lo que se espera de cada respuesta. Tiene huecos para esta comparación: una sola pregunta mixta, ninguna válida que parezca fuera de tema, solo 3 fuera de tema y ninguna de la wiki. El banco la completa con estas categorías:</p>
+<p>Parte de la <strong>batería de 55 preguntas</strong> que compartió Dani el 9 de diciembre, en 15 categorías y con lo que se espera de cada respuesta. Tiene huecos para esta comparación: una sola pregunta mixta, ninguna válida que parezca fuera de tema, solo 3 fuera de tema y ninguna de la wiki. El banco completo, con 118 preguntas, está en la nota «Banco de evaluación» del frente de IA. Lo completa con estas categorías:</p>
 <div class="scroll"><table>
   <tr><th>Categoría</th><th>Qué prueba</th><th>Ejemplos de fallas ya documentadas</th></tr>
   <tr><td>Datos y sitios</td><td>Herramienta correcta, sin inventar ni convertir unidades</td><td>Sitio con más metano respondido con una muestra; «sitio 254» no reconocido; comparar nmol con µmol</td></tr>
@@ -320,12 +320,12 @@ flowchart TD
   <tr><th>Qué</th><th>Por qué</th><th>Estado</th></tr>
   <tr><td>Medición real de tokens y costo</td><td>Sin ella no hay comparación de costo</td><td><span class="tag warn">Por hacer</span> Es el primer desarrollo</td></tr>
   <tr><td>Entorno local completo (backend, <code>ia-functions</code> y una copia de los datos)</td><td>Correr sin tocar producción y siempre con los mismos datos</td><td><span class="tag warn">Por definir</span> Datos de demostración o un respaldo de la base del backend</td></tr>
-  <tr><td>Banco de preguntas y pruebas del equipo</td><td>Es la base del banco</td><td><span class="tag ok">Recibido</span> Batería de 55 preguntas (9 de diciembre); falta completarla</td></tr>
+  <tr><td>Banco de preguntas y pruebas del equipo</td><td>Es la base del banco</td><td><span class="tag ok">Listo</span> 118 preguntas: la batería de 55 anotada y 63 nuevas (9 de diciembre)</td></tr>
   <tr><td>Llaves de modelos</td><td>Para el modelo evaluado y para el juez</td><td><span class="tag warn">Parcial</span> El acceso a Cerebras (USD 10) lo comparte Dani; el juez (Claude Opus) va con cuentas del frente</td></tr>
   <tr><td>Cupo por minuto</td><td>Ver el cálculo abajo</td><td><span class="tag bad">Limita</span> en planes gratuitos</td></tr>
 </table></div>
 <div class="callout warn">
-  <p><strong>Cálculo de cupo.</strong> Un banco de unas 100 preguntas (las 55 de la batería más las categorías que faltan), a unas 2,5 llamadas por pregunta, son unas 250 llamadas por corrida. Cuatro configuraciones con tres repeticiones son <strong>unas 3.000 llamadas</strong>, más unas 1.200 del revisor. Al límite gratuito de Cerebras (unas 5 peticiones por minuto) serían <strong>unas 10 horas</strong> solo del modelo evaluado. El 24 de septiembre una corrida tuvo 21 errores HTTP por ese límite. Hace falta el acceso con crédito, o repartir las corridas.</p>
+  <p><strong>Cálculo de cupo.</strong> El banco tiene 118 preguntas (las 55 de la batería y 63 nuevas). A unas 2,5 llamadas por pregunta son unas 300 llamadas por corrida. Cuatro configuraciones con tres repeticiones son <strong>unas 3.500 llamadas</strong>, más unas 1.400 del revisor. Al límite gratuito de Cerebras (unas 5 peticiones por minuto) serían <strong>unas 12 horas</strong> solo del modelo evaluado. El 24 de septiembre, una corrida tuvo 21 errores HTTP por ese límite. Hace falta el acceso con crédito, o repartir las corridas.</p>
 </div>
 
 <!-- 9 -->
