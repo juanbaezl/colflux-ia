@@ -78,7 +78,7 @@
     <div><b>Para:</b> equipo del Objetivo 2 (reunión del miércoles 9 de diciembre de 2026)</div>
     <div><b>Compara:</b> <code>ia-functions</code> en <code>main</code> (commit <code>633e716</code>) y el flujo propuesto por el frente de IA</div>
     <div><b>Estado:</b> diseño de la comparación. Todavía no hay corridas ni resultados</div>
-    <div><b>Versión:</b> 0.1 · 7 de diciembre de 2026 · Juan Baez</div>
+    <div><b>Versión:</b> 0.1.1 · 9 de diciembre de 2026 · Juan Baez</div>
   </div>
 </header>
 
@@ -319,9 +319,9 @@ flowchart TD
 <div class="scroll"><table>
   <tr><th>Qué</th><th>Por qué</th><th>Estado</th></tr>
   <tr><td>Medición real de tokens y costo</td><td>Sin ella no hay comparación de costo</td><td><span class="tag warn">Por hacer</span> Es el primer desarrollo</td></tr>
-  <tr><td>Entorno local completo (backend, <code>ia-functions</code> y una copia de los datos)</td><td>Correr sin tocar producción y siempre con los mismos datos</td><td><span class="tag warn">Por definir</span> De dónde sale la copia de los datos</td></tr>
+  <tr><td>Entorno local completo (backend, <code>ia-functions</code> y una copia de los datos)</td><td>Correr sin tocar producción y siempre con los mismos datos</td><td><span class="tag warn">Por definir</span> Datos de demostración o un respaldo de la base del backend</td></tr>
   <tr><td>Banco de preguntas y pruebas del equipo</td><td>Es la base del banco</td><td><span class="tag warn">Pendiente</span> Dani lo comparte</td></tr>
-  <tr><td>Llaves de modelos</td><td>Para el modelo evaluado y para el juez</td><td><span class="tag warn">Parcial</span> El acceso a Cerebras (USD 10) lo comparte Dani</td></tr>
+  <tr><td>Llaves de modelos</td><td>Para el modelo evaluado y para el juez</td><td><span class="tag warn">Parcial</span> El acceso a Cerebras (USD 10) lo comparte Dani; el juez (Claude Opus) va con cuentas del frente</td></tr>
   <tr><td>Cupo por minuto</td><td>Ver el cálculo abajo</td><td><span class="tag bad">Limita</span> en planes gratuitos</td></tr>
 </table></div>
 <div class="callout warn">
@@ -332,10 +332,10 @@ flowchart TD
 <h2 id="s9">9. Preguntas para el miércoles</h2>
 <ol>
   <li>¿Están de acuerdo con comparar <strong>pieza por pieza</strong> (A0 a A3) y con la regla de decisión de la sección 7, incluidos los umbrales?</li>
-  <li>¿De dónde sale la <strong>copia de los datos</strong> para el entorno local? ¿Hay un respaldo de la base que se pueda usar?</li>
-  <li>El banco va a tener valores esperados sacados de los datos. Como <code>ia-functions</code> es un repositorio público, <strong>¿los valores esperados pueden quedar ahí</strong>, o el banco debe vivir en un lugar privado?</li>
-  <li>¿Con qué plan o crédito se corren las evaluaciones, dado el cálculo de cupo?</li>
-  <li>¿Quién califica a mano la muestra para calibrar el juez? Lo ideal es alguien que conozca los datos de campo.</li>
+  <li>¿De dónde sale la <strong>copia de los datos</strong> para el backend local? La guía de desarrollo levanta los servicios, pero la base arranca vacía: hay que usar los datos de demostración (<code>seed_ghg_data</code>) o un <code>data/dump.sql</code>, que hoy no está en el repo.</li>
+  <li><s>¿Los valores esperados pueden quedar en <code>ia-functions</code>, que es público?</s> <strong>Resuelta (9 de diciembre de 2026):</strong> sí, los datos que consulta el asistente son públicos.</li>
+  <li>¿Cuándo llega el <strong>acceso a Cerebras</strong>? Con el cupo gratuito, las corridas completas se demoran por el límite de peticiones por minuto.</li>
+  <li><s>¿Quién califica a mano la muestra del juez?</s> <strong>Resuelta (9 de diciembre de 2026):</strong> el frente de IA. El juez es Claude Opus, por API, con cuentas del frente: revisa las respuestas del modelo pequeño, las califica y propone ajustes.</li>
   <li>¿Hay más preguntas mixtas, de expresiones de campo con datos, que deban estar en el banco? Por ejemplo, del trabajo con las comunidades.</li>
 </ol>
 

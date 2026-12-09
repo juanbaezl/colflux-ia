@@ -88,6 +88,7 @@ Decisión de Juan, 7 de diciembre de 2026.
 **Para qué:** justificar con datos **cada cambio** al motor (prompt, herramientas, enrutador, orquestador) y **la elección de un modelo frente a otro**. Cada decisión queda respaldada por una corrida comparable con la anterior. Es también la mitigación del riesgo que nombra el Anexo 2: "respuestas poco precisas que afecten la credibilidad".
 
 - **Banco de preguntas versionado** en el repositorio. Cada pregunta lleva la respuesta esperada o los criterios para calificarla, su categoría (tema, tipo de entrada, herramienta que debería usar) y su fuente. Parte del banco que tiene Dani y de `pruebas-ia/bateria.py`; se le suman preguntas fuera de tema, que el bot debe rechazar, y términos del diccionario de campo.
+- **Decisión del frente de IA (9 de diciembre de 2026):** el banco vive en `ia-functions`, con los valores esperados incluidos, porque los datos que consulta el asistente son públicos. Por la misma razón, el revisor puede ser un modelo externo: Claude Opus, por API, con cuentas del frente. Lo califican a mano Juan y William para calibrarlo. El modelo pequeño responde y Opus revisa, califica y propone ajustes a las preguntas, al prompt y al modelo.
 - **Corrida:** el banco completo contra una configuración (modelo, prompt, versión del código). Las respuestas, los tokens, el costo y la latencia van a la misma tabla de la medición, marcados con el identificador de la corrida.
 - **Juez:** un modelo distinto del evaluado, con temperatura 0 y una rúbrica fija: exactitud frente a los datos de la plataforma, herramienta correcta, unidades, rechazo de lo que no es del proyecto y claridad para la comunidad.
 - **Calibración:** una parte del banco la califica una persona, para comprobar que el juez coincide. Si no coincide, se ajusta la rúbrica antes de confiar en él.
@@ -272,5 +273,6 @@ La comparación con la arquitectura actual y el diseño de cómo medirlas (corri
 | No hay transcripción de audio | Whisper en el bot de Telegram |
 | Solo hay 4 proveedores de LLM | 5, con respaldo (también Cerebras) |
 | Usa MiniLM | En producción corre e5 multilingüe (confirmado por Dani) |
+| La guía de desarrollo local no menciona el servidor MCP ni `BACKEND_API_BASE_URL`, y la base del backend arranca vacía (solo migraciones) | Las herramientas de datos consultan la API del backend por MCP; para tener datos en local hay que correr `seed_ghg_data` (demostración) o restaurar `data/dump.sql` con `make db-restore`, que hoy no está en el repo (revisado el 9 de diciembre de 2026) |
 
 Relacionado: [[Arquitectura y repositorios]] · [[Catálogo de funcionalidades y roadmap]] · [[Carga de datos y plantillas]]
