@@ -1,7 +1,7 @@
 # Graph Report - Equipo IA  (2026-12-09)
 
 ## Corpus Check
-- 55 files · ~67,137 words
+- 55 files · ~68,574 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 3 file(s) not represented in the graph (top: (none) 3)
 
@@ -11,7 +11,7 @@
 - Token cost: 866,901 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `bb0247ed`
+- Built from commit: `ae3b8c34`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -191,7 +191,7 @@ Nodes (6): Batería de pruebas del asistente, Cómo se usa, La batería, Lo que 
   Documentos/resumen-integracion-william.html · relation: conceptually_related_to
 
 ## Knowledge Gaps
-- **102 isolated node(s):** `colflux-backend-ia`, `Arquitectura hexagonal (domain/adapters/bootstrap)`, `Actividades 2.2 y 2.3 Prototipo y despliegue`, `Meta ampliada: toda la información de carbono de Colombia`, `2.4.3 Integración del LICOR 7810` (+97 more)
+- **102 isolated node(s):** `colflux-backend-ia`, `Formato 02 autorización de menores`, `Formato 05 obras audiovisuales`, `Arquitectura hexagonal (domain/adapters/bootstrap)`, `Actividades 2.2 y 2.3 Prototipo y despliegue` (+97 more)
   These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 139 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **2 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -202,7 +202,7 @@ _Questions this graph is uniquely positioned to answer:_
   _High betweenness centrality (0.413) - this node is a cross-community bridge._
 - **Are the 7 inferred relationships involving `Reunión semanal OB2 (2026-12-01)` (e.g. with `Alejo` and `Camilo Chica`) actually correct?**
   _`Reunión semanal OB2 (2026-12-01)` has 7 INFERRED edges - model-reasoned connections that need verification._
-- **What connects `colflux-backend-ia`, `Arquitectura hexagonal (domain/adapters/bootstrap)`, `Actividades 2.2 y 2.3 Prototipo y despliegue` to the rest of the system?**
+- **What connects `colflux-backend-ia`, `Formato 02 autorización de menores`, `Formato 05 obras audiovisuales` to the rest of the system?**
   _102 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Objetivo 2.md` be split into smaller, more focused modules?**
   _Cohesion score 0.05126452494873548 - nodes in this community are weakly interconnected._

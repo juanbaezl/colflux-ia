@@ -73,7 +73,7 @@ Lo nuevo frente a lo que el frente de IA había planteado son **«manipulacion»
 ## Cómo se usa
 
 - Las 55 preguntas de la batería completa son el **núcleo del banco**, con sus criterios como rúbrica, y la batería corta y el repaso se mantienen como regresión rápida. Se suman las categorías que faltan.
-- **El banco completo ya está armado:** [[Banco de evaluación]], con 118 preguntas (las 55 de la batería anotadas y 63 nuevas). Una corrida son unas 300 llamadas.
+- **El banco completo ya está armado:** [[Banco de evaluación]], con 118 preguntas (las 55 de la batería y 63 nuevas). Una corrida son unas 300 llamadas. Las 55 de Dani están copiadas allá completas, con su «qué se espera», junto con la batería corta y el repaso: esa nota es la fuente para el desarrollo.
 - **Whisper:** las correcciones con `/corregir` guardan la transcripción original junto a la corregida. Esas parejas son el conjunto de prueba para medir su error por palabra.
 
 Relacionado: [[Motor de IA (ia-functions)]] · [[Preguntas abiertas]] · [[Pendientes]]
