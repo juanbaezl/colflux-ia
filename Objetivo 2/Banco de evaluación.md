@@ -301,7 +301,7 @@ Para medir el filtro de tema quedan **12 preguntas que deben rechazarse** (B43, 
 **Falta:**
 - el acceso a Cerebras, que Dani quedó en compartir entre el 9 y el 10 de diciembre;
 - la copia de los datos reales, que llega después (mientras tanto se usan los de demostración);
-- los documentos del bot (`document_chunks`) no vienen en esa copia: se recargan localmente con el modelo de producción. La wiki pública se baja sola. Faltan `diccionario_terminos_paramo_v2.xlsx` y `entrevista_ejemplo.txt`, que no están en el repo y hay que pedírselos a Dani ([[Pendientes]]).
+- los documentos del bot (`document_chunks`) no vienen en esa copia: se recargan localmente con el modelo de producción. La wiki pública se baja sola. Falta `diccionario_terminos_paramo_v2.xlsx`, que no está en el repo y hay que pedírselo a Dani. La entrevista de ejemplo (`entrevista_ejemplo.txt`, la de don Aurelio) ya la recuperó Juan de producción ([[Pendientes]]).
 
 **Orden propuesto:**
 1. Levantar el entorno local completo (backend con datos, `ia-functions` con el diccionario v2 y la wiki).
