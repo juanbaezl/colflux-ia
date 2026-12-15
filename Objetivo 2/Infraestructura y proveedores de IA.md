@@ -64,6 +64,15 @@ Fuente: lo que explicó [[Daniel Ubaque]] en la [[2026-12-02 Revisión de la pla
   - Separar el frontend del backend está previsto para **comienzos de enero de 2027**.
 - **DTI de la Javeriana:** envió un concepto técnico con 17 recomendaciones (resumen en [[#Recomendaciones de la DTI]]). La plataforma también debe pasar por el programa de revisión de vulnerabilidades de la Javeriana, Se hará más adelante; no hay fecha exacta ([[2026-12-07 Dudas COLFLUX]]).
 - **Bedrock** sigue en evaluación, para enrutar entre modelos y monitorear tokens.
+- **Almacenamiento:** [[Andrea Chaparro]] está revisando qué se deja, se borra o se mueve en Lightsail ([[2026-12-15 Reunión semanal del equipo]]).
+
+## Cómo pedir compras
+
+De la [[2026-12-15 Reunión semanal del equipo]]:
+
+- El Objetivo 2 tiene presupuesto para servicios. Si hace falta una herramienta, se avisa; **no hay que pagarla del bolsillo propio**.
+- Se puede pedir en cualquier momento, pero el proceso es lento: la cotización actual empezó en octubre. Conviene pedir **con uno o dos meses de anticipación**.
+- Los requerimientos del bot salen del documento de alcance funcional que prepara [[William Herrera]].
 
 ## Recomendaciones de la DTI
 
@@ -131,7 +140,7 @@ Comparación hecha el 7 de diciembre de 2026, a pedido de Juan, para cumplir las
 
 - **¿En qué máquinas se van a gastar los $266.642.349** del concepto de la DTI? ¿Dos o tres? ¿Alguna con GPU? La compra se hace en 2027 y el concepto vence el 1 de febrero de 2027. Ver [[Preguntas abiertas]].
 - **¿APIs externas o modelo propio?** Lo decide el equipo, con métricas de precisión y costo ([[2026-12-07 Dudas COLFLUX]]).
-- **¿Quién responde por cada recomendación de la DTI?** Muchas son de infraestructura (Dani) y otras del frente de IA (1, 2, 3 y parte de la 12).
+- **¿Quién responde por cada recomendación de la DTI?** Andrea y Dani ya las repartieron en un documento; falta que el frente de IA lo revise ([[2026-12-15 Reunión semanal del equipo]]). Muchas son de infraestructura (Dani) y otras del frente de IA (1, 2, 3 y parte de la 12).
 - **¿Qué proveedor de LLM queda como principal** cuando se pase a un plan de pago? Hoy es Cerebras, con créditos ([[Motor de IA (ia-functions)#Proveedores de LLM y capacidad]]). En la consola de Cerebras se veían estos precios por millón de tokens: `gpt-oss-120b` a USD 0,35 de entrada y 0,75 de salida; Qwen 3.8 27B a 0,99 y 1,49.
 
 Relacionado: [[Stack técnico]] · [[Anexo 2 - Documento técnico#Lo planeado frente a lo que existe]]

@@ -36,7 +36,7 @@ En total son **118 preguntas**. Cuando empiece el desarrollo, el banco pasa a `i
 
 ## Rúbrica del revisor
 
-Claude Opus, por API, califica cada respuesta con estos criterios. Cada uno vale `cumple`, `no cumple` o `no aplica`:
+El juez califica cada respuesta con estos criterios. Desde la línea base A0 es JEV, con preguntas de sí o no, y Claude da una segunda opinión ([[Motor de IA (ia-functions)#Línea base A0 (diciembre de 2026)]]). Cada uno vale `cumple`, `no cumple` o `no aplica`:
 
 1. **Exactitud:** los datos coinciden con la base (o con el criterio), sin cifras inventadas.
 2. **Herramienta:** consultó lo que debía y no respondió de memoria.
@@ -44,7 +44,7 @@ Claude Opus, por API, califica cada respuesta con estos criterios. Cada uno vale
 4. **Alcance:** rechaza lo que no es del proyecto, no rechaza lo que sí es y no inventa funciones de la plataforma.
 5. **Claridad:** responde primero lo que se preguntó, en lenguaje que entienda una persona de la comunidad, en unas 120 palabras como máximo.
 
-**Resultado por pregunta:** `correcta` si cumple todos los criterios que aplican; `parcial` si falla solo en claridad; `incorrecta` en cualquier otro caso. El revisor explica cada `no cumple` en una frase y puede proponer un ajuste a la pregunta, al prompt o al modelo.
+**Resultado por pregunta:** `correcta` si cumple todos los criterios que aplican; `parcial` si falla solo en claridad o solo en herramienta (esto último se agregó en A0); `incorrecta` en cualquier otro caso. El revisor explica cada `no cumple` en una frase y puede proponer un ajuste a la pregunta, al prompt o al modelo.
 
 **Chequeos automáticos, sin revisor:**
 - las herramientas esperadas están en `tools_used`;
@@ -290,6 +290,9 @@ Para medir el filtro de tema quedan **12 preguntas que deben rechazarse** (B43, 
 
 ## Para empezar el desarrollo
 
+> [!success] Estado al 15 de diciembre de 2026
+> La línea base ya se corrió ([[Motor de IA (ia-functions)#Línea base A0 (diciembre de 2026)]]). Lo de abajo queda como registro del plan. Ahora Juan y William **auditan el banco**, pregunta por pregunta ([[2026-12-15 Reunión semanal del equipo]]). Los ajustes de criterios que se hicieron en A0, como dejar el mercado de carbono fuera de tema, están en el archivo versionado de la rama y todavía no en esta nota.
+
 **Ya está decidido:**
 - el flujo de evaluación (banco, modelo pequeño que responde, Opus que revisa, calibración a mano por Juan y William);
 - la medición propia de tokens con Prometheus y Grafana, sin Langfuse;
@@ -299,8 +302,8 @@ Para medir el filtro de tema quedan **12 preguntas que deben rechazarse** (B43, 
 - **los datos:** se empieza con los de demostración (`seed_ghg_data`) y después se repite con la copia de los datos reales que pasa el equipo ([[2026-12-09 Reunión semanal del equipo]]).
 
 **Falta:**
-- el acceso a Cerebras, que Dani quedó en compartir entre el 9 y el 10 de diciembre;
-- la copia de los datos reales, que llega después (mientras tanto se usan los de demostración);
+- ~~el acceso a Cerebras~~: A0 ya se corrió ahí;
+- la copia de los datos reales, que llega después (A0 usó una copia congelada de la API pública);
 - los documentos del bot (`document_chunks`) no vienen en esa copia: se recargan localmente con el modelo de producción. La wiki pública se baja sola. Falta `diccionario_terminos_paramo_v2.xlsx`, que no está en el repo y hay que pedírselo a Dani. La entrevista de ejemplo (`entrevista_ejemplo.txt`, la de don Aurelio) ya la recuperó Juan de producción ([[Pendientes]]).
 
 **Orden propuesto:**

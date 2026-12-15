@@ -37,8 +37,12 @@ Versión 0.1.1 del 2 de diciembre de 2026, de Juan Baez.
 - las corridas, una pieza a la vez (A0 a A3), el banco, las métricas y la regla de decisión;
 - lo que hace falta para correrla y las preguntas para la reunión del 9 de diciembre.
 
-Versión 0.1.4 del 9 de diciembre de 2026, de Juan Baez. Todo el equipo la aprobó en la [[2026-12-09 Reunión semanal del equipo]]. Todavía no tiene resultados: el desarrollo empieza en una rama nueva de `ia-functions`.
+Versión 0.1.4 del 9 de diciembre de 2026, de Juan Baez. Todo el equipo la aprobó en la [[2026-12-09 Reunión semanal del equipo]]. El documento todavía no incluye resultados; los de la primera corrida están en [[Motor de IA (ia-functions)#Línea base A0 (diciembre de 2026)]].
 
 ## Presentación de la reunión del 9 de diciembre
 
 [reunion-equipo-2026-12-09.html](reunion-equipo-2026-12-09.html). Es la versión corta de la [[#Comparación de arquitecturas]] para mostrar en la reunión semanal de todo el equipo: el flujo de evaluación, las dos arquitecturas, la regla de decisión, la medición de tokens y lo que el frente de IA necesita del equipo. Preparada por Juan Baez el 9 de diciembre de 2026.
+
+## Presentación de la reunión del 15 de diciembre
+
+[reunion-equipo-2026-12-15.html](reunion-equipo-2026-12-15.html). Muestra a todo el equipo los resultados de la línea base A0: la precisión, el flujograma de la evaluación, el consumo del bot y del juez, las causas de las fallas y lo que sigue. Enlaza los artefactos de Claude con el detalle de las pruebas. Preparada por Juan Baez el 15 de diciembre de 2026 para la [[2026-12-15 Reunión semanal del equipo]].

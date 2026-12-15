@@ -132,6 +132,17 @@ Esto explica los errores que encontraron Andrea y Jenny en la [[2026-12-01 Reuni
 
 Detalle completo en [[Backend y frontend (código)]].
 
+### Valores permitidos y ecosistemas (15 de diciembre de 2026)
+
+De la [[2026-12-15 Reunión semanal del equipo]]:
+
+- [[Martín Otálora]] definió los valores y límites de los atributos. Si un dato se sale, la plataforma debe generar una alerta. Falta MOM. [[Viviana Bautista]] lo implementa.
+- **Los datos de los proyectos ya están en la carga, pero no pasan a la plataforma hasta que exista esta validación.**
+- **Escritura:** todo en español. La idea es no distinguir mayúsculas y aceptar otras formas del mismo valor, como PNN o las variantes de EPSG:4326.
+- **El ecosistema queda como campo abierto.** La cobertura ya se clasifica con Corine Land Cover e IGBP, y el ecosistema es otra cosa.
+- **Mapa de ecosistemas del IDEAM:** 91 categorías, publicado en 2025 con datos de 2017. Es demasiado detalle para pedírselo a quien reporta, pero sirve para validar por ubicación. Habría que pedirle autorización al IDEAM.
+- **Pendiente:** hablar con el equipo de geografía, que trabaja en las coberturas de alta montaña.
+
 ## Problemas conocidos
 
 Detectados en las pruebas de carga de [[Andrea Chaparro]] y [[Jenny Díaz]]. Detalle en [[2026-12-01 Reunión semanal OB2]].
@@ -175,6 +186,8 @@ Los nombres de columna siguen el estándar **BADM de AmeriFlux**.
   - Custodiar: la ubicación está desordenada en un PDF;
   - fincas La Clara y Suebrá: solo hay ubicación por zona.
 - **El informe recomendó** "Recuperación de suelos degradados con incentivos financieros" como **"la base para el testeo de la carga de archivos externos"**. Tiene 34 fincas en Antioquia, Caldas, Risaralda, Meta y Vichada, con biomasa por individuo, DAP, altura y coordenadas (mediciones de 2019).
+
+**Estado (15 de diciembre de 2026):** las bases elegidas para el ETL son de biomasa. La carga desde el chat solo recibía flujos, y [[Daniel Ubaque]] la está adaptando. Después siguen [[Andrea Chaparro]] y [[Martín Otálora]], y el frente de IA revisa si el proceso es eficiente ([[2026-12-15 Reunión semanal del equipo]]).
 
 ### Los conjuntos "fácil" y "difícil"
 

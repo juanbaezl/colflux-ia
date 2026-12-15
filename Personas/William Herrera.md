@@ -18,6 +18,7 @@ correo: "herrerawilliamh@gmail.com"
   - un **orquestador** con subagentes por tipo de entrada y un agente auditor ([[Motor de IA (ia-functions)#Propuesta de orquestador (2 de diciembre de 2026)]]);
   - herramientas para ahorrar tokens al programar: **Graphify, CodeGraph y CocoIndex**.
 - Desarrolla en una máquina con GPU.
+- **Reparto del frente (15 de diciembre de 2026):** William documenta el alcance funcional del bot y los requerimientos de infraestructura que salen de ahí; Juan programa ([[2026-12-15 Reunión semanal del equipo]]).
 - En [[2026-12-07 Dudas COLFLUX]]:
   - mostró un **servidor de pruebas** en su máquina personal, administrado con Dockhand, que **será de uso del equipo** para montar el ETL, el bot y otros servicios sin tocar producción. Ya creó los usuarios del equipo de IA;
   - propuso tener **Telegram y WhatsApp a la vez**, con Telegram de respaldo;
