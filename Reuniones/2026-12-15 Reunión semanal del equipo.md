@@ -11,7 +11,7 @@ fuente: Grabación de Teams transcrita con Whisper (large-v3) + capturas de pant
 Fue la reunión semanal del [[Objetivo 2]]. Cada frente contó sus avances y Juan presentó los primeros resultados de la evaluación del asistente.
 
 > [!info] Límites de la grabación
-> - **Faltan los primeros 11 minutos:** la grabación empieza cuando ya se hablaba de los consentimientos.
+> - **No se grabaron los primeros 11 minutos**, mientras la gente se conectaba (lo confirmó Juan). La grabación empieza cuando Milena ya hablaba de los consentimientos.
 > - **El micrófono de Juan no quedó grabado.** Su presentación se registra por el documento que preparó, no por lo que dijo.
 > - Los asistentes son los que se ven en pantalla. [[Daniel Ubaque]] no aparece.
 > - Whisper no separa a los hablantes: se identificaron por las capturas y por el contexto.
