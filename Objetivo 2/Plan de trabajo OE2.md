@@ -30,7 +30,7 @@ Es el plan oficial de subactividades, en su versión actualizada de marzo de 202
 
 ## Otros perfiles de IA en el plan
 
-El plan también menciona un **"Coordinador de integración de inteligencia artificial"** y un **"Experto en interfaz IA / UX conversacional"**. Hay que confirmar si alguno corresponde a [[William Herrera]] ([[Preguntas abiertas]]).
+El plan también menciona un **"Coordinador de integración de inteligencia artificial"** y un **"Experto en interfaz IA / UX conversacional"**. El primero es [[William Herrera]] ([[#Perfiles de IA en el presupuesto]]).
 
 ### Perfiles de IA en el presupuesto
 
@@ -44,7 +44,7 @@ Salen de la hoja de talento humano del Anexo 3 y del documento de perfiles de te
 | TH083 | Desarrolladores de software (en la versión 2: datos/ETL, backend/frontend y nube/DevOps) | Codificación y acople con las bases de datos | 3 personas, 24 meses |
 | ST001 | Servicio de IA en la nube y mantenimiento | Rubro de servicios tecnológicos | — |
 
-Por la descripción, William encaja con el TH081 o con el TH019, pero no está escrito.
+**[[William Herrera]] es el TH081**, coordinador de integración de IA (confirmado por Juan, 17 de diciembre de 2026). Según la versión 2 de los perfiles, ese cargo define y mantiene las plantillas de prompts, diseña los casos de uso, coordina las pruebas periódicas del módulo de IA y apoya los lineamientos éticos y técnicos. No se sabe quién ocupa el TH019.
 
 ## Observaciones
 
