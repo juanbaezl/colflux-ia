@@ -1,21 +1,21 @@
 ---
 tipo: tecnico
 repo: https://github.com/colflux/ia-functions
-revisado: 2026-12-02
+revisado: 2026-12-21
 ---
 # Motor de IA (ia-functions)
 
 Es el servicio que hay detrás del [[Asistente IA y bot]] y **la pieza central del trabajo del frente de IA**. Repositorio: [github.com/colflux/ia-functions](https://github.com/colflux/ia-functions).
 
 > [!info] Fuente
-> Lectura del código y de la carpeta `specs/` del repo (commit del 2 de diciembre de 2026), más pruebas de solo lectura a producción. **Donde la wiki y el código no coinciden, manda el código**: la wiki está desactualizada en varios puntos (ver el final de la nota).
+> Lectura del código y de la carpeta `specs/` del repo (commit del 2 de diciembre de 2026), más pruebas de solo lectura a producción. Lo que tiene fecha del 21 de diciembre de 2026 lo contó Juan y todavía está en ramas, no en `main`. **Donde la wiki y el código no coinciden, manda el código**: la wiki está desactualizada en varios puntos (ver el final de la nota).
 
 ## Quién y cómo se trabaja
 
 - **Autor principal:** [[Daniel Ubaque]], con unos 40 commits. [[Milena González]] revisa y fusiona los PR.
 - Cada funcionalidad tiene su spec en `specs/`, con contexto, cambios, plan por fases y verificación. **Ese es el estilo que hay que seguir.**
 - Los cambios se prueban en un **ambiente de laboratorio** (su propio backend, base y bucket con prefijo `lab/`) antes de ir a producción.
-- ⚠️ **No hay pruebas automáticas en el repo.** Se menciona una batería `pruebas-ia/bateria.py`, pero no está versionada. Según Dani, la evaluación ha sido **manual**: se arma un banco de preguntas, se revisan las respuestas y se ajusta el contexto. **No está documentada.** Dani tiene un anexo con el flujo básico de pruebas y quedó en compartirlo ([[2026-12-02 Revisión de la plataforma]]). **Lo compartió el 9 de diciembre de 2026:** la batería de 55 preguntas con lo que se espera de cada una, los parámetros de producción y los prompts ([[Batería de pruebas del asistente]]). El script sigue sin estar en el repo.
+- ⚠️ **En `main` no hay pruebas automáticas.** En la rama `feat/arquitectura-modular` ya las hay ([[#Motor modular (21 de diciembre de 2026)]]). Se menciona una batería `pruebas-ia/bateria.py`, pero no está versionada. Según Dani, hasta el 2 de diciembre de 2026 la evaluación había sido **manual**: se armaba un banco de preguntas, se revisaban las respuestas y se ajustaba el contexto. **No está documentada.** Dani tiene un anexo con el flujo básico de pruebas y quedó en compartirlo ([[2026-12-02 Revisión de la plataforma]]). **Lo compartió el 9 de diciembre de 2026:** la batería de 55 preguntas con lo que se espera de cada una, los parámetros de producción y los prompts ([[Batería de pruebas del asistente]]). El script sigue sin estar en el repo.
 - **Despliegue:** cuando se fusiona un PR a `main`, GitHub Actions entra por SSH al servidor y ejecuta `git reset --hard` + `docker compose build` + `up -d --wait`. Ver [[Arquitectura y repositorios]].
 
 ## Arquitectura
@@ -46,6 +46,38 @@ flowchart LR
   - `mediciones_chat`;
   - `observaciones_grupo` y `descripciones_en_curso`.
 
+### Motor modular (21 de diciembre de 2026)
+
+> [!warning] Está en ramas: no está en `main` ni en producción
+> - **Medición y evaluación:** rama `feat/linea-base-bot`, en GitHub y sin fusionar.
+> - **Motor modular:** rama `feat/arquitectura-modular`, que parte de la anterior y aún no está en GitHub.
+>
+> El diagrama y las viñetas de arriba describen `main`. Fuente: Juan, 21 de diciembre de 2026.
+
+El motor modular permite cambiar la arquitectura del asistente desde un archivo de configuración. Sale del plan de Persephone «Arquitectura modular del asistente (motor configurable por YAML)», del proyecto ia-functions-colflux.
+
+- **Cada arquitectura es un archivo YAML** que combina piezas de un catálogo cerrado, definido en el código. Se elige con la variable `ARQUITECTURA`.
+- **La arquitectura de hoy se llama «actual»** y está pensada para que el bot se comporte igual que antes.
+- **Seis entradas:** texto, descripción de archivo, imagen, documento, foto de grupo y texto de grupo.
+- **Seis agentes:** general, revisor de descripción, revisor de documentos, validador de datos, filtro de descripciones e imágenes. Cada uno puede tener su propio modelo.
+- **Un archivo inválido impide que el servicio arranque.**
+- **Para crear una arquitectura nueva**, la guía está en `specs/arquitectura-modular.md`, dentro de esa rama.
+
+**Decisiones:**
+
+1. **Permisos, confirmación, historial y registro de consumo quedan fuera del YAML**, para que ninguna arquitectura pueda saltárselos.
+2. **Las llaves van solo en el `.env`**, una por proveedor, porque el repositorio es público.
+3. **Hay un solo agente de imágenes**, con tres instrucciones y solo con Gemini. Su consumo ahora cuenta en la alerta diaria.
+4. **El trabajo se dividió en dos planes:** primero el motor, sin cambiar el comportamiento; después, los agentes por intención ([[#Propuesta de orquestador (2 de diciembre de 2026)]]).
+
+**Qué se verificó y hasta dónde:**
+
+- **Pruebas automáticas:** 1.715 pasan, 18 se omiten y ninguna falla.
+- **Comparación con el código anterior:** con un modelo simulado, los dos enviaron los mismos mensajes. Esa comparación no incluyó respuestas de la API de COLFLUX.
+- **Modelos reales:** la prueba salió bien con un documento, una pregunta, una imagen y una foto de grupo.
+- **Solo con pruebas automáticas:** el texto de grupo y la validación de archivos de datos.
+- **Corrida del banco:** los resultados están en [[Banco de evaluación#Avance de las corridas]].
+
 ## Proveedores de LLM y capacidad
 
 - **En producción** (lo confirmó [[Daniel Ubaque]] en la [[2026-12-02 Revisión de la plataforma]]): **Cerebras es el principal**, se usa por API con créditos, y el código cambia solo a Groq si se le acaban los tokens. El consumo empezó con el ejercicio de Telegram, en noviembre de 2026.
@@ -67,33 +99,48 @@ flowchart LR
 - Se probó quitar las declaraciones de herramientas después del primer turno y **se descartó**: el modelo empezaba a inventar resultados.
 - ⚠️ **La cifra de 941 tokens ya no vale** (revisado el 7 de diciembre de 2026, commit `633e716`): el prompt del sistema creció a 4.314 caracteres, unos 1.100 tokens estimados, y desde la segunda vuelta se declaran las 11 herramientas. El conteo real ya se midió: está en [[#Línea base A0 (diciembre de 2026)]].
 - Los saludos y las preguntas frecuentes se responden con textos fijos, sin llamar al modelo.
-- Hay **trazas en el registro**: cada herramienta queda con sus argumentos y su resultado, y cada llamada al modelo con su costo. Pero no hay un tablero ni métricas agregadas.
-- **El costo del registro es una estimación**: `openai_compatible.py` divide los caracteres entre 4 antes de llamar. Los proveedores devuelven el conteo real en cada respuesta (`usage`; en Gemini, `usage_metadata`), pero **el código no lo lee** (revisado el 7 de diciembre de 2026, commit `633e716`).
+- Hay **trazas en el registro**: cada herramienta queda con sus argumentos y su resultado, y cada llamada al modelo con su costo. En `main` no hay un tablero ni métricas agregadas; lo que ya cambió en la rama está en [[#Medición propia de tokens y costo]].
+- **En `main`, el costo del registro es una estimación**: `openai_compatible.py` divide los caracteres entre 4 antes de llamar. Los proveedores devuelven el conteo real en cada respuesta (`usage`; en Gemini, `usage_metadata`), pero **el código de `main` no lo lee** (revisado el 7 de diciembre de 2026, commit `633e716`). En la rama `feat/linea-base-bot` ya se lee.
 
 ### Medición propia de tokens y costo
 
-Decisión de Juan, 7 de diciembre de 2026.
+Decisión de Juan, 7 de diciembre de 2026. El estado de cada punto es del 21 de diciembre de 2026 (Juan). «Hecho en la rama» quiere decir que está en `feat/linea-base-bot`, sin fusionar ni desplegar ([[#Motor modular (21 de diciembre de 2026)]]).
 
 1. **Leer el conteo real** de cada respuesta: tokens de entrada y salida, modelo, proveedor y latencia.
+   - ✅ **Hecho en la rama:** conteo real por llamada.
 2. **Sumar por turno y por conversación** en el orquestador, contando las llamadas extra a herramientas y los cambios de proveedor cuando uno falla.
+   - ✅ **Hecho en la rama:** suma por conversación.
 3. **Guardar cada llamada** en una tabla propia de la base del asistente, con la conversación, el canal y, si es una corrida de evaluación, su identificador.
+   - ✅ **Hecho en la rama:** queda el registro de cada llamada.
 4. **Calcular el costo** con una tabla de precios por modelo en configuración, no en el código.
+   - ✅ **Hecho en la rama:** precios en configuración. Falta agregar el del modelo de imágenes.
 5. **Mostrarlo al cerrar el chat solo al equipo** (chat web con sesión de administrador). A las comunidades no se les muestra; en Telegram queda solo en el registro.
+   - ⏳ **Pendiente:** mostrar el consumo al equipo queda para Grafana, junto con el tablero.
 6. **Totales diarios y alerta** por umbral configurable. El tablero lo arma Grafana leyendo la tabla ([[Infraestructura y proveedores de IA#Monitoreo: Prometheus y Grafana frente a Langfuse]]).
+   - ✅ **Hecho en la rama:** alerta diaria, que ahora incluye el modelo de imágenes (esto último, en `feat/arquitectura-modular`).
+   - ⏳ **Pendiente:** el tablero, que queda para Grafana.
+
+**Antes de desplegar** hay que revisar los umbrales de la alerta y agregar el precio del modelo de imágenes ([[Pendientes]]).
 
 ### Evaluación con banco de preguntas y modelo juez
 
 Decisión de Juan, 7 de diciembre de 2026.
 
+> [!info] Estado al 21 de diciembre de 2026 (Juan)
+> - **Hecho, en ramas y sin fusionar** ([[#Motor modular (21 de diciembre de 2026)]]): banco versionado, corrida, juez JEV, segunda opinión e informe.
+> - **Cómo se corre:** cada corrida evalúa una sola arquitectura y deja registrado cuál fue.
+> - **Alcance:** solo mide el chat. No mide archivos, imágenes ni grupos.
+> - **Sin hacer:** la gráfica de precisión frente a costo y la corrida automática en cada pull request.
+
 **Para qué:** justificar con datos **cada cambio** al motor (prompt, herramientas, enrutador, orquestador) y **la elección de un modelo frente a otro**. Cada decisión queda respaldada por una corrida comparable con la anterior. Es también la mitigación del riesgo que nombra el Anexo 2: "respuestas poco precisas que afecten la credibilidad".
 
 - **Banco de preguntas versionado** en el repositorio. Cada pregunta lleva la respuesta esperada o los criterios para calificarla, su categoría (tema, tipo de entrada, herramienta que debería usar) y su fuente. El banco está en [[Banco de evaluación]] (118 preguntas, 9 de diciembre de 2026). Parte de la batería de 55 preguntas que compartió Dani ([[Batería de pruebas del asistente]]); se le suman preguntas fuera de tema, que el bot debe rechazar, y términos del diccionario de campo.
 - **Decisión del frente de IA (9 de diciembre de 2026):** el banco vive en `ia-functions`, con los valores esperados incluidos, porque los datos que consulta el asistente son públicos. Por la misma razón, el revisor puede ser un modelo externo.
-- **Cambio del revisor (línea base A0, diciembre de 2026):** se había decidido usar Claude Opus por API. Al final el juez es **JEV, de TypeSafe**: contesta preguntas de sí o no y una regla fija da el resultado. **Claude, con la suscripción, da una segunda opinión** sobre las mismas respuestas, y los desacuerdos se revisan a mano.
+- **Cambio del revisor (línea base A0, diciembre de 2026):** se había decidido usar Claude Opus por API. Al final el juez es **JEV, de TypeSafe**: contesta preguntas de sí o no y una regla fija da el resultado. **Claude, con la suscripción, da una segunda opinión** sobre las mismas respuestas, y los desacuerdos se revisan a mano (sobre quién hizo la calibración, ver «Calibración» más abajo).
 - **Aprobado por todo el equipo (9 de diciembre de 2026):** la comparación de arquitecturas, el flujo de evaluación y la regla de decisión. El código va en una rama nueva de `ia-functions`, y las primeras corridas iban a usar los datos de demostración del backend ([[2026-12-09 Reunión semanal del equipo]]). A0 terminó usando una copia congelada de la API pública.
 - **Corrida:** el banco completo contra una configuración (modelo, prompt, versión del código). Las respuestas, los tokens, el costo y la latencia van a la misma tabla de la medición, marcados con el identificador de la corrida.
 - **Juez:** un modelo distinto del evaluado, con temperatura 0 y una rúbrica fija: exactitud frente a los datos de la plataforma, herramienta correcta, unidades, rechazo de lo que no es del proyecto y claridad para la comunidad.
-- **Calibración:** una parte del banco la califica una persona, para comprobar que el juez coincide. Si no coincide, se ajusta la rúbrica antes de confiar en él.
+- **Calibración:** sirve para comprobar que el juez coincide con otra revisión; si no coincide, se ajusta la rúbrica antes de confiar en él. La decisión decía que una persona calificaría una parte del banco. **Corrección (Juan, 21 de diciembre de 2026): la hizo Claude, no una persona.**
 - **Resultado:** gráfica de **precisión frente a costo** por configuración y un informe corto por corrida. La primera corrida, con el modelo actual, es la **línea base**.
 - **Más adelante:** correr el banco automáticamente en cada pull request que toque el prompt, las herramientas o el modelo.
 - **Whisper va aparte:** se evalúa con audios de referencia y su tasa de error por palabra ([[#Transcripción con Whisper]]).
@@ -141,6 +188,8 @@ Es la primera corrida: el bot actual con `gpt-oss-120b` en Cerebras, 3 veces por
 
 > [!warning] Cómo leer el 63,1 %
 > El primer juicio dio 51,0 %. Subió porque el banco y el juez exigían de más en varias preguntas. Las respuestas son las mismas: **el bot todavía no ha mejorado**.
+
+**Comparación con las corridas que siguen:** [[Banco de evaluación#Avance de las corridas]].
 
 **Detalle** (artefactos de Claude; los privados solo los abre quien tenga acceso):
 - [Resumen de A0 y reparto](https://claude.ai/artifact/PnoUcr183up2Gb4aMZQBPi)
@@ -258,12 +307,15 @@ Según `telegram_bot/transcriptor.py` (verificado el 2 de diciembre de 2026):
 
 ## Lo que falta (verificado en el código)
 
+La lista describe `main`. Si algo ya está hecho en una rama, se indica.
+
 - **Barreras de tema** (responder solo sobre COLFLUX): solo una instrucción en el prompt, que el modelo no cumple.
 - **Mapeo de columnas con IA:** las herramientas están en la rama `feature/test-vivi`, sin integrar a `main` ([[Carga de datos y plantillas#Dónde entra la IA]]).
-- **Evaluación automática** de las respuestas y de Whisper: no existe.
+- **Evaluación automática de las respuestas:** no existe en `main`. En la rama `feat/linea-base-bot` ya está, solo para el chat ([[#Evaluación con banco de preguntas y modelo juez]]); falta que corra sola en cada pull request.
+- **Evaluación de Whisper:** no existe, tampoco en las ramas.
 - **WhatsApp:** no existe.
 - **Búsqueda híbrida e índice vectorial:** no existen.
-- **Pruebas automáticas:** no existen.
+- **Pruebas automáticas:** no existen en `main`. En la rama `feat/arquitectura-modular` ya las hay ([[#Motor modular (21 de diciembre de 2026)]]).
 - **Las mediciones del chat no llegan a la plataforma**, porque el backend no tiene un endpoint de escritura con campo de origen.
 - **Consentimiento y Habeas Data** (F58): no existen.
 - **OCR:** no existe.
@@ -298,9 +350,9 @@ Según `telegram_bot/transcriptor.py` (verificado el 2 de diciembre de 2026):
 | 3. Embeddings y búsqueda híbrida | e5 multilingüe, en producción | **Búsqueda híbrida (pgvector + texto en español de PostgreSQL), índice vectorial y vocabulario local** |
 | 4. Tool calling | 9 o más herramientas, MCP, patrón confirmar/ocultas | Escritura real en el backend; enrutador que tenga en cuenta el historial |
 | 5. Contexto e historial | Historial por usuario, con ventana de tiempo | **Identidad verificada en el historial (hallazgo 1)** y control del tamaño |
-| 6. Latencia y tokens | Trazas en el registro; costo medido a mano (941 tokens por llamada) | **Métricas agregadas, tablero e informes periódicos** |
+| 6. Latencia y tokens | **En `main`:** trazas en el registro, con el costo estimado. **En la rama:** conteo real, suma por conversación, registro de cada llamada y alerta diaria ([[#Medición propia de tokens y costo]]) | Fusionar y desplegar la medición; **tablero en Grafana, consumo visible para el equipo e informes periódicos** |
 | 7. Lineamientos éticos | Audios que se borran a los 5 días; descripciones en privado | **Consentimiento, Habeas Data y lineamientos escritos** |
-| Transversal | — | **Pruebas automáticas** (convertir la batería en pruebas versionadas), **evaluación con un modelo como juez** y **barreras de tema con un orquestador** (ver la propuesta abajo) |
+| Transversal | **En `main`:** nada. **En las ramas:** pruebas automáticas ([[#Motor modular (21 de diciembre de 2026)]]) y evaluación del chat con banco versionado y modelo juez ([[#Evaluación con banco de preguntas y modelo juez]]) | Fusionar las ramas, **correr la evaluación en cada pull request** y **barreras de tema con un orquestador** (ver la propuesta abajo) |
 
 ## Propuesta de orquestador (2 de diciembre de 2026)
 
@@ -316,6 +368,19 @@ Salió de la [[2026-12-02 Revisión de la plataforma]], a partir de una idea de 
 El primer entregable es un **diagrama de flujo**. Ojo con el costo: cada paso extra gasta tokens ([[Daniel Ubaque]]).
 
 La comparación con la arquitectura actual y el diseño de cómo medirlas (corridas A0 a A3, banco, métricas y regla de decisión) están en [[Documentos#Comparación de arquitecturas]] (7 de diciembre de 2026). Agrega una salida «dudosa o mixta» hacia el agente general, para que una intención mal clasificada no deje al agente sin la herramienta correcta.
+
+**Estado al 21 de diciembre de 2026** (Juan). Lo que existe del motor modular está en una rama, no en `main` ([[#Motor modular (21 de diciembre de 2026)]]):
+
+| Punto | Qué existe | Qué falta |
+| --- | --- | --- |
+| 1. Tipo de entrada | El motor modular ya separa seis entradas | Audio y video no están entre ellas. El audio de Telegram se transcribe antes, con Whisper |
+| 2. Filtro de tema | Solo la regla en el prompt del sistema | El filtro (A1) |
+| 3. Intención y agentes especializados | La base: varios agentes, cada uno con sus instrucciones y su modelo | El clasificador de intención y los agentes especializados (A2) |
+| 4. Selección de herramientas | Sigue el `ToolRouter`, que ya existía | Que tenga en cuenta el historial y no solo la pregunta ([[#Lo que falta (verificado en el código)]]) |
+| 5. Agente auditor | Nada: no hace parte de lo entregado | El agente completo |
+| 6. Métricas por tipo de entrada | Nada: no hacen parte de lo entregado | Las métricas completas |
+
+El clasificador de intención y los agentes especializados van en un segundo plan y se miden como A1 y A2 ([[Banco de evaluación#Avance de las corridas]]).
 
 ## Dónde la wiki está desactualizada
 
