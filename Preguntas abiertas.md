@@ -13,7 +13,9 @@ Las que van a la reunión del lunes 7 de diciembre están ordenadas por persona 
 
 - ~~**Banco de preguntas** con que se ha probado el asistente (`pruebas-ia/bateria.py`)~~ **Resuelta (9 de diciembre de 2026):** Dani compartió el documento con la batería de 55 preguntas y sus criterios ([[Batería de pruebas del asistente]]). Siguen pendientes las bases de reentrenamiento y de fallos que mencionó el 7 de diciembre ([[2026-12-07 Dudas COLFLUX]]).
 - **¿Cuánto tiempo se deben guardar las conversaciones del chat?** Se define en la reunión con jurídica del **14 de diciembre de 2026** ([[2026-12-07 Dudas COLFLUX]]). Hoy `messages` guarda el texto completo de cada turno para siempre, sin forma de pedir que se borre. ¿Se define un plazo (por ejemplo, 90 días) o se anonimiza después de un tiempo? Hay que decidirlo con el equipo de ética y con jurídica ([[Motor de IA (ia-functions)#Lo que falta (verificado en el código)]], [[Insumos para lineamientos éticos]]).
+  - **Sigue abierta después del 14 de diciembre de 2026:** la reunión se centró en el uso de los datos y los formatos de autorización. En lo que se contó al equipo no hubo un plazo ([[2026-12-15 Reunión semanal del equipo]]).
   - **Decisión del frente de IA (Respuesta de Juan, 7 de diciembre de 2026):** sin esperar a jurídica, se diseña con **anonimización**, **borrado de chats e información a pedido del usuario**, **borrado periódico configurable** (para ajustarlo a lo que digan los abogados) y el criterio de que **si se roban la base de datos, no se vean datos relevantes**. Detalle en [[Insumos para lineamientos éticos#Decisiones de diseño del frente de IA]].
+- **¿Qué versión de `anyio` corre en producción?** La 4.16 tumbó el servidor MCP en el entorno de pruebas ([[Hallazgos de seguridad y calidad#Hallazgos de la línea base A0]]).
 - **Validaciones del bot** para darse por aceptado (TRL 6, comité científico, DTI): queda para la semana del 14 de diciembre.
 
 ### Para más adelante
@@ -69,9 +71,9 @@ Las que van a la reunión del lunes 7 de diciembre están ordenadas por persona 
 
 - ¿Cuál es el correo de [[Juan Carlos Benavides]]?
 - ~~¿Cuáles son los apellidos de Paola y Fabio?~~ Lozano y Rodríguez, según los nombres en Teams. Faltan sus correos.
-- ~~¿Quiénes componen el frente de Datos?~~ [[Andrea Chaparro]] y [[Jenny Díaz]]. ¿Martín también? ([[2026-12-01 Reunión semanal OB2]])
+- ~~¿Quiénes componen el frente de Datos?~~ [[Andrea Chaparro]], [[Jenny Díaz]] y [[Martín Otálora]], que define los valores y límites de cada atributo ([[2026-12-15 Reunión semanal del equipo]]).
 - ¿Quiénes son **Gerald, Alejo, Jonas, Edna, María y Juliana**, que se mencionaron en la reunión semanal? Ver [[Directorio#Otras personas mencionadas]]. (Martín ya está identificado: [[Martín Otálora]].)
-- El plan de trabajo tiene los perfiles "Coordinador de integración IA" y "Experto en interfaz IA / UX conversacional". ¿Alguno es [[William Herrera]]? ¿Quién ocupa el otro? En el presupuesto son el TH081 (líder de IA) y el TH019 (interfaz IA y UX conversacional) ([[Plan de trabajo OE2#Perfiles de IA en el presupuesto]]).
+- El plan de trabajo tiene los perfiles "Coordinador de integración IA" y "Experto en interfaz IA / UX conversacional". ~~¿Alguno es [[William Herrera]]?~~ Sí, es el coordinador, TH081 (confirmado por Juan, 17 de diciembre de 2026). ¿Quién ocupa el otro? En el presupuesto son el TH081 (líder de IA) y el TH019 (interfaz IA y UX conversacional) ([[Plan de trabajo OE2#Perfiles de IA en el presupuesto]]).
 - ~~En la reunión semanal, ¿quién preguntó por el certificado SSL?~~ Fue [[William Herrera]] (lo confirmó Juan).
 - ~~¿Cuál es el nombre exacto de "la corporación del medio ambiente"? ¿En qué zonas trabaja cada aliado?~~ Es la **CDA** (corporación ambiental de Guainía, Guaviare y Vaupés), según el Anexo 2 y las actas de comité. Las zonas están en [[Aliados#Zonas de trabajo]] (revisado el 3 de diciembre de 2026).
 - De las 15 preguntas candidatas de la sección 14 de [[Documentos#Exploración del proyecto|Exploración del proyecto]], pasaron al cuestionario las 5, 7, 9, 12 y 14, reformuladas como las preguntas 21 a 25 de [[2026-12-07 Cuestionario técnico]]. La 4 quedó resuelta (hay que migrar a WhatsApp). Las 3 y 6 tampoco se preguntan, como el resto, por ahora (3 de diciembre de 2026).

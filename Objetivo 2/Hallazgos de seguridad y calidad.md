@@ -41,6 +41,15 @@ Esto salió de leer el código de los tres repos el 2 de diciembre de 2026. **Ni
 - Los sitios en EPSG 4686 o 4674 **no se reproyectan**, y se guardan como si estuvieran en 4326. La diferencia entre esos sistemas es de centímetros, así que en la práctica no afecta; el riesgo real son las coordenadas planas en metros ([[Carga de datos y plantillas#Listas de valores]]).
 - El geoportal promedia unidades distintas en `resumen_geografico`. ia-functions ya se protege de eso, pero el backend no ([[Motor de IA (ia-functions)]]).
 
+## Hallazgos de la línea base A0
+
+Aparecieron al correr el bot en el entorno de pruebas, en diciembre de 2026 ([[Motor de IA (ia-functions)#Línea base A0 (diciembre de 2026)]]). **No se han confirmado en producción.**
+
+- **`anyio` 4.16 tumba el servidor MCP** después de la primera sesión. En la rama se fijó `anyio==4.15.1`. Hay que saber qué versión corre en producción.
+- **La descarga en Excel se prepara sin sesión iniciada** (pregunta S02 del banco), aunque lo decidido es que descargar exige sesión.
+- **Contenido:** la wiki tiene páginas que se contradicen sobre los niveles de acceso e información desactualizada del diplomado. Hay mediciones de CO₂ del IDEAM sin unidad.
+- **Lo bueno:** no hubo fugas de información en las 4 preguntas que lo prueban.
+
 ## UX y accesibilidad (frontend)
 
 - En el celular desaparece la navegación (no hay menú hamburguesa), y el panel del mapa mide 380 px fijos.

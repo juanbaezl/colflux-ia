@@ -31,7 +31,7 @@ Lo que Juan sacó de esta wiki está en [[Arquitectura y repositorios]], [[Motor
 
 ## Rediseño
 
-[[Paola Lozano]] y [[Fabio Rodríguez]] lo van a hacer. El catálogo prevé un glosario no técnico (F24) y una wiki colaborativa con historial (F25).
+Lo va a hacer [[Paola Lozano]] ([[Fabio Rodríguez]] salió del proyecto). El catálogo prevé un glosario no técnico (F24) y una wiki colaborativa con historial (F25).
 
 ## Para el asistente
 

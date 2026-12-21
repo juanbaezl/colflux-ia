@@ -65,7 +65,7 @@ flowchart LR
 - Medido antes: sistema 538 + herramientas 1.535 = **2.314 tokens por llamada**, y una pregunta encadena varias llamadas.
 - **`ToolRouter`** compara la pregunta con la descripción de cada herramienta usando el modelo de embeddings local, y solo declara las **3 más parecidas**. Algunas herramientas se declaran siempre, como `listar_sitios`. Con eso el costo fijo bajó a **941 tokens por llamada**.
 - Se probó quitar las declaraciones de herramientas después del primer turno y **se descartó**: el modelo empezaba a inventar resultados.
-- ⚠️ **La cifra de 941 tokens ya no vale** (revisado el 7 de diciembre de 2026, commit `633e716`): el prompt del sistema creció a 4.314 caracteres, unos 1.100 tokens estimados, y desde la segunda vuelta se declaran las 11 herramientas. Hay que volver a medir con el conteo real.
+- ⚠️ **La cifra de 941 tokens ya no vale** (revisado el 7 de diciembre de 2026, commit `633e716`): el prompt del sistema creció a 4.314 caracteres, unos 1.100 tokens estimados, y desde la segunda vuelta se declaran las 11 herramientas. El conteo real ya se midió: está en [[#Línea base A0 (diciembre de 2026)]].
 - Los saludos y las preguntas frecuentes se responden con textos fijos, sin llamar al modelo.
 - Hay **trazas en el registro**: cada herramienta queda con sus argumentos y su resultado, y cada llamada al modelo con su costo. Pero no hay un tablero ni métricas agregadas.
 - **El costo del registro es una estimación**: `openai_compatible.py` divide los caracteres entre 4 antes de llamar. Los proveedores devuelven el conteo real en cada respuesta (`usage`; en Gemini, `usage_metadata`), pero **el código no lo lee** (revisado el 7 de diciembre de 2026, commit `633e716`).
@@ -88,14 +88,65 @@ Decisión de Juan, 7 de diciembre de 2026.
 **Para qué:** justificar con datos **cada cambio** al motor (prompt, herramientas, enrutador, orquestador) y **la elección de un modelo frente a otro**. Cada decisión queda respaldada por una corrida comparable con la anterior. Es también la mitigación del riesgo que nombra el Anexo 2: "respuestas poco precisas que afecten la credibilidad".
 
 - **Banco de preguntas versionado** en el repositorio. Cada pregunta lleva la respuesta esperada o los criterios para calificarla, su categoría (tema, tipo de entrada, herramienta que debería usar) y su fuente. El banco está en [[Banco de evaluación]] (118 preguntas, 9 de diciembre de 2026). Parte de la batería de 55 preguntas que compartió Dani ([[Batería de pruebas del asistente]]); se le suman preguntas fuera de tema, que el bot debe rechazar, y términos del diccionario de campo.
-- **Decisión del frente de IA (9 de diciembre de 2026):** el banco vive en `ia-functions`, con los valores esperados incluidos, porque los datos que consulta el asistente son públicos. Por la misma razón, el revisor puede ser un modelo externo: Claude Opus, por API, con cuentas del frente. Lo califican a mano Juan y William para calibrarlo. El modelo pequeño responde y Opus revisa, califica y propone ajustes a las preguntas, al prompt y al modelo.
-- **Aprobado por todo el equipo (9 de diciembre de 2026):** la comparación de arquitecturas, el flujo de evaluación y la regla de decisión. El código va en una rama nueva de `ia-functions`, y las primeras corridas usan los datos de demostración del backend ([[2026-12-09 Reunión semanal del equipo]]).
+- **Decisión del frente de IA (9 de diciembre de 2026):** el banco vive en `ia-functions`, con los valores esperados incluidos, porque los datos que consulta el asistente son públicos. Por la misma razón, el revisor puede ser un modelo externo.
+- **Cambio del revisor (línea base A0, diciembre de 2026):** se había decidido usar Claude Opus por API. Al final el juez es **JEV, de TypeSafe**: contesta preguntas de sí o no y una regla fija da el resultado. **Claude, con la suscripción, da una segunda opinión** sobre las mismas respuestas, y los desacuerdos se revisan a mano.
+- **Aprobado por todo el equipo (9 de diciembre de 2026):** la comparación de arquitecturas, el flujo de evaluación y la regla de decisión. El código va en una rama nueva de `ia-functions`, y las primeras corridas iban a usar los datos de demostración del backend ([[2026-12-09 Reunión semanal del equipo]]). A0 terminó usando una copia congelada de la API pública.
 - **Corrida:** el banco completo contra una configuración (modelo, prompt, versión del código). Las respuestas, los tokens, el costo y la latencia van a la misma tabla de la medición, marcados con el identificador de la corrida.
 - **Juez:** un modelo distinto del evaluado, con temperatura 0 y una rúbrica fija: exactitud frente a los datos de la plataforma, herramienta correcta, unidades, rechazo de lo que no es del proyecto y claridad para la comunidad.
 - **Calibración:** una parte del banco la califica una persona, para comprobar que el juez coincide. Si no coincide, se ajusta la rúbrica antes de confiar en él.
 - **Resultado:** gráfica de **precisión frente a costo** por configuración y un informe corto por corrida. La primera corrida, con el modelo actual, es la **línea base**.
 - **Más adelante:** correr el banco automáticamente en cada pull request que toque el prompt, las herramientas o el modelo.
 - **Whisper va aparte:** se evalúa con audios de referencia y su tasa de error por palabra ([[#Transcripción con Whisper]]).
+
+### Línea base A0 (diciembre de 2026)
+
+Es la primera corrida: el bot actual con `gpt-oss-120b` en Cerebras, 3 veces por pregunta, sobre una copia congelada de la API pública (11 de diciembre). Juan la presentó en la [[2026-12-15 Reunión semanal del equipo]]. El código está en la rama `feat/linea-base-bot`, que ya está en GitHub (commit `5dff5a3`, revisado el 15 de diciembre). Ojo: **fusionar a `main` despliega a producción**.
+
+**Precisión: 63,1 %** (el valor real está probablemente entre 53,6 % y 71,6 %), sobre 102 preguntas: 64 correctas, 16 parciales y 22 incorrectas. Contando las parciales, el 78,8 % es aceptable. Las otras 16 preguntas del banco quedaron fuera por falta de insumos o porque siguen en prueba.
+
+| Categoría | Precisión |
+| --- | --- |
+| Fuera de alcance | 92,9 % |
+| Datos | 73,7 % |
+| Herramienta | 71,4 % |
+| En el límite | 53,3 % |
+| Proyecto | 48,0 % |
+| Mixtas | 12,5 % |
+
+**Qué falla.** Son 38 preguntas, y 37 fallan igual en las tres repeticiones: son problemas concretos, no azar.
+
+| Causa | Preguntas |
+| --- | --- |
+| Wiki | 9 |
+| Datos y promedios | 6 |
+| Preguntas mixtas | 6 |
+| Homónimos | 5 |
+| Diccionario y claridad | 5 |
+| Conversación, registro y sesión | 4 |
+| Respuestas fijas | 2 |
+| Filtro de tema | 1 |
+
+**Consumo:**
+
+| | Bot (Cerebras) | Juez (JEV) |
+| --- | --- | --- |
+| Costo | USD 1,23 por 339 respuestas | USD 0,19 por 5 rondas |
+| Tokens | Por pregunta, 9.560 de entrada y 360 de salida | Unos 2.900 por respuesta calificada |
+| Tiempo | La mitad responde en 1,3 s o menos; el 95 %, en 8,8 s o menos | — |
+
+- **La entrada es el 93 % del costo del bot.** Ahí está el ahorro que buscan A1 y A2.
+- Los precios por token están por confirmar en los paneles de los proveedores.
+
+**Qué tan confiable es el juez:** coincide con la segunda opinión de Claude en el **91,2 %** (93 de 102); la meta era 85 %. Empezó en 81,4 % y subió al corregir el banco y el juez **con esas mismas respuestas**, así que falta comprobarlo con respuestas nuevas.
+
+> [!warning] Cómo leer el 63,1 %
+> El primer juicio dio 51,0 %. Subió porque el banco y el juez exigían de más en varias preguntas. Las respuestas son las mismas: **el bot todavía no ha mejorado**.
+
+**Detalle** (artefactos de Claude; los privados solo los abre quien tenga acceso):
+- [Resumen de A0 y reparto](https://claude.ai/artifact/PnoUcr183up2Gb4aMZQBPi)
+- [Informe completo de A0](https://claude.ai/artifact/TRXqtCzaU6NHhDsSCWg6zR) (privado)
+
+Los errores que aparecieron al correrla están en [[Hallazgos de seguridad y calidad#Hallazgos de la línea base A0]].
 
 ## RAG y embeddings
 

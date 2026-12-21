@@ -12,6 +12,6 @@ estado: en rediseño
   - Flujos de GEI
   - Torres Eddy Covariance
 - Permite descargar datos procesados, con métricas interpretables.
-- En rediseño con [[Paola Lozano]] y [[Fabio Rodríguez]].
+- En rediseño con [[Paola Lozano]].
 
 Relacionado: [[Objetivo 2]] · [[Asistente IA y bot]] (el asistente también consulta y descarga estos datos).

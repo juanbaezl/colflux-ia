@@ -101,10 +101,27 @@ Se hizo con todo el equipo de COLFLUX (Objetivos 1, 2 y 3 y aliados) y **sigue e
    - En **Calostros** la gente se cansaba a mitad del cuestionario de 31 preguntas y empezaba a responder "no sé" o "no aplica". Ahora se hace **una sola pregunta: "describe la foto"**.
    - En **Monquentiva** solo respondieron 8 personas.
    - Quedan dos grupos (cuatro fotos, dos semanas). Se enviará un correo recordatorio. **William y Juan también van a participar.**
-   - [[Jenny Díaz]] tiene un análisis de quién respondió. Le falta muestrear los audios para comprobar si coinciden con lo que la IA extrae en la plantilla.
+   - El análisis de [[Jenny Díaz]] está en [[#Análisis del ejercicio de Telegram (corte del 13 de diciembre de 2026)]].
 7. **Meta:** en Colombia hay muchos ecosistemas que no se pueden monitorear con sensores. La idea es combinar las descripciones con datos satelitales (temperatura, etc.) y con condiciones similares (altitud, temperatura, tipo de ecosistema). Así se podrían estimar emisiones en sitios sin instrumentos, en un monitoreo participativo a escala nacional.
 
 Ver [[Contexto científico#Objetivo 3 — Componente social y apropiación]].
+
+### Análisis del ejercicio de Telegram (corte del 13 de diciembre de 2026)
+
+Lo presentó [[Jenny Díaz]] en la [[2026-12-15 Reunión semanal del equipo]]. Las cifras se leyeron de una captura pequeña: **hay que confirmarlas** con la presentación cuando la suba.
+
+- 1.881 registros, 70 de ellos pruebas internas: quedan 1.811 para analizar.
+- 44 autores y 115 participaciones, con 65 descripciones abiertas y 93 respuestas en audio, sobre 5 fotografías.
+- El 87,5 % de las respuestas es de Calostros.
+- Biodiversidad animal y agua son los temas con más "no sé" o "no aplica".
+
+**Lo que propone para la siguiente fase:**
+- **Prioridad alta:** revisar las preguntas de biodiversidad y agua, validar con un especialista las 65 codificaciones y comparar una muestra de audios con sus transcripciones.
+- **Prioridad media:** unificar los identificadores de participantes con seudónimos y armar una matriz que compare lo que dice la persona, lo que dice la IA y el dato de campo.
+- **Continuo:** actualizar los indicadores en cada corte, sin las pruebas internas.
+
+> [!warning] Los audios se borran a los 5 días
+> Por eso no se pudo comparar los audios con sus transcripciones. Dani va a revisar si se pueden recuperar. Para la siguiente fase hay que guardar la muestra antes de que se borre, y eso debe quedar cubierto en el consentimiento ([[Insumos para lineamientos éticos]]).
 
 ## Retos que lo afectan
 
