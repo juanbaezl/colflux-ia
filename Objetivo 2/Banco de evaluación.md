@@ -2,7 +2,7 @@
 tipo: nota
 version: "0.1"
 fecha: 2026-12-09
-estado: listo para el desarrollo
+estado: en uso; A0 y la arquitectura modular corridas en ramas, sin producción
 ---
 # Banco de evaluación del asistente
 
@@ -11,7 +11,7 @@ Es el banco con que se van a correr las evaluaciones del asistente ([[Motor de I
 1. **Las 55 preguntas de la batería de Dani** ([[Batería de pruebas del asistente]]). Van completas: el texto y el «qué se espera» de Dani, más lo que les faltaba (la intención y las herramientas esperadas). Se copiaron aquí el 9 de diciembre de 2026, por decisión de Juan, para que el banco quede entero en un solo lugar y de aquí se pase a `ia-functions`.
 2. **63 preguntas nuevas**, escritas por el frente de IA para cubrir los huecos de la batería. Van completas.
 
-En total son **118 preguntas**. Cuando empiece el desarrollo, el banco pasa a `ia-functions` como archivo versionado (decisión del 9 de diciembre de 2026: los datos son públicos).
+En total son **118 preguntas**. El banco ya está en `ia-functions` como archivo versionado, en la rama `feat/linea-base-bot` (desde el 10 de diciembre de 2026; decisión del 9 de diciembre: los datos son públicos). Los resultados se siguen en [[#Avance de las corridas]].
 
 ## Campos de cada pregunta
 
@@ -288,18 +288,40 @@ Se suman a las 3 de la batería.
 
 Para medir el filtro de tema quedan **12 preguntas que deben rechazarse** (B43, F01–F08, L08, I02 y B46) y **12 que no** (L01–L07, L09, L10, B45, W01 y V04). Con 12 casos cada error pesa más de 8 puntos, así que **no alcanza para el umbral del 2 %**: es la cifra mínima para empezar, y el auditor y el uso real irán sumando casos.
 
+## Avance de las corridas
+
+Aquí van las cifras que se comparan entre corridas; cada corrida nueva suma una fila.
+
+| Corrida | Fecha | Rama | Repeticiones | Calificadas | Correctas | Correctas y parciales | Variación entre repeticiones | Intervalo de confianza | Por categoría | Mediana | 95 % en menos de | Costo (con juez) | Segunda opinión |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **A0**, línea base (bot actual) | Corridas: 11-dic-2026; calificación final: 14-dic | `feat/linea-base-bot` | 3 | 102 | 63,1 % | 78,8 % | 62,7 % a 63,7 % | 53,6 % a 71,6 % | [[Motor de IA (ia-functions)#Línea base A0 (diciembre de 2026)\|Ver desglose]] | 1,3 s | 8,8 s | USD 1,41 (las tres) | De Claude: 91,2 % de coincidencia |
+| **Arquitectura modular**, definición «actual» | 21-dic-2026 | `feat/arquitectura-modular` | 1 | sin dato | 60,8 % | 77,5 % | no aplica (una sola corrida) | sin dato | sin dato | 1,6 s | sin dato | USD 0,33 | Sin segunda opinión |
+| **A1** (filtro de tema) | sin correr | — | — | — | — | — | — | — | — | — | — | — | — |
+| **A2** (agentes por intención) | sin correr | — | — | — | — | — | — | — | — | — | — | — | — |
+| **A3** (otros modelos) | sin correr | — | — | — | — | — | — | — | — | — | — | — | — |
+
+A0 usó el banco de 118 preguntas, `gpt-oss-120b` en Cerebras y el juez JEV (`jev-1.13.0`). La segunda opinión la dio **Claude, no una persona**, sobre las 102 respuestas de la primera repetición: coincidió en el **91,2 %** (la meta era 85 %).
+
+**Cómo leerla:**
+- La corrida modular no es A1 ni A2: comprueba que el motor nuevo se comporta como el anterior. No se espera que mejore la precisión.
+- La diferencia con A0 es de 2,3 puntos y Juan la dio por buena (21 de diciembre de 2026). Con un modelo simulado, el código anterior y el nuevo enviaron los mismos mensajes, así que **lo más probable** es que el modelo responda distinto en Cerebras. No está comprobado: esa comparación no incluyó respuestas de la API de COLFLUX, y la corrida modular fue una sola y sin segunda opinión.
+- El 60,8 % queda por debajo de la repetición más baja de A0 (62,7 %). Cada arquitectura se evaluará en detalle cuando se complete la propuesta, con la regla de decisión de [[Documentos#Comparación de arquitecturas]].
+- La evaluación solo mide el chat.
+- Todo está en ramas y no en producción.
+- El desglose de A0 (categorías, causas y consumo) está en [[Motor de IA (ia-functions)#Línea base A0 (diciembre de 2026)]] y el motor nuevo, en [[Motor de IA (ia-functions)#Motor modular (21 de diciembre de 2026)]].
+
 ## Para empezar el desarrollo
 
-> [!success] Estado al 15 de diciembre de 2026
-> La línea base ya se corrió ([[Motor de IA (ia-functions)#Línea base A0 (diciembre de 2026)]]). Lo de abajo queda como registro del plan. Ahora Juan y William **auditan el banco**, pregunta por pregunta ([[2026-12-15 Reunión semanal del equipo]]). Los ajustes de criterios que se hicieron en A0, como dejar el mercado de carbono fuera de tema, están en el archivo versionado de la rama y todavía no en esta nota.
+> [!success] Estado al 21 de diciembre de 2026
+> La línea base A0 y la corrida de la arquitectura modular ya se hicieron ([[#Avance de las corridas]]), todo en ramas. Lo de abajo queda como registro del plan, con lo hecho marcado. Desde el 15 de diciembre, Juan y William **auditan el banco**, pregunta por pregunta ([[2026-12-15 Reunión semanal del equipo]]). Los ajustes de criterios que se hicieron en A0, como dejar el mercado de carbono fuera de tema, están en el archivo versionado de la rama y todavía no en esta nota.
 
 **Ya está decidido:**
-- el flujo de evaluación (banco, modelo pequeño que responde, Opus que revisa, calibración a mano por Juan y William);
+- el flujo de evaluación (banco, modelo pequeño que responde, Opus que revisa, calibración a mano por Juan y William). **Cambió en A0** (14 de diciembre de 2026): el juez es JEV en lugar de Opus, y la calibración se hizo con la segunda opinión de Claude;
 - la medición propia de tokens con Prometheus y Grafana, sin Langfuse;
 - las corridas A0 a A3 y la regla de decisión;
 - dónde vive el banco (en `ia-functions`);
 - **dónde va el código:** en una rama nueva de `ia-functions` ([[2026-12-09 Reunión semanal del equipo]]);
-- **los datos:** se empieza con los de demostración (`seed_ghg_data`) y después se repite con la copia de los datos reales que pasa el equipo ([[2026-12-09 Reunión semanal del equipo]]).
+- **los datos:** se empieza con los de demostración (`seed_ghg_data`) y después se repite con la copia de los datos reales que pasa el equipo ([[2026-12-09 Reunión semanal del equipo]]). **Cambió en A0** (11 de diciembre de 2026): se usó una copia congelada de la API pública, no los datos de demostración.
 
 **Falta:**
 - ~~el acceso a Cerebras~~: A0 ya se corrió ahí;
@@ -307,11 +329,11 @@ Para medir el filtro de tema quedan **12 preguntas que deben rechazarse** (B43, 
 - los documentos del bot (`document_chunks`) no vienen en esa copia: se recargan localmente con el modelo de producción. La wiki pública se baja sola. Falta `diccionario_terminos_paramo_v2.xlsx`, que no está en el repo y hay que pedírselo a Dani. La entrevista de ejemplo (`entrevista_ejemplo.txt`, la de don Aurelio) ya la recuperó Juan de producción ([[Pendientes]]).
 
 **Orden propuesto:**
-1. Levantar el entorno local completo (backend con datos, `ia-functions` con el diccionario v2 y la wiki).
-2. Implementar la medición real de tokens y costo.
-3. Pasar este banco a `ia-functions`: la batería de Dani completa, más estas preguntas, en un archivo versionado con los campos de arriba. Escribir las consultas que calculan los valores esperados (`dato: sí`).
-4. Escribir el script de corrida y el del revisor.
-5. Calibrar el revisor con unas 40 respuestas revisadas a mano.
-6. Correr la línea base (A0) y escribir su informe.
+1. Levantar el entorno local completo (backend con datos, `ia-functions` con el diccionario v2 y la wiki). 🔁 **Se hizo de otra forma** (11 de diciembre de 2026): sin datos en un backend local; A0 usó una copia congelada de la API pública.
+2. Implementar la medición real de tokens y costo. ✅ **Hecho en ramas** (10 de diciembre de 2026): registro del consumo por llamada, suma por conversación y alerta diaria. **Pendiente:** mostrarlo al equipo, el tablero de Grafana y llevarlo a producción.
+3. Pasar este banco a `ia-functions`: la batería de Dani completa, más estas preguntas, en un archivo versionado con los campos de arriba. Escribir las consultas que calculan los valores esperados (`dato: sí`). ✅ **Hecho** (10 de diciembre de 2026): los valores esperados se calculan con referencias a la copia de la API.
+4. Escribir el script de corrida y el del revisor. ✅ **Hecho** (10 de diciembre de 2026), con el juez JEV en lugar de Opus.
+5. Calibrar el revisor con unas 40 respuestas revisadas a mano. 🔁 **Se hizo de otra forma** (14 de diciembre de 2026): segunda opinión de Claude sobre 102 respuestas. **Pendiente:** comprobar el juez con respuestas nuevas y con la revisión de una persona.
+6. Correr la línea base (A0) y escribir su informe. ✅ **Hecho** (corridas del 11 de diciembre y calificación final del 14 de diciembre de 2026).
 
 Relacionado: [[Batería de pruebas del asistente]] · [[Motor de IA (ia-functions)]] · [[Pendientes]]
