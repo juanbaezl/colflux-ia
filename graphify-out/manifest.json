@@ -1,326 +1,368 @@
 {
   "CLAUDE.md": {
-    "mtime": 1796395220.8094265,
-    "seen": 1796395874.4117603,
-    "ast_hash": "bc5c234aa0b6e286ab7dff1c49880f9e",
-    "semantic_hash": "bc5c234aa0b6e286ab7dff1c49880f9e"
+    "mtime": 1796495616.1999228,
+    "seen": 1797881915.9481552,
+    "ast_hash": "a810bfc0d300016dfc054f7ef925292f",
+    "semantic_hash": ""
   },
   "Documentos/Documentos.md": {
-    "mtime": 1796394448.3276577,
-    "seen": 1796395874.4117603,
+    "mtime": 1796495616.2014892,
+    "seen": 1797881915.9481552,
     "ast_hash": "275edb48f9096397b229938e0f0a6835",
     "semantic_hash": "275edb48f9096397b229938e0f0a6835"
   },
   "Documentos/exploracion-motor-ia.html": {
-    "mtime": 1796396261.7034147,
-    "seen": 1796397278.1725485,
+    "mtime": 1796495616.202572,
+    "seen": 1797881915.9481552,
     "ast_hash": "082e1539dacdc4869d5f11148ab670d7",
     "semantic_hash": "082e1539dacdc4869d5f11148ab670d7"
   },
   "Documentos/exploracion-proyecto.html": {
-    "mtime": 1796396246.2536042,
-    "seen": 1796397278.1725485,
+    "mtime": 1796495616.2058754,
+    "seen": 1797881915.9481552,
     "ast_hash": "3c002dab214fa3947c5ebc059f9badc2",
     "semantic_hash": "3c002dab214fa3947c5ebc059f9badc2"
   },
   "Documentos/resumen-integracion-william.html": {
-    "mtime": 1796396246.254814,
-    "seen": 1796397278.1725485,
+    "mtime": 1796495616.2075262,
+    "seen": 1797881915.9481552,
     "ast_hash": "9e2a5bec3d758345e6622ba654ee621b",
     "semantic_hash": "9e2a5bec3d758345e6622ba654ee621b"
   },
   "Objetivo 2/Arquitectura y repositorios.md": {
-    "mtime": 1796394697.0973144,
-    "seen": 1796395874.4117603,
+    "mtime": 1796495616.209213,
+    "seen": 1797881915.9481552,
     "ast_hash": "2fc3de04e7e9ac38e4cd70bbde9656e6",
     "semantic_hash": "2fc3de04e7e9ac38e4cd70bbde9656e6"
   },
   "Objetivo 2/Asistente IA y bot.md": {
-    "mtime": 1796396429.236163,
-    "seen": 1796397278.1725485,
+    "mtime": 1796495616.211363,
+    "seen": 1797881915.9481552,
     "ast_hash": "4e6879171ba69c6c939698d435c12360",
     "semantic_hash": "4e6879171ba69c6c939698d435c12360"
   },
   "Objetivo 2/Backend y frontend (c\u00f3digo).md": {
-    "mtime": 1796310410.0641747,
-    "seen": 1796395874.4117603,
+    "mtime": 1796495616.2136056,
+    "seen": 1797881915.9481552,
     "ast_hash": "7918696b96da139ffe4c55e4040fc995",
     "semantic_hash": "7918696b96da139ffe4c55e4040fc995"
   },
   "Objetivo 2/Carga de datos y plantillas.md": {
-    "mtime": 1796394573.3958988,
-    "seen": 1796395874.4117603,
-    "ast_hash": "0c4dace9c048707923911404f9ea5ee5",
-    "semantic_hash": "0c4dace9c048707923911404f9ea5ee5"
+    "mtime": 1796495616.2146904,
+    "seen": 1797881915.9481552,
+    "ast_hash": "2a786f9fa4ba551680f96cf2dd262693",
+    "semantic_hash": ""
   },
   "Objetivo 2/Cat\u00e1logo de funcionalidades y roadmap.md": {
-    "mtime": 1796396429.236163,
-    "seen": 1796397278.1725485,
+    "mtime": 1796495616.215922,
+    "seen": 1797881915.9481552,
     "ast_hash": "3d90f7ee053c0bed2e2f8e995403d755",
     "semantic_hash": "3d90f7ee053c0bed2e2f8e995403d755"
   },
   "Objetivo 2/Dashboard.md": {
-    "mtime": 1796231243.820112,
-    "seen": 1796395874.4117603,
+    "mtime": 1796495616.215922,
+    "seen": 1797881915.9481552,
     "ast_hash": "8c320804e5b88ce597c5a457f6669a15",
     "semantic_hash": "8c320804e5b88ce597c5a457f6669a15"
   },
   "Objetivo 2/Dise\u00f1o y accesibilidad.md": {
-    "mtime": 1796231336.3978283,
-    "seen": 1796395874.4117603,
+    "mtime": 1796495616.216936,
+    "seen": 1797881915.9481552,
     "ast_hash": "b2e977a5b988270f37305181e63df814",
     "semantic_hash": "b2e977a5b988270f37305181e63df814"
   },
   "Objetivo 2/Geoportal.md": {
-    "mtime": 1796231243.8505244,
-    "seen": 1796395874.4117603,
+    "mtime": 1796495616.2183082,
+    "seen": 1797881915.9481552,
     "ast_hash": "18b2699b1e3c5a243573935686926e9f",
     "semantic_hash": "18b2699b1e3c5a243573935686926e9f"
   },
   "Objetivo 2/Hallazgos de seguridad y calidad.md": {
-    "mtime": 1796394596.4940302,
-    "seen": 1796395874.4117603,
+    "mtime": 1796495616.219558,
+    "seen": 1797881915.9481552,
     "ast_hash": "83207cbfca2a963558cd53f3fd755c3d",
     "semantic_hash": "83207cbfca2a963558cd53f3fd755c3d"
   },
   "Objetivo 2/Infraestructura y proveedores de IA.md": {
-    "mtime": 1796394596.8028555,
-    "seen": 1796395874.4117603,
+    "mtime": 1796495616.2211323,
+    "seen": 1797881915.9481552,
     "ast_hash": "86ba08f10161abf7c27fc3f774bd216d",
     "semantic_hash": "86ba08f10161abf7c27fc3f774bd216d"
   },
   "Objetivo 2/Insumos para lineamientos \u00e9ticos.md": {
-    "mtime": 1796396429.2371664,
-    "seen": 1796397278.1725485,
+    "mtime": 1796495616.222142,
+    "seen": 1797881915.9481552,
     "ast_hash": "55f7b16e6b4c44f4e29baa18c3dea563",
     "semantic_hash": "55f7b16e6b4c44f4e29baa18c3dea563"
   },
   "Objetivo 2/Motor de IA (ia-functions).md": {
-    "mtime": 1796396429.2376733,
-    "seen": 1796397278.1725485,
+    "mtime": 1796495616.2226496,
+    "seen": 1797881915.9481552,
     "ast_hash": "9bd763f76abf96ef2bff77d06dc800a2",
     "semantic_hash": "9bd763f76abf96ef2bff77d06dc800a2"
   },
   "Objetivo 2/Objetivo 2.md": {
-    "mtime": 1796396429.2376733,
-    "seen": 1796397278.1725485,
+    "mtime": 1796495616.2239165,
+    "seen": 1797881915.9481552,
     "ast_hash": "0dbb9c9dc8f3ae079c0db621c5ebc075",
     "semantic_hash": "0dbb9c9dc8f3ae079c0db621c5ebc075"
   },
   "Objetivo 2/Plan de trabajo OE2.md": {
-    "mtime": 1796396429.2382326,
-    "seen": 1796397278.1725485,
+    "mtime": 1796501188.8906941,
+    "seen": 1797881915.9481552,
     "ast_hash": "d45c4cbf8572b4d7feb69177b4ed1b54",
     "semantic_hash": "d45c4cbf8572b4d7feb69177b4ed1b54"
   },
   "Objetivo 2/Retos t\u00e9cnicos.md": {
-    "mtime": 1796231944.7032795,
-    "seen": 1796395874.4117603,
+    "mtime": 1796495616.2275572,
+    "seen": 1797881915.9481552,
     "ast_hash": "b08c310d84216d16e01166e0d0e7d202",
     "semantic_hash": "b08c310d84216d16e01166e0d0e7d202"
   },
   "Objetivo 2/Stack t\u00e9cnico.md": {
-    "mtime": 1796394637.5418596,
-    "seen": 1796395874.4117603,
+    "mtime": 1796495616.228733,
+    "seen": 1797881915.9481552,
     "ast_hash": "e3f645125c5f2d5b346726cf76bc05f9",
     "semantic_hash": "e3f645125c5f2d5b346726cf76bc05f9"
   },
   "Objetivo 2/Wiki COLFLUX.md": {
-    "mtime": 1796394638.3369563,
-    "seen": 1796395874.4117603,
+    "mtime": 1796495616.229775,
+    "seen": 1797881915.9481552,
     "ast_hash": "fbc533d15e917529da0e0746a5a6aa0e",
     "semantic_hash": "fbc533d15e917529da0e0746a5a6aa0e"
   },
   "Pendientes.md": {
-    "mtime": 1796396429.2382326,
-    "seen": 1796397278.1725485,
+    "mtime": 1796495616.2307837,
+    "seen": 1797881915.9481552,
     "ast_hash": "b5b8b744a104078e60ff6e1617c341df",
     "semantic_hash": "b5b8b744a104078e60ff6e1617c341df"
   },
   "Personas/Alex Gonz\u00e1lez.md": {
-    "mtime": 1796231351.317363,
-    "seen": 1796395874.4117603,
+    "mtime": 1796495616.232303,
+    "seen": 1797881915.9481552,
     "ast_hash": "dc24398d809fe35645465bbd51aa9be2",
     "semantic_hash": "dc24398d809fe35645465bbd51aa9be2"
   },
   "Personas/Andrea Chaparro.md": {
-    "mtime": 1796246410.599503,
-    "seen": 1796395874.4117603,
+    "mtime": 1796495616.2338264,
+    "seen": 1797881915.9481552,
     "ast_hash": "867724e0b93068c3a99322a5b1b1446d",
     "semantic_hash": "867724e0b93068c3a99322a5b1b1446d"
   },
   "Personas/C\u00e9sar Melo.md": {
-    "mtime": 1796396272.0433545,
-    "seen": 1796397278.1725485,
+    "mtime": 1796495616.2353387,
+    "seen": 1797881915.9481552,
     "ast_hash": "3b25379304019232d10591670821dc7d",
     "semantic_hash": "3b25379304019232d10591670821dc7d"
   },
   "Personas/Daniel Ubaque.md": {
-    "mtime": 1796394659.59092,
-    "seen": 1796395874.4117603,
+    "mtime": 1796495616.2365513,
+    "seen": 1797881915.9481552,
     "ast_hash": "494c0cdc57362c8cd2b26c0ac3868609",
     "semantic_hash": "494c0cdc57362c8cd2b26c0ac3868609"
   },
   "Personas/Directorio.md": {
-    "mtime": 1796234806.725717,
-    "seen": 1796395874.4117603,
+    "mtime": 1796495616.2377863,
+    "seen": 1797881915.9481552,
     "ast_hash": "ea3bcae4b48abfe39ad57fd8d0af3843",
     "semantic_hash": "ea3bcae4b48abfe39ad57fd8d0af3843"
   },
   "Personas/Fabio Rodr\u00edguez.md": {
-    "mtime": 1796231351.257632,
-    "seen": 1796395874.4117603,
+    "mtime": 1796495616.2377863,
+    "seen": 1797881915.9481552,
     "ast_hash": "7afe86920671ffe633923648b17bb367",
     "semantic_hash": "7afe86920671ffe633923648b17bb367"
   },
   "Personas/Jenny D\u00edaz.md": {
-    "mtime": 1796231351.2274637,
-    "seen": 1796395874.4117603,
+    "mtime": 1796495616.239801,
+    "seen": 1797881915.9481552,
     "ast_hash": "1aa84c8d20f474b33c3acd6f6dd8995c",
     "semantic_hash": "1aa84c8d20f474b33c3acd6f6dd8995c"
   },
   "Personas/Juan Carlos Benavides.md": {
-    "mtime": 1796396429.2390466,
-    "seen": 1796397278.1725485,
+    "mtime": 1796495616.2403092,
+    "seen": 1797881915.9481552,
     "ast_hash": "5ce77ff39e48213af793422696a82918",
     "semantic_hash": "5ce77ff39e48213af793422696a82918"
   },
   "Personas/Liana Padilla.md": {
-    "mtime": 1796396272.0440218,
-    "seen": 1796397278.1725485,
+    "mtime": 1796495616.2413237,
+    "seen": 1797881915.9481552,
     "ast_hash": "4d96879b15030f0eea4adb7474adcf92",
     "semantic_hash": "4d96879b15030f0eea4adb7474adcf92"
   },
   "Personas/Marian Cabrera.md": {
-    "mtime": 1796396272.0450773,
-    "seen": 1796397278.1725485,
+    "mtime": 1796495616.2425907,
+    "seen": 1797881915.9481552,
     "ast_hash": "c6d267eeb0ae360fcda48b5d363a13e7",
     "semantic_hash": "c6d267eeb0ae360fcda48b5d363a13e7"
   },
   "Personas/Mart\u00edn Ot\u00e1lora.md": {
-    "mtime": 1796234744.9480422,
-    "seen": 1796395874.412264,
+    "mtime": 1796495616.2425907,
+    "seen": 1797881915.9481552,
     "ast_hash": "243b7bff56d756f338fbcbdd527cd836",
     "semantic_hash": "243b7bff56d756f338fbcbdd527cd836"
   },
   "Personas/Milena Gonz\u00e1lez.md": {
-    "mtime": 1796394660.1188083,
-    "seen": 1796395874.412264,
+    "mtime": 1796495616.2482052,
+    "seen": 1797881915.9481552,
     "ast_hash": "0dea565c7aff7cd3a055deaecf480251",
     "semantic_hash": "0dea565c7aff7cd3a055deaecf480251"
   },
   "Personas/Nidia Pinto.md": {
-    "mtime": 1796227604.4449787,
-    "seen": 1796395874.412264,
+    "mtime": 1796495616.249627,
+    "seen": 1797881915.9481552,
     "ast_hash": "d907d94c806542b0d37723ba7a896ae0",
     "semantic_hash": "d907d94c806542b0d37723ba7a896ae0"
   },
   "Personas/Paola Lozano.md": {
-    "mtime": 1796231351.2772243,
-    "seen": 1796395874.412264,
+    "mtime": 1796495616.249627,
+    "seen": 1797881915.9481552,
     "ast_hash": "8f0f3f22115532de407eb90afaaaef59",
     "semantic_hash": "8f0f3f22115532de407eb90afaaaef59"
   },
   "Personas/Viviana Bautista.md": {
-    "mtime": 1796232560.0442934,
-    "seen": 1796395874.412264,
+    "mtime": 1796495616.2511494,
+    "seen": 1797881915.9481552,
     "ast_hash": "4dd7fa5907f2b691100037ed4e743e46",
     "semantic_hash": "4dd7fa5907f2b691100037ed4e743e46"
   },
   "Personas/William Herrera.md": {
-    "mtime": 1796394664.2156515,
-    "seen": 1796395874.412264,
+    "mtime": 1796495616.2530158,
+    "seen": 1797881915.9481552,
     "ast_hash": "18584c7aab92ebc2192a66d6714d54c9",
     "semantic_hash": "18584c7aab92ebc2192a66d6714d54c9"
   },
   "Personas/Yeraldin Roa.md": {
-    "mtime": 1796396272.044577,
-    "seen": 1796397278.1725485,
+    "mtime": 1796495616.254722,
+    "seen": 1797881915.9481552,
     "ast_hash": "54e384255bda781a7035f243d70c2e68",
     "semantic_hash": "54e384255bda781a7035f243d70c2e68"
   },
   "Preguntas abiertas.md": {
-    "mtime": 1796396429.2390466,
-    "seen": 1796397278.1725485,
+    "mtime": 1796495616.255255,
+    "seen": 1797881915.9481552,
     "ast_hash": "5c9b2d9f281721662f1cdd48da2ced71",
     "semantic_hash": "5c9b2d9f281721662f1cdd48da2ced71"
   },
   "Proyecto/Aliados.md": {
-    "mtime": 1796394478.2232177,
-    "seen": 1796395874.412264,
-    "ast_hash": "ca8cd56b04651aedde526f92564329d8",
-    "semantic_hash": "ca8cd56b04651aedde526f92564329d8"
+    "mtime": 1796495616.256998,
+    "seen": 1797881915.9481552,
+    "ast_hash": "22f6496b2a9af0f1f9115001bf444d61",
+    "semantic_hash": ""
   },
   "Proyecto/Anexo 2 - Documento t\u00e9cnico.md": {
-    "mtime": 1796396429.2400498,
-    "seen": 1796397278.1725485,
+    "mtime": 1796495616.258008,
+    "seen": 1797881915.9481552,
     "ast_hash": "b9541f4a2896dbc4e36e903b045b770b",
     "semantic_hash": "b9541f4a2896dbc4e36e903b045b770b"
   },
   "Proyecto/Cocreaci\u00f3n con aliados.md": {
-    "mtime": 1796394709.3450375,
-    "seen": 1796395874.412264,
+    "mtime": 1796495616.2585194,
+    "seen": 1797881915.9481552,
     "ast_hash": "cacf779d89763947c1c59e3be7cc2e83",
     "semantic_hash": "cacf779d89763947c1c59e3be7cc2e83"
   },
   "Proyecto/Contexto cient\u00edfico.md": {
-    "mtime": 1796394710.2027724,
-    "seen": 1796395874.412264,
+    "mtime": 1796495616.2615411,
+    "seen": 1797881915.9481552,
     "ast_hash": "7549ab75a09893581f0b42900969bbd7",
     "semantic_hash": "7549ab75a09893581f0b42900969bbd7"
   },
   "Proyecto/Ficha del proyecto.md": {
-    "mtime": 1796396429.2400498,
-    "seen": 1796397278.1725485,
+    "mtime": 1796495616.2620494,
+    "seen": 1797881915.9481552,
     "ast_hash": "09ed549781c1f143e6c91a002d2c7622",
     "semantic_hash": "09ed549781c1f143e6c91a002d2c7622"
   },
   "README.md": {
-    "mtime": 1796395220.8099327,
-    "seen": 1796395874.412264,
-    "ast_hash": "dcc693684a629346c3e985571954de93",
-    "semantic_hash": "dcc693684a629346c3e985571954de93"
+    "mtime": 1796495616.2620494,
+    "seen": 1797881915.9481552,
+    "ast_hash": "d1874cf43c845469a8ce078b51b6a7c1",
+    "semantic_hash": ""
   },
   "Recursos/Recursos y accesos.md": {
-    "mtime": 1796394478.1529744,
-    "seen": 1796395874.412264,
-    "ast_hash": "c9467f71ec7edc27aaa2fc5fcc82395b",
-    "semantic_hash": "c9467f71ec7edc27aaa2fc5fcc82395b"
+    "mtime": 1796495616.2635076,
+    "seen": 1797881915.9481552,
+    "ast_hash": "dbba7bb7ad9b379dfdc8a49a87b6e12e",
+    "semantic_hash": ""
   },
   "Reuniones/2026-12-01 Reuni\u00f3n de inicio.md": {
-    "mtime": 1796394721.5867572,
-    "seen": 1796395874.412264,
+    "mtime": 1796495616.2657185,
+    "seen": 1797881915.9481552,
     "ast_hash": "c24d105b9efcf6b9c5d829d3be0b77d7",
     "semantic_hash": "c24d105b9efcf6b9c5d829d3be0b77d7"
   },
   "Reuniones/2026-12-01 Reuni\u00f3n semanal OB2.md": {
-    "mtime": 1796394736.2842443,
-    "seen": 1796395874.412264,
+    "mtime": 1796495616.267128,
+    "seen": 1797881915.9481552,
     "ast_hash": "5ce90e6d0245c564abd2b1179b90f8f4",
     "semantic_hash": "5ce90e6d0245c564abd2b1179b90f8f4"
   },
   "Reuniones/2026-12-02 Preparaci\u00f3n reuni\u00f3n t\u00e9cnica.md": {
-    "mtime": 1796396429.241062,
-    "seen": 1796397278.1725485,
+    "mtime": 1796495616.268685,
+    "seen": 1797881915.9481552,
     "ast_hash": "f66a6a8d572d20e6af3f4fbb51e97327",
     "semantic_hash": "f66a6a8d572d20e6af3f4fbb51e97327"
   },
   "Reuniones/2026-12-02 Revisi\u00f3n de la plataforma.md": {
-    "mtime": 1796394759.9522655,
-    "seen": 1796395874.412264,
+    "mtime": 1796495616.2696958,
+    "seen": 1797881915.9481552,
     "ast_hash": "4113483b072bd5084b021ab897c2414b",
     "semantic_hash": "4113483b072bd5084b021ab897c2414b"
   },
   "Reuniones/2026-12-04 Integraci\u00f3n con William.md": {
-    "mtime": 1796394770.923084,
-    "seen": 1796395874.412264,
-    "ast_hash": "377b49d9861da82d4d7d3a581b1bb106",
-    "semantic_hash": "377b49d9861da82d4d7d3a581b1bb106"
+    "mtime": 1796495616.2702055,
+    "seen": 1797881915.9481552,
+    "ast_hash": "3a49092c965fab0955112078960e6919",
+    "semantic_hash": ""
   },
   "Reuniones/2026-12-07 Cuestionario t\u00e9cnico.md": {
-    "mtime": 1796394771.7253377,
-    "seen": 1796395874.412264,
-    "ast_hash": "480997fd0b625143c217aed137b8ea4d",
-    "semantic_hash": "480997fd0b625143c217aed137b8ea4d"
+    "mtime": 1796501188.8906941,
+    "seen": 1797881915.9481552,
+    "ast_hash": "5995be91b2e2288b54eeabcf6e54e45a",
+    "semantic_hash": ""
+  },
+  "Auditor\u00eda del bot/Auditor\u00eda de las preguntas A0.md": {
+    "mtime": 1797882806.9909334,
+    "seen": 1797882826.4049392,
+    "ast_hash": "bac23b25909343c48049d8dd9f0575b2",
+    "semantic_hash": ""
+  },
+  "William l\u00edder \u2013 IA/Objetivo 2/Decisiones.md": {
+    "mtime": 1796501188.9960086,
+    "seen": 1797881915.9481552,
+    "ast_hash": "d4655445d6e237b86359d0afd59f594f",
+    "semantic_hash": ""
+  },
+  "William l\u00edder \u2013 IA/Objetivo 2/Lo que falta.md": {
+    "mtime": 1796836553.6262064,
+    "seen": 1797881915.9481552,
+    "ast_hash": "9949410285d9f624b957d8729ef60759",
+    "semantic_hash": ""
+  },
+  "William l\u00edder \u2013 IA/Objetivo 2/Mapa de responsabilidades.md": {
+    "mtime": 1796501188.9985301,
+    "seen": 1797881915.9481552,
+    "ast_hash": "4438b133060fe2af191eb8cffa20fd66",
+    "semantic_hash": ""
+  },
+  "William l\u00edder \u2013 IA/Objetivo 2/README.md": {
+    "mtime": 1796501188.9995277,
+    "seen": 1797881915.9481552,
+    "ast_hash": "fd5ec9fefb060630ce29aca9f8063b1c",
+    "semantic_hash": ""
+  },
+  "William l\u00edder \u2013 IA/Objetivo 2/Reparto de flujos.md": {
+    "mtime": 1796501188.9995277,
+    "seen": 1797881915.9481552,
+    "ast_hash": "0538ebcaf1a2b482b82db5b3b49f1473",
+    "semantic_hash": ""
+  },
+  "William l\u00edder \u2013 IA/Objetivo 2/Tareas de William.md": {
+    "mtime": 1796501189.001038,
+    "seen": 1797881915.9481552,
+    "ast_hash": "f669a5e78672f34d230bd63a222a7815",
+    "semantic_hash": ""
   }
 }
