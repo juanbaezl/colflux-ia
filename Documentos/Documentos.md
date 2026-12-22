@@ -37,7 +37,7 @@ Versión 0.1.1 del 2 de diciembre de 2026, de Juan Baez.
 - las corridas, una pieza a la vez (A0 a A3), el banco, las métricas y la regla de decisión;
 - lo que hace falta para correrla y las preguntas para la reunión del 9 de diciembre.
 
-Versión 0.1.4 del 9 de diciembre de 2026, de Juan Baez. Todo el equipo la aprobó en la [[2026-12-09 Reunión semanal del equipo]]. El documento todavía no incluye resultados; los de la primera corrida están en [[Motor de IA (ia-functions)#Línea base A0 (diciembre de 2026)]].
+Versión 0.1.5 del 21 de diciembre de 2026, de Juan Baez. Todo el equipo la aprobó en la [[2026-12-09 Reunión semanal del equipo]], en la versión 0.1.4. Ya hay resultados de A0: A1, A2 y A3 siguen sin correr. Las cifras están en [[Banco de evaluación#Avance de las corridas]]. El motor modular, con el que se van a armar A1 y A2, está descrito en [[Motor de IA (ia-functions)#Motor modular (21 de diciembre de 2026)]].
 
 ## Presentación de la reunión del 9 de diciembre
 

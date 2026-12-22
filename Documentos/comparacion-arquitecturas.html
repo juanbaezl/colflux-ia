@@ -77,8 +77,8 @@
   <div class="meta">
     <div><b>Para:</b> equipo del Objetivo 2 (reunión del miércoles 9 de diciembre de 2026)</div>
     <div><b>Compara:</b> <code>ia-functions</code> en <code>main</code> (commit <code>633e716</code>) y el flujo propuesto por el frente de IA</div>
-    <div><b>Estado:</b> diseño de la comparación. Todavía no hay corridas ni resultados</div>
-    <div><b>Versión:</b> 0.1.4 · 9 de diciembre de 2026 · Juan Baez</div>
+    <div><b>Estado:</b> A0 ya tiene resultados (diciembre de 2026). A1, A2 y A3 siguen sin correr. El motor modular está en la rama <code>feat/arquitectura-modular</code> (21 de diciembre de 2026), no en producción; su primera corrida comprobó el motor, no A1 ni A2. Las cifras están en la nota «Banco de evaluación» del vault</div>
+    <div><b>Versión:</b> 0.1.5 · 21 de diciembre de 2026 · Juan Baez</div>
   </div>
 </header>
 
@@ -247,11 +247,11 @@ flowchart TD
 <h3>6.1 Configuraciones, una pieza a la vez</h3>
 <p>Con el mismo modelo, el mismo banco y los mismos datos, para que la única diferencia sea la arquitectura:</p>
 <div class="scroll"><table>
-  <tr><th>Corrida</th><th>Qué se prende</th><th>Qué responde</th></tr>
-  <tr><td><strong>A0 · Línea base</strong></td><td>Nada: <code>main</code> tal como está, solo con la medición real de tokens</td><td>Cuánto acierta y cuánto cuesta hoy</td></tr>
-  <tr><td><strong>A1 · Filtro de tema</strong></td><td><code>FILTRO_TEMA</code>, en sus variantes (embeddings, JEV, LLM corto)</td><td>Cuánto ahorra y si rechaza preguntas válidas; qué variante conviene</td></tr>
-  <tr><td><strong>A2 · Agentes por intención</strong></td><td>A1 + <code>AGENTES_POR_INTENCION</code></td><td>Si los prompts cortos y los subconjuntos de herramientas mejoran precisión y costo</td></tr>
-  <tr><td><strong>A3 · Modelos</strong></td><td>La mejor de A0 a A2, con cada modelo del que haya llave</td><td>La gráfica de precisión frente a costo para escoger qué comprar</td></tr>
+  <tr><th>Corrida</th><th>Qué se prende</th><th>Qué responde</th><th>Estado</th></tr>
+  <tr><td><strong>A0 · Línea base</strong></td><td>Nada: <code>main</code> tal como está, solo con la medición real de tokens</td><td>Cuánto acierta y cuánto cuesta hoy</td><td><span class="tag ok">Corrida</span></td></tr>
+  <tr><td><strong>A1 · Filtro de tema</strong></td><td><code>FILTRO_TEMA</code>, en sus variantes (embeddings, JEV, LLM corto)</td><td>Cuánto ahorra y si rechaza preguntas válidas; qué variante conviene</td><td><span class="tag warn">Sin correr</span></td></tr>
+  <tr><td><strong>A2 · Agentes por intención</strong></td><td>A1 + <code>AGENTES_POR_INTENCION</code></td><td>Si los prompts cortos y los subconjuntos de herramientas mejoran precisión y costo</td><td><span class="tag warn">Sin correr</span></td></tr>
+  <tr><td><strong>A3 · Modelos</strong></td><td>La mejor de A0 a A2, con cada modelo del que haya llave</td><td>La gráfica de precisión frente a costo para escoger qué comprar</td><td><span class="tag warn">Sin correr</span></td></tr>
 </table></div>
 <p>El auditor no entra en la comparación: no cambia la respuesta del momento. Se evalúa aparte, por cuántas fallas reales encuentra.</p>
 
@@ -318,10 +318,10 @@ flowchart TD
 <p>El desarrollo empieza después de la reunión del miércoles. Antes hace falta:</p>
 <div class="scroll"><table>
   <tr><th>Qué</th><th>Por qué</th><th>Estado</th></tr>
-  <tr><td>Medición real de tokens y costo</td><td>Sin ella no hay comparación de costo</td><td><span class="tag warn">Por hacer</span> Es el primer desarrollo</td></tr>
-  <tr><td>Entorno local completo (backend, <code>ia-functions</code> y una copia de los datos)</td><td>Correr sin tocar producción y siempre con los mismos datos</td><td><span class="tag ok">Decidido</span> Primero los datos de demostración (<code>seed_ghg_data</code>); después, la copia de los datos reales que pasa el equipo. El código va en una rama nueva de <code>ia-functions</code></td></tr>
+  <tr><td>Medición real de tokens y costo</td><td>Sin ella no hay comparación de costo</td><td><span class="tag ok">Hecha</span> En la rama <code>feat/linea-base-bot</code>, sin fusionar</td></tr>
+  <tr><td>Entorno local completo (backend, <code>ia-functions</code> y una copia de los datos)</td><td>Correr sin tocar producción y siempre con los mismos datos</td><td><span class="tag ok">Decidido</span> A0 se corrió con una copia de la API pública, no con los datos de demostración (<code>seed_ghg_data</code>). El código va en una rama nueva de <code>ia-functions</code></td></tr>
   <tr><td>Banco de preguntas y pruebas del equipo</td><td>Es la base del banco</td><td><span class="tag ok">Listo</span> 118 preguntas: la batería de 55 anotada y 63 nuevas (9 de diciembre)</td></tr>
-  <tr><td>Llaves de modelos</td><td>Para el modelo evaluado y para el juez</td><td><span class="tag warn">Parcial</span> El acceso a Cerebras (USD 10) lo comparte Dani entre el 9 y el 10 de diciembre; el juez (Claude Opus) va con cuentas del frente</td></tr>
+  <tr><td>Llaves de modelos</td><td>Para el modelo evaluado y para el juez</td><td><span class="tag ok">Listo</span> El acceso a Cerebras ya se tiene. El juez de A0 fue JEV, no Claude Opus; Claude dio la segunda opinión</td></tr>
   <tr><td>Cupo por minuto</td><td>Ver el cálculo abajo</td><td><span class="tag bad">Limita</span> en planes gratuitos</td></tr>
 </table></div>
 <div class="callout warn">
