@@ -46,3 +46,7 @@ Versión 0.1.5 del 21 de diciembre de 2026, de Juan Baez. Todo el equipo la apro
 ## Presentación de la reunión del 15 de diciembre
 
 [reunion-equipo-2026-12-15.html](reunion-equipo-2026-12-15.html). Muestra a todo el equipo los resultados de la línea base A0: la precisión, el flujograma de la evaluación, el consumo del bot y del juez, las causas de las fallas y lo que sigue. Enlaza los artefactos de Claude con el detalle de las pruebas. Preparada por Juan Baez el 15 de diciembre de 2026 para la [[2026-12-15 Reunión semanal del equipo]].
+
+## Presentación de la reunión del 22 de diciembre
+
+[reunion-equipo-2026-12-22.html](reunion-equipo-2026-12-22.html). Página interactiva sobre la arquitectura modular del asistente: se escoge una arquitectura (la actual, A1 o A2) o el modelo del agente general, y se ve cómo cambian el recorrido de la pregunta y el archivo de configuración. Compara un cambio antes y después del motor modular, muestra las corridas de A0 y del motor modular, deja probar la regla de decisión con cifras de ejemplo y lista lo que queda fuera del archivo. A1 y A2 aparecen como «por construir». Preparada por Juan Baez el 22 de diciembre de 2026 para la reunión semanal. Versión para ver en línea, privada de Juan: [Arquitectura modular del asistente](https://claude.ai/artifact/BSbGKiLHRbYf5VhzNnYoVa).
