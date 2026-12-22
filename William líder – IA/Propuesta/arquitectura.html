@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COLFLUX IA · Mapa de arquitectura por máquinas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--niebla:#E8ECE6;--hoja:#F5F7F3;--turba:#1F2A26;--tinta-2:#4A5751;--frailejon:#4F7A62;--laguna:#2F5A6B;--ocre:#B8792A;--linea:#C9D1CA;--serif:"Newsreader",Georgia,serif;--sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme: dark){:root{--niebla:#151D1A;--hoja:#1C2623;--turba:#E6ECE7;--tinta-2:#AAB7AF;--linea:#33403A}}
+*{box-sizing:border-box}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+html,body{margin:0}
+body{background:var(--niebla);color:var(--turba);font-family:var(--sans);font-size:15px;line-height:1.55}
+:focus-visible{outline:2px solid var(--laguna);outline-offset:3px;border-radius:3px}
+header.top{max-width:1180px;margin:0 auto;padding:34px 28px 6px}
+header h1{font-family:var(--serif);font-weight:500;font-size:38px;line-height:1.05;margin:0}
+header p{margin:8px 0 0;color:var(--tinta-2);max-width:70ch}
+nav{max-width:1180px;margin:16px auto 0;padding:0 28px;display:flex;gap:4px;border-bottom:1px solid var(--linea);flex-wrap:wrap}
+nav button{background:none;border:0;padding:10px 12px 11px;font:inherit;color:var(--tinta-2);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+nav button[aria-selected="true"]{color:var(--turba);border-bottom-color:var(--frailejon)}
+main{max-width:1180px;margin:0 auto;padding:24px 28px 60px}
+.panel{display:none}.panel.on{display:block}
+.note{font-size:13px;color:var(--tinta-2)}
+h2{font-family:var(--serif);font-weight:500;font-size:22px;margin:26px 0 8px}
+.sheet{position:relative;background:var(--hoja);border:1px solid var(--linea);border-radius:4px;overflow:auto}
+.sheet::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(to right,rgba(31,42,38,.05) 1px,transparent 1px),linear-gradient(to bottom,rgba(31,42,38,.05) 1px,transparent 1px);background-size:20px 20px}
+.lienzo{position:relative;width:1100px;height:700px}
+.zona{position:absolute;border:1px solid var(--tinta-2);border-radius:2px;pointer-events:none}
+.zona>span{position:absolute;top:-11px;left:12px;background:var(--hoja);padding:0 8px;font-family:var(--serif);font-style:italic;font-size:15px;color:var(--tinta-2)}
+.caja{position:absolute;padding:8px 10px;border:1.5px solid;background:var(--hoja);border-radius:3px;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.caja strong{display:block;font-weight:600;font-size:13.5px;line-height:1.25}
+.caja small{display:block;margin-top:3px;color:var(--tinta-2);font-size:12px;line-height:1.3}
+.caja:hover{background:#fff}
+.caja[aria-pressed="true"]{box-shadow:0 0 0 3px rgba(47,90,107,.35)}
+.caja.ext{border-color:var(--tinta-2)}
+.caja.ok{border-color:var(--frailejon);background:#EEF4EF}
+.caja.nuevo{border-color:var(--laguna);background:#EAF1F3}
+.caja.falta{border-color:var(--ocre);border-style:dashed;background:#FBF4EA}
+svg.rutas{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+svg.rutas path{fill:none;stroke:var(--tinta-2);stroke-width:1.2}
+svg.rutas path.punt{stroke-dasharray:4 4;stroke:var(--ocre)}
+svg.rutas text{font-family:var(--sans);font-size:11.5px;fill:var(--turba);paint-order:stroke;stroke:var(--hoja);stroke-width:5px;stroke-linejoin:round}
+.leyenda{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--tinta-2);margin:10px 0 0}
+.leyenda i{display:inline-block;width:18px;height:12px;vertical-align:-1px;margin-right:6px;border:2px solid}
+.l-ext{border-color:var(--tinta-2)}.l-ok{border-color:var(--frailejon);background:rgba(79,122,98,.12)}.l-nuevo{border-color:var(--laguna);background:rgba(47,90,107,.12)}.l-falta{border-color:var(--ocre);border-style:dashed}
+.ficha{margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:26px;border-top:1px solid var(--linea);padding-top:16px;min-height:120px}
+.ficha h3{font-family:var(--serif);font-weight:500;font-size:22px;margin:0 0 6px}
+.ficha dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:5px 14px;font-size:14px}
+.ficha dt{color:var(--tinta-2)}.ficha dd{margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:12px}
+.card{background:var(--hoja);border:1px solid var(--linea);border-radius:4px;padding:14px 16px}
+.card h3{font-family:var(--serif);font-weight:500;font-size:19px;margin:0 0 4px}
+.card .maq{font-size:12.5px;color:var(--tinta-2);margin-bottom:8px}
+.card dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:13.5px}
+.card dt{color:var(--tinta-2)}.card dd{margin:0}
+.tag{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:999px;border:1px solid;margin-left:4px}
+.tag.ok{color:var(--frailejon);border-color:var(--frailejon)}.tag.nuevo{color:var(--laguna);border-color:var(--laguna)}.tag.falta{color:var(--ocre);border-color:var(--ocre)}.tag.ext{color:var(--tinta-2);border-color:var(--tinta-2)}
+.card.hl{outline:2px solid var(--laguna);outline-offset:2px}
+.nivel0{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:12px;align-items:stretch}
+.nivel0 .card ul{margin:6px 0 0 18px;padding:0}
+.nivel0 .centro{border:2px solid var(--turba)}
+@media (max-width:820px){.ficha,.nivel0{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Mapa de arquitectura por máquinas</h1>
+  <p>Cómo se reparte COLFLUX IA en varias máquinas, y qué corre dentro de cada una, en contenedores separados. Tres niveles: contexto, máquinas y contenedores, y detalle de cada contenedor.</p>
+</header>
+<nav role="tablist" aria-label="Niveles">
+  <button role="tab" aria-selected="true" aria-controls="n0" id="t0">Nivel 0 · Contexto</button>
+  <button role="tab" aria-selected="false" aria-controls="n1" id="t1" tabindex="-1">Nivel 1 · Máquinas y contenedores</button>
+  <button role="tab" aria-selected="false" aria-controls="n2" id="t2" tabindex="-1">Nivel 2 · Detalle por contenedor</button>
+</nav>
+<main>
+
+<section class="panel on" id="n0" role="tabpanel" aria-labelledby="t0">
+  <div class="nivel0">
+    <div class="card">
+      <h3>Quién lo usa</h3>
+      <p class="note" style="margin:0 0 6px">Tomado del código y de la documentación actual.</p>
+      <ul>
+        <li>Personas que escriben al asistente por Telegram; después, por WhatsApp.</li>
+        <li>Equipo de observación en grupos de Telegram.</li>
+        <li>Usuarios de colflux.com, desde el chat de la web (por confirmar si entra al mismo orquestador).</li>
+      </ul>
+    </div>
+    <div class="card centro">
+      <h3>COLFLUX IA</h3>
+      <p class="note" style="margin:0 0 6px">Sistema que se mapea aquí</p>
+      <ul>
+        <li>Responde solo con lo que está en la base de datos y en el conocimiento del proyecto.</li>
+        <li>Un orquestador único y una sola base de conocimiento para todos los canales.</li>
+        <li>Crece en réplicas: más personas, más trabajadores, después más GPU.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Plataforma COLFLUX</h3>
+      <ul>
+        <li>Backend Django con la API geo y el ETL de carga (importar_carga). Es la fuente oficial de datos.</li>
+        <li>Frontend y base gestionada colflux-DB. Quedan fuera de la máquina de IA.</li>
+        <li>La IA consume los datos por API; no se conecta directo a colflux-DB.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="note" style="margin-top:12px">RAG aparece aquí como recuperación de fragmentos en Postgres con pgvector. ETL es la carga de datos que hace el backend Django. Cada uno tiene su lugar en el diagrama.</p>
+</section>
+
+<section class="panel" id="n1" role="tabpanel" aria-labelledby="t1">
+  <div class="sheet"><div class="lienzo" id="lienzo1"><svg class="rutas" id="rutas1" width="1100" height="700" aria-hidden="true"></svg></div></div>
+  <div class="leyenda">
+    <span><i class="l-ext"></i>Externo o gestionado</span><span><i class="l-ok"></i>Existe hoy</span><span><i class="l-nuevo"></i>Nuevo</span><span><i class="l-falta"></i>Falta o fase posterior</span>
+  </div>
+  <div class="ficha" id="ficha1" aria-live="polite">
+    <div><h3>Elige un contenedor</h3><p class="note" style="margin:0">Verás en qué máquina corre, qué recibe, qué entrega y su estado.</p></div>
+    <div></div>
+  </div>
+</section>
+
+<section class="panel" id="n2" role="tabpanel" aria-labelledby="t2">
+  <p class="note" style="margin:0 0 10px">Propuesta: cada contenedor con su propio límite de CPU y memoria en el archivo de composición. Las cifras son estimaciones de diseño, no mediciones; se validan en el piloto.</p>
+  <div class="grid" id="cards2"></div>
+</section>
+
+</main>
+<script>
+/* ---- Zonas y piezas (coordenadas de un lienzo de 1100 x 700) ---- */
+const ZONAS = [
+  {x:16,y:28,w:250,h:300,t:'Máquina 1 · Canal'},
+  {x:290,y:28,w:560,h:640,t:'Máquina 2 · IA dedicada'},
+  {x:874,y:28,w:210,h:300,t:'Máquina 3 · Plataforma'},
+  {x:874,y:352,w:210,h:316,t:'Gestionados y externos'}
+];
+const PIEZAS = [
+  {id:'tg', x:30,y:60,w:222,h:54,k:'ext', t:'Telegram API', s:'entrada de mensajes'},
+  {id:'wa', x:30,y:128,w:222,h:54,k:'falta', t:'WhatsApp Cloud API', s:'fase 5'},
+  {id:'ngx',x:30,y:200,w:222,h:50,k:'nuevo', t:'nginx con TLS', s:'webhook HTTPS; único puerto público'},
+  {id:'n8n',x:30,y:264,w:222,h:50,k:'nuevo', t:'n8n · gateway', s:'normaliza y reenvía al orquestador'},
+
+  {id:'rd', x:306,y:60,w:250,h:56,k:'nuevo', t:'Redis', s:'cola por persona, límites, caché'},
+  {id:'pg', x:586,y:60,w:250,h:56,k:'nuevo', t:'Postgres + pgvector', s:'datos del asistente, interacciones'},
+  {id:'orq',x:306,y:132,w:250,h:60,k:'nuevo', t:'orq-api', s:'FastAPI sin estado · N réplicas'},
+  {id:'mod',x:586,y:132,w:250,h:60,k:'nuevo', t:'Modelo local', s:'servidor de inferencia · CPU hoy, GPU después'},
+  {id:'wrk',x:306,y:208,w:250,h:56,k:'nuevo', t:'Trabajador de consulta', s:'N réplicas · toma mensajes de la cola'},
+  {id:'wh', x:586,y:208,w:250,h:56,k:'ok', t:'Whisper', s:'audio a texto · servicio HTTP'},
+  {id:'mcp',x:306,y:280,w:250,h:52,k:'ok', t:'mcp-datos', s:'solo lectura, con token de servicio'},
+  {id:'emb',x:586,y:280,w:250,h:52,k:'ok', t:'Embeddings e5', s:'servicio HTTP'},
+  {id:'aud',x:306,y:348,w:250,h:52,k:'falta', t:'Auditor', s:'proceso periódico · reglas y muestreo'},
+  {id:'gpu',x:586,y:348,w:250,h:52,k:'falta', t:'GPU', s:'fase 4 · mueve modelo, Whisper y embeddings'},
+
+  {id:'bd', x:890,y:60,w:178,h:70,k:'ok', t:'Backend Django', s:'API con autenticación'},
+  {id:'rds',x:890,y:146,w:178,h:60,k:'ok', t:'colflux-DB', s:'base gestionada'},
+  {id:'fe', x:890,y:222,w:178,h:56,k:'ok', t:'Frontend', s:'colflux.com'},
+
+  {id:'llm',x:890,y:382,w:178,h:66,k:'ext', t:'Modelos externos', s:'respaldo, con cuota'},
+  {id:'bkt',x:890,y:470,w:178,h:54,k:'ext', t:'Bucket de archivos', s:'fotos y audios'},
+  {id:'gh', x:890,y:546,w:178,h:60,k:'ext', t:'GitHub Actions', s:'deploy por máquina'}
+];
+const RUTAS = [
+  {a:'tg',b:'ngx',l:'webhook HTTPS'},
+  {a:'ngx',b:'n8n',l:'reenvía'},
+  {a:'wa',b:'ngx',l:'fase 5',d:1},
+  {a:'n8n',b:'orq',l:'mensaje'},
+  {a:'orq',b:'rd',l:'encola'},
+  {a:'wrk',b:'rd',l:'toma por persona'},
+  {a:'wrk',b:'mod',l:'inferencia'},
+  {a:'wrk',b:'emb',l:'vectores'},
+  {a:'wrk',b:'pg',l:'índice e interacciones'},
+  {a:'wrk',b:'mcp',l:'herramientas'},
+  {a:'wrk',b:'wh',l:'audio'},
+  {a:'mcp',b:'bd',l:'API con token'},
+  {a:'bd',b:'rds',l:'SQL'},
+  {a:'aud',b:'pg',l:'lee interacciones',d:1},
+  {a:'mod',b:'gpu',l:'fase 4',d:1},
+  {a:'wrk',b:'llm',l:'respaldo',d:1}
+];
+const DET = {
+  tg:{t:'Telegram API',m:'Externo',f:'Entrega los mensajes al canal.',r:'Hoy el bot consulta Telegram por su cuenta (polling). Para escalar a varias entradas, pasa a webhook.',e:'Externo'},
+  wa:{t:'WhatsApp Cloud API',m:'Externo',f:'Segundo canal, fase 5.',r:'Requiere HTTPS, cuenta business y plantillas. Cambio de alcance por escrito.',e:'Falta'},
+  ngx:{t:'nginx con TLS',m:'Máquina 1',f:'Único puerto público de la máquina de canal. Recibe el webhook.',r:'Propuesta: solo 80 y 443 abiertos. El certificado debe tener renovación automática; por definir.',e:'Nuevo (propuesta)'},
+  n8n:{t:'n8n · gateway',m:'Máquina 1',f:'Recibe el evento del canal, lo normaliza en texto, audio, imagen u otro, y lo reenvía al orquestador.',r:'Sin lógica de negocio ni modelo. Modo cola con Redis: verificar en la documentación de n8n antes de adoptarlo.',e:'Nuevo · decisión D1'},
+  rd:{t:'Redis',m:'Máquina 2',f:'Cola con una fila por persona, límites de uso por persona y por proveedor, y caché de respuestas frecuentes.',r:'Persistencia activada. No es fuente de verdad: si se cae, la cola se reconstruye desde Postgres.',e:'Nuevo · desde F1'},
+  pg:{t:'Postgres + pgvector',m:'Máquina 2',f:'Datos del asistente: conversaciones, interacciones y el índice RAG (fragmentos de documentos con vectores, tabla document_chunks).',r:'Base propia del asistente. Nunca consulta colflux-DB directamente; los datos oficiales vienen por la API.',e:'Existe, se separa del servidor actual'},
+  orq:{t:'orq-api',m:'Máquina 2',f:'Recibe los mensajes, arma el contexto y los pone en la cola. Responde al canal cuando el trabajador termina.',r:'Sin estado en memoria: puede haber varias réplicas.',e:'Nuevo · reorganiza ia-functions/api'},
+  mod:{t:'Modelo local',m:'Máquina 2',f:'Servidor de inferencia de un modelo abierto. Responde con los datos recuperados.',r:'Hoy CPU; el objetivo es poder pasarlo a GPU cambiando el host, sin cambiar la lógica. Tamaño por medir.',e:'Nuevo · por evaluar'},
+  wrk:{t:'Trabajador de consulta',m:'Máquina 2',f:'Toma el siguiente mensaje de una persona, consulta datos y conocimiento, y genera la respuesta.',r:'Hoy el bot de Telegram atiende con HILOS = 4 (bot.py): solo cuatro mensajes en paralelo. La propuesta fija N con la prueba de carga.',e:'Nuevo'},
+  wh:{t:'Whisper',m:'Máquina 2',f:'Convierte notas de voz en texto.',r:'Hoy corre dentro del servicio telegram. Se separa como servicio propio.',e:'Existe, se separa'},
+  mcp:{t:'mcp-datos',m:'Máquina 2',f:'Servidor MCP de solo lectura hacia la API del backend.',r:'Usa un token de servicio. Depende de que la API deje de estar abierta (AllowAny).',e:'Existe · requiere seguridad del backend'},
+  emb:{t:'Embeddings e5',m:'Máquina 2',f:'Convierte preguntas y fragmentos en vectores.',r:'Servicio propio. El modelo pesa cerca de 1,2 GB según el código actual.',e:'Existe, se separa'},
+  aud:{t:'Auditor',m:'Máquina 2',f:'Revisa las interacciones con reglas y, periódicamente, con muestreo.',r:'Proceso aparte, sin puertos. Canal de alerta por definir.',e:'Falta'},
+  gpu:{t:'GPU',m:'Máquina 2 o host GPU',f:'Aceleración para el modelo, Whisper y embeddings.',r:'Fase posterior. Se contrata cuando las mediciones lo pidan.',e:'Falta · fase 4'},
+  bd:{t:'Backend Django',m:'Máquina 3',f:'Fuente oficial de sitios, municipios, veredas y mediciones. Incluye el ETL.',r:'Antes de exponerlo a más consumidores, su API debe tener autenticación real (seguridad-api-backend, pendiente). Hoy gunicorn arranca sin número de workers configurado, es decir, un solo proceso por defecto.',e:'Existe · pendiente de seguridad'},
+  rds:{t:'colflux-DB',m:'Gestionado',f:'Base gestionada de la plataforma.',r:'La IA no se conecta a esta base; lee por la API.',e:'Existe'},
+  fe:{t:'Frontend',m:'Máquina 3',f:'Interfaz web de colflux.com.',r:'Fuera del alcance de la IA, salvo el chat.',e:'Existe'},
+  llm:{t:'Modelos externos',m:'Gestionado',f:'Respaldo cuando el modelo local no responde o se necesita más calidad.',r:'Cada llamada consume cuota y tokens; se registra.',e:'Existe (failover)'},
+  bkt:{t:'Bucket de archivos',m:'Gestionado',f:'Almacena archivos de los grupos de observación (fotos y audios), según el código del bot.',r:'Tiempo de retención por confirmar; no está documentado en los repositorios revisados.',e:'Existe · por confirmar'},
+  gh:{t:'GitHub Actions',m:'Gestionado',f:'Deploy automático. Hoy apunta a un solo servidor; hará falta un pipeline por máquina.',r:'Cada máquina tiene su propio archivo de composición.',e:'Existe · ajustar'}
+};
+const byId = Object.fromEntries(PIEZAS.map(p => [p.id,p]));
+function anc(p){return {l:{x:p.x,y:p.y+p.h/2},r:{x:p.x+p.w,y:p.y+p.h/2},t:{x:p.x+p.w/2,y:p.y},b:{x:p.x+p.w/2,y:p.y+p.h}};}
+function trazo(a,b){
+  const A=anc(a),B=anc(b);
+  if (b.x>=a.x+a.w) return {s:A.r,e:B.l,h:1};
+  if (a.x>=b.x+b.w) return {s:A.l,e:B.r,h:1};
+  if (b.y>a.y) return {s:A.b,e:B.t,h:0};
+  return {s:A.t,e:B.b,h:0};
+}
+function dibujar(){
+  const L=document.getElementById('lienzo1');
+  ZONAS.forEach(z=>{const d=document.createElement('div');d.className='zona';d.style.cssText=`left:${z.x}px;top:${z.y}px;width:${z.w}px;height:${z.h}px`;d.innerHTML=`<span>${z.t}</span>`;L.insertBefore(d,L.firstChild);});
+  let svg='<defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4A5751"/></marker></defs>';
+  RUTAS.forEach(r=>{
+    const g=trazo(byId[r.a],byId[r.b]);let d,lx,ly,an;
+    if(g.h){const mx=(g.s.x+g.e.x)/2;d=`M${g.s.x},${g.s.y} C${mx},${g.s.y} ${mx},${g.e.y} ${g.e.x},${g.e.y}`;lx=mx;ly=(g.s.y+g.e.y)/2-5;an='middle';}
+    else{d=`M${g.s.x},${g.s.y} L${g.e.x},${g.e.y}`;lx=g.s.x+6;ly=(g.s.y+g.e.y)/2;an='start';}
+    svg+=`<path d="${d}" class="${r.d?'punt':''}" marker-end="url(#fl)"/><text x="${lx}" y="${ly}" text-anchor="${an}">${r.l}</text>`;
+  });
+  document.getElementById('rutas1').innerHTML=svg;
+  PIEZAS.forEach(p=>{
+    const b=document.createElement('button');b.type='button';b.className='caja '+p.k;b.dataset.id=p.id;b.setAttribute('aria-pressed','false');
+    b.style.cssText=`left:${p.x}px;top:${p.y}px;width:${p.w}px;height:${p.h}px`;
+    b.innerHTML=`<strong>${p.t}</strong><small>${p.s}</small>`;b.onclick=()=>elegir(p.id);L.appendChild(b);
+  });
+}
+function elegir(id){
+  document.querySelectorAll('#lienzo1 .caja').forEach(c=>c.setAttribute('aria-pressed',c.dataset.id===id?'true':'false'));
+  const D=DET[id];if(!D)return;
+  document.getElementById('ficha1').innerHTML=`<div><h3>${D.t}</h3><p class="note" style="margin:0">${D.m}</p></div><dl><dt>Hace</dt><dd>${D.f}</dd><dt>Regla</dt><dd>${D.r}</dd><dt>Estado</dt><dd>${D.e}</dd></dl>`;
+}
+
+/* ---- Nivel 2: tarjetas por contenedor ---- */
+const CONT = [
+ {id:'c_ngx',t:'nginx con TLS',m:'Máquina 1 · canal',cpu:'0,25 núcleos',ram:'100 MB',rep:'1 (con respaldo en frío)',dep:'Telegram, WhatsApp (después)',exp:'80 y 443 públicos',e:'nuevo'},
+ {id:'c_n8n',t:'n8n · gateway',m:'Máquina 1 · canal',cpu:'0,5 núcleos',ram:'1 GB',rep:'1; más con modo cola',dep:'nginx, orq-api, Redis (si se usa modo cola)',exp:'red interna',e:'nuevo'},
+ {id:'c_orq',t:'orq-api',m:'Máquina 2 · IA',cpu:'0,5 núcleos por réplica',ram:'400 MB por réplica',rep:'2 a N, sin estado',dep:'Redis, Postgres IA',exp:'red interna',e:'nuevo'},
+ {id:'c_rd',t:'Redis',m:'Máquina 2 · IA',cpu:'0,5 núcleos',ram:'300 MB',rep:'1 con persistencia; réplica de lectura después',dep:'orq-api, trabajadores',exp:'red interna, sin contraseña pública',e:'nuevo'},
+ {id:'c_wrk',t:'Trabajador de consulta',m:'Máquina 2 · IA',cpu:'1 núcleo por réplica',ram:'500 MB por réplica',rep:'N, fijado con la prueba de carga',dep:'Redis, modelo, embeddings, Whisper, mcp-datos, Postgres IA',exp:'red interna',e:'nuevo'},
+ {id:'c_mod',t:'Modelo local',m:'Máquina 2 · IA (GPU después)',cpu:'núcleos según modelo',ram:'3 a 8 GB según modelo',rep:'1 a varias; se escala con GPU',dep:'trabajadores',exp:'red interna',e:'nuevo'},
+ {id:'c_pg',t:'Postgres + pgvector',m:'Máquina 2 · IA',cpu:'1 núcleo',ram:'1 a 2 GB',rep:'1 con respaldo; réplica después',dep:'orq-api, trabajadores, auditor',exp:'red interna',e:'nuevo'},
+ {id:'c_emb',t:'Embeddings e5',m:'Máquina 2 · IA',cpu:'1 núcleo',ram:'1,5 a 2 GB',rep:'1 a 2',dep:'trabajadores',exp:'red interna',e:'ok'},
+ {id:'c_wh',t:'Whisper',m:'Máquina 2 · IA',cpu:'2 núcleos',ram:'1 a 1,5 GB',rep:'1 a 2',dep:'trabajadores',exp:'red interna',e:'ok'},
+ {id:'c_mcp',t:'mcp-datos',m:'Máquina 2 · IA',cpu:'0,25 núcleos',ram:'150 MB',rep:'1 a 2',dep:'backend Django (con token)',exp:'red interna',e:'ok'},
+ {id:'c_aud',t:'Auditor',m:'Máquina 2 · IA',cpu:'0,25 núcleos',ram:'200 MB',rep:'1',dep:'Postgres IA',exp:'sin puertos',e:'falta'},
+ {id:'c_bd',t:'Backend Django',m:'Máquina 3 · plataforma',cpu:'existente',ram:'existente',rep:'existente',dep:'colflux-DB',exp:'API pública, con autenticación pendiente',e:'ok'}
+];
+function renderCards(){
+  document.getElementById('cards2').innerHTML=CONT.map(c=>`
+   <div class="card" id="${c.id}"><h3>${c.t}<span class="tag ${c.e}">${c.e==='ok'?'existe':c.e==='nuevo'?'nuevo':'falta'}</span></h3>
+   <div class="maq">${c.m}</div>
+   <dl><dt>CPU</dt><dd>${c.cpu}</dd><dt>Memoria</dt><dd>${c.ram}</dd><dt>Réplicas</dt><dd>${c.rep}</dd><dt>Depende de</dt><dd>${c.dep}</dd><dt>Expone</dt><dd>${c.exp}</dd></dl></div>`).join('');
+}
+function show(id){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id===id));
+  document.querySelectorAll('[role="tab"]').forEach(t=>{const on=t.getAttribute('aria-controls')===id;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;});
+}
+const tabs=[...document.querySelectorAll('[role="tab"]')];
+tabs.forEach(t=>{
+  t.addEventListener('click',()=>{show(t.getAttribute('aria-controls'));t.focus();});
+  t.addEventListener('keydown',e=>{const i=tabs.indexOf(t);if(e.key==='ArrowRight'){tabs[(i+1)%3].click();}if(e.key==='ArrowLeft'){tabs[(i+2)%3].click();}});
+});
+dibujar();renderCards();elegir('wrk');
+</script>
+</body>
+</html>

@@ -124,3 +124,72 @@ Salen de la sección 14 de la [[Documentos#Exploración del proyecto|Exploració
     - Pero cualquiera puede subir una foto por el chat: Gemini la valida, la interpreta ("está soleado") y la guarda. ¿Para qué se usan esas fotos?
     - ¿Se cruzan con las mediciones de los sensores del mismo sitio y hora?
     - ¿La interpretación de Gemini cuenta como dato, o solo como apoyo para el monitoreo participativo?
+
+
+## Preguntas de William (líder – IA) al equipo
+
+Son las preguntas que William, como líder – IA, propone al equipo para el lunes. No repiten las 27 de arriba. Cada una trae una respuesta propuesta para confirmar o corregir. Se numeran W1 a W18.
+
+### Canal y arquitectura del bot
+
+**W1. ¿El motor debe quedar atado a Telegram o a un canal genérico?**
+Propuesta: el motor (`ia-functions`) recibe un mensaje normalizado. Cada canal (Telegram, WhatsApp, Instagram) es un adaptador que solo traduce. Así un canal nuevo no toca el motor. Ver `William líder – IA/Arquitectura/Arquitectura IA v0.1.md`.
+
+**W2. ¿Instagram entra en el alcance del Anexo 2 o es una decisión nueva?**
+Propuesta: no se compromete fecha. Se deja el adaptador previsto. Instagram Messaging requiere cuenta profesional de Meta y permisos, así que se decide con el mismo proveedor que WhatsApp.
+
+**W3. ¿Hay una cuenta de Meta Business a nombre de la PUJ o del proyecto?**
+Propuesta: si no existe, es el primer trámite de WhatsApp e Instagram. Sin esa cuenta no hay canal, y el registro toma semanas.
+
+**W4. ¿Quién mantiene el webhook de Telegram y con qué secreto se valida?**
+Propuesta: el webhook debe validar un token secreto en cada petición. Hoy no está confirmado. Lo listamos como hallazgo y no como pregunta de fondo.
+
+**W5. ¿El chat web tiene memoria persistente por usuario?**
+Hoy el historial del chat web vive solo en memoria del navegador o del servidor, según las notas. Propuesta: definir si la memoria es por sesión, por persona registrada o por número de teléfono, porque eso cambia la retención (ver pregunta 12 de Juan).
+
+**W6. ¿Hay dos asistentes distintos (backend y ia-functions)?**
+Las notas del cronograma hablan de dos copias. Propuesta: confirmar cuál es el oficial y retirar la otra antes del piloto.
+
+### Consentimiento, privacidad y comunidades
+
+**W7. ¿Qué texto de consentimiento informado va a ver la persona antes de enviar una foto, un audio o su ubicación?**
+Propuesta: redactar el texto con jurídica. Debe decir qué se guarda, para qué, quién lo ve y cómo se borra. Hoy no existe. Es prerrequisito del WhatsApp comunitario.
+
+**W8. ¿Cómo se atiende la consulta previa con comunidades indígenas, por ejemplo en La Chorrera?**
+Propuesta: el piloto no empieza en territorio indígena hasta tener un acuerdo de consulta. El bot puede funcionar en otro piloto mientras tanto.
+
+**W9. ¿Qué pasa con menores de edad que envían fotos o audios?**
+Propuesta: regla de no capturar imágenes de personas identificables y avisar al usuario antes de enviar. Lo define jurídica.
+
+**W10. ¿Quién puede pedir que se borre un dato que envió una persona?**
+Propuesta: un procedimiento de supresión con plazo, aunque el borrado de `messages` no esté implementado todavía.
+
+### Calidad y evaluación
+
+**W11. ¿Qué significa "respuesta correcta" para cada tipo de pregunta?**
+Propuesta: tres clases. Datos (la cifra existe y la unidad es correcta), contexto (la fuente se cita) y conceptos (la explicación es fiel a la fuente). Cada clase tiene su criterio en la línea base de evaluación.
+
+**W12. ¿Qué porcentaje de alucinación es aceptable antes de un piloto?**
+Propuesta: meta inicial de cero cifras inventadas en el banco de pruebas, y revisión humana de todas las respuestas que citen un número.
+
+**W13. ¿Quién, del lado científico, firma la validez de un banco de preguntas?**
+Propuesta: un ecólogo y un científico de datos por comité. Sin esa firma la evaluación no cuenta para el hito.
+
+**W14. ¿Se puede comparar el asistente con un modelo sin RAG para medir cuánto aporta el RAG?**
+Propuesta: sí, como control. Es barato y dice si la recuperación sirve. Ver línea base.
+
+### Costo, capacidad y operación
+
+**W15. ¿Cuál es el tope mensual de gasto en tokens y en servicios?**
+Propuesta: fijar un techo por mes con alerta al 80%. Sin techo no se puede pedir presupuesto con respaldo.
+
+**W16. ¿Qué hace el servidor cuando se queda sin memoria?**
+El servidor tiene 1,9 GB de RAM y la IA ya se cayó por falta de memoria, según la propuesta previa. Propuesta: medir antes de cualquier decisión de máquina. Hay que pedir el informe de la prueba de carga con 15, 50 y 100 usuarios.
+
+**W17. ¿Hay conectividad en los páramos?**
+Propuesta: si no la hay, el bot necesita carga diferida. Se pregunta a Milena qué sitios del piloto tienen señal.
+
+### Seguimiento del contrato y del proyecto
+
+**W18. ¿Hay alguna reunión mensual de seguimiento con el comité, y cómo se reporta la actividad al supervisor?**
+Propuesta: el informe mensual de contrato usa el formato "Informe para equipo técnico", que incluye un balance financiero del contrato. Confirmar fecha de corte y quién firma el visto bueno.
