@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arquitectura modular del asistente</title>
+<meta name="claude:search" content="Página interactiva para una reunión de equipo que explica por qué conviene una arquitectura modular en un asistente conversacional. Se escoge una arquitectura o el modelo de cada pieza y se ve cómo cambian el diagrama y el archivo de configuración; luego se prueba la regla de decisión con cifras de ejemplo. Tiene un estilo de mapa topográfico, con azul de mar, café y magenta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Overpass+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--sea:light-dark(#bfe3ee,#12303b);--land:light-dark(#fbfbf2,#0d1c24);--ink:light-dark(#13242e,#eaf2f2);--soft:light-dark(#44565f,#a9bcc2);--brown:light-dark(#a8551b,#e39a63);--hot:light-dark(#d6127e,#ff5fb0);--tan:light-dark(#f1e3cf,#2a2319);--line:color-mix(in srgb,var(--ink) 20%,transparent)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--land);color:var(--ink);font:17px/1.5 Overpass,system-ui,sans-serif;overflow-x:clip}
+section,header{padding:clamp(28px,4vw,52px) max(4vw,16px)}
+section>div,header>div{max-width:1240px;margin:0 auto}
+.sea{background:var(--sea)}.tanb{background:var(--tan)}
+h1{font-size:clamp(32px,4.4vw,52px);line-height:1.05;font-weight:800;margin:0 0 14px;text-wrap:balance}
+h2{font-size:clamp(26px,3vw,36px);line-height:1.1;font-weight:800;margin:0 0 10px;text-wrap:balance}
+h3{font-size:19px;line-height:1.25;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+.soft{color:var(--soft);font-size:15px}
+code,pre{font-family:"Overpass Mono",ui-monospace,monospace}
+code{overflow-wrap:anywhere}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+nav{display:flex;gap:22px;overflow-x:auto;padding:0 max(4vw,16px);border-bottom:1px solid var(--line);background:var(--land);font-size:15px}
+nav a{flex:none;text-decoration:none;color:inherit;padding:12px 0}
+nav a:hover{color:var(--hot)}
+@media(min-width:900px){nav{position:sticky;top:0;z-index:2}}
+.hero{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.seg button,.btn{font:600 16px Overpass,system-ui,sans-serif;min-height:44px;padding:8px 14px;border:2px solid var(--ink);background:var(--land);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--land)}
+label{font-weight:600;font-size:15px;display:block;margin:10px 0 4px}
+select,input{font:16px Overpass,system-ui,sans-serif;min-height:44px;width:100%;padding:6px 10px;border:2px solid var(--ink);background:var(--land);color:var(--ink)}
+.note{border-left:4px solid var(--hot);padding:4px 0 4px 12px;margin:14px 0;font-size:15px}
+.map{background:var(--land);border:2px solid var(--ink);padding:14px}
+.flow{overflow-x:auto}
+svg{display:block;width:100%;height:auto}
+svg text{fill:var(--ink);font:600 15px Overpass,system-ui,sans-serif;text-anchor:middle}
+svg .s{font-weight:400;font-size:13px;fill:var(--soft)}
+svg rect{stroke:var(--ink);stroke-width:2;fill:var(--land)}
+svg rect.nuevo{fill:var(--sea);stroke:var(--hot);stroke-width:3}
+svg rect.fin{fill:var(--tan)}
+svg path{fill:none;stroke:var(--ink);stroke-width:2}
+svg marker path{fill:var(--ink);stroke:none}
+pre{margin:12px 0 0;padding:14px;background:var(--ink);color:var(--land);font-size:14px;line-height:1.55;overflow-x:auto}
+pre .cambio{background:var(--hot);color:#fff}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:18px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.steps{list-style:none;margin:10px 0 0;padding:0}
+.steps li{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.steps b{font-size:24px;line-height:1;font-weight:800;color:var(--brown)}
+.ahora .steps b{color:var(--hot)}
+.quien{font-size:26px;font-weight:800;margin-bottom:4px}
+.bar{display:grid;grid-template-columns:12em minmax(0,1fr) 4.2em;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.bar i{display:block;height:24px;background:var(--ink)}
+.bar.prov i{background:repeating-linear-gradient(135deg,var(--brown) 0 8px,transparent 8px 13px);border:2px solid var(--brown)}
+.bar.vacio i{height:2px;background:var(--line)}
+.bar strong{text-align:right;font-size:20px}
+@media(max-width:600px){.bar{grid-template-columns:minmax(0,1fr) 4.2em}.bar span{grid-column:1/-1}}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:20px}
+@media(max-width:760px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.nums div{border-top:2px solid var(--ink);padding-top:10px}
+.nums b{display:block;font-size:clamp(28px,3.4vw,40px);line-height:1.1;font-weight:800}
+.nums p{margin:2px 0 0;font-size:15px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 20px;margin-top:14px}
+@media(max-width:760px){.grid3{grid-template-columns:minmax(0,1fr)}}
+.verd{margin-top:16px;padding:16px;border:3px solid var(--ink);font-size:18px}
+.verd b{display:block;font-size:26px;line-height:1.15;margin-bottom:4px}
+.verd.si{border-color:var(--ink);background:var(--sea)}
+.verd.no{border-color:var(--hot)}
+.fijo{list-style:none;padding:0;margin:10px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+@media(max-width:600px){.fijo{grid-template-columns:minmax(0,1fr)}}
+.fijo li{padding:10px 0;border-top:1px solid var(--line)}
+.next{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:18px}
+@media(max-width:860px){.next{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.next{grid-template-columns:minmax(0,1fr)}}
+.next div{border-top:8px solid var(--line);padding-top:10px}
+.next .hecho{border-color:var(--ink)}.next .sigue{border-color:var(--hot)}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .4s}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Secciones">
+  <a href="#prueba">Pruébalo</a>
+  <a href="#cambio">Un cambio, antes y ahora</a>
+  <a href="#resultados">Lo que ya se midió</a>
+  <a href="#regla">La regla de decisión</a>
+  <a href="#fijo">Lo que no se puede cambiar</a>
+  <a href="#sigue">Lo que sigue</a>
+</nav>
+
+<header class="sea" id="prueba">
+  <div class="hero">
+    <div>
+      <h1>Cambiar el asistente es editar un archivo y medir</h1>
+      <p>La arquitectura del asistente (qué piezas atienden cada mensaje y con qué modelo) ahora se describe en un archivo de configuración. Sumado al flujo de evaluación, cada idea se puede probar en horas, con cifras que se comparan con la línea base.</p>
+      <p class="soft">Reunión semanal del 22 de diciembre de 2026 · Frente de IA</p>
+
+      <label id="l-arq">Arquitectura</label>
+      <div class="seg" role="group" aria-labelledby="l-arq" id="arqs"></div>
+
+      <label for="modelo">Modelo del agente general</label>
+      <select id="modelo">
+        <option value="cerebras">gpt-oss-120b en Cerebras (el de hoy)</option>
+        <option value="groq">Un modelo en Groq (hoy es el respaldo)</option>
+        <option value="otro">Otro proveedor con llave en el .env</option>
+      </select>
+
+      <div class="note" id="estado"></div>
+    </div>
+
+    <div class="map">
+      <div class="flow"><svg id="diag" viewBox="0 0 760 330" role="img" aria-labelledby="diag-t"><title id="diag-t">Recorrido de una pregunta de chat según la arquitectura escogida</title></svg></div>
+      <pre id="yaml" aria-label="Archivo de configuración de ejemplo"></pre>
+      <p class="soft" style="margin-top:8px">Archivo simplificado para la reunión. La forma real, las piezas disponibles y la validación están en <code>specs/arquitectura-modular.md</code>, en la rama <code>feat/arquitectura-modular</code>. Se escoge cuál usar con la variable <code>ARQUITECTURA</code>.</p>
+    </div>
+  </div>
+</header>
+
+<section id="cambio">
+  <div>
+    <h2>Probar una idea pasó de días a horas</h2>
+    <p>Ejemplo: «¿y si el agente general usa otro modelo?».</p>
+    <div class="two">
+      <div>
+        <div class="quien">Antes</div>
+        <ol class="steps">
+          <li><b>1</b><span>Cambiar el código en los sitios donde está fijo el proveedor.</span></li>
+          <li><b>2</b><span>Abrir el PR, revisarlo y desplegarlo. En <code>ia-functions</code>, fusionar a <code>main</code> despliega a producción.</span></li>
+          <li><b>3</b><span>Probar a mano unas cuantas preguntas.</span></li>
+          <li><b>4</b><span>Decidir por impresión, sin cifras de costo reales: el registro estimaba los tokens dividiendo los caracteres entre 4.</span></li>
+        </ol>
+      </div>
+      <div class="ahora">
+        <div class="quien">Ahora</div>
+        <ol class="steps">
+          <li><b>1</b><span>Cambiar una línea del archivo. Si el archivo no es válido, el servicio no arranca: un error no llega callado.</span></li>
+          <li><b>2</b><span>Correr el banco de 118 preguntas contra esa arquitectura. La corrida deja registrado qué arquitectura usó.</span></li>
+          <li><b>3</b><span>El juez JEV califica y Claude da la segunda opinión. Los tokens son los que cobra el proveedor.</span></li>
+          <li><b>4</b><span>Comparar con la línea base en la misma tabla y aplicar la regla de decisión que aprobó el equipo el 9 de diciembre.</span></li>
+        </ol>
+      </div>
+    </div>
+    <p class="note">Ninguno de los dos pasa por producción para probar: todo corre en ramas, contra una copia congelada de la API pública.</p>
+  </div>
+</section>
+
+<section class="tanb" id="resultados">
+  <div>
+    <h2>El motor nuevo responde casi igual que el actual, que es lo que se buscaba</h2>
+    <p>La corrida del motor modular con la arquitectura «actual» no buscaba mejorar: comprueba que reorganizar no cambió el comportamiento. Las mejoras se miden en A1 y A2.</p>
+    <div id="barras" style="margin-top:14px"></div>
+    <p class="soft" style="margin-top:10px">Porcentaje de respuestas correctas. Las barras rayadas son provisionales.</p>
+    <div class="nums">
+      <div><b>1.715</b><p>pruebas automáticas que pasan en la rama, 18 omitidas y ninguna falla. En <code>main</code> no hay ninguna.</p></div>
+      <div><b>91,2 %</b><p>de coincidencia del juez con la segunda opinión en A0. La meta era 85 %.</p></div>
+      <div><b>1,3 s</b><p>de mediana en A0; el 95 % responde en menos de 8,8 s. En la corrida modular, 1,6 s de mediana.</p></div>
+      <div><b>USD 1,41</b><p>las tres repeticiones de A0 con el juez. La corrida modular, una sola, costó USD 0,33.</p></div>
+    </div>
+    <p class="note">Los 2,3 puntos de diferencia vienen, muy probablemente, de que el modelo responde distinto entre corridas: con un modelo simulado, el código anterior y el nuevo enviaron los mismos mensajes. No está comprobado del todo. La corrida modular fue una sola repetición, sin segunda opinión ni revisión a mano, y queda por debajo de la repetición más baja de A0 (62,7 %). Se repite completa cuando estén A1 y A2.</p>
+  </div>
+</section>
+
+<section id="regla">
+  <div>
+    <h2>Con cifras comparables, decidir es aplicar la regla</h2>
+    <p>Mueve las cifras de una corrida imaginaria y mira qué diría la regla que aprobó el equipo. La línea base es A0: 63,1 % de correctas, con repeticiones entre 62,7 % y 63,7 %.</p>
+    <div class="grid3">
+      <div><label for="r-prec">Correctas de la nueva corrida (%)</label><input id="r-prec" type="number" step="0.1" min="0" max="100" value="64.5"></div>
+      <div><label for="r-cat">Mayor caída en una categoría (puntos)</label><input id="r-cat" type="number" step="0.5" min="0" max="100" value="3"></div>
+      <div><label for="r-costo">Cambio de costo frente a A0 (%)</label><input id="r-costo" type="number" step="1" min="-100" max="500" value="-30"></div>
+    </div>
+    <p class="soft" style="margin-top:8px">Cifras de ejemplo: A1 y A2 todavía no se han corrido.</p>
+    <div class="verd" id="verd" aria-live="polite"></div>
+    <p class="soft" style="margin-top:10px">Para el filtro de tema (A1) se exige además que rechace por error máximo el 2 % de las preguntas «en el límite». Los umbrales de 5 puntos, 2 % y 85 % siguen siendo una propuesta del equipo.</p>
+  </div>
+</section>
+
+<section class="sea" id="fijo">
+  <div>
+    <h2>Lo que protege a los usuarios queda fuera del archivo</h2>
+    <p>Ninguna arquitectura se lo puede saltar, aunque alguien escriba mal la configuración:</p>
+    <ul class="fijo">
+      <li><b>Permisos y confirmación</b> antes de las acciones que cambian datos.</li>
+      <li><b>Historial y registro de consumo</b> de cada llamada, con alerta diaria por umbral.</li>
+      <li><b>Llaves solo en el <code>.env</code></b>, una por proveedor, porque el repositorio es público.</li>
+      <li><b>Catálogo cerrado:</b> el archivo combina piezas que ya existen en el código. Una pieza nueva sí exige programarla y revisarla.</li>
+    </ul>
+    <p style="margin-top:16px">Lo que ya describe el archivo: <b>seis entradas</b> (texto, descripción de archivo, imagen, documento, foto de grupo y texto de grupo) y <b>seis agentes</b> (general, revisor de descripción, revisor de documentos, validador de datos, filtro de descripciones e imágenes), cada uno con su modelo. El de imágenes es uno solo, con tres instrucciones, y usa Gemini.</p>
+    <p class="soft">La evaluación por ahora mide solo el chat. Los documentos, las imágenes y las fotos de grupo se probaron una vez con modelos reales. El texto de grupo y la validación de archivos de datos solo tienen pruebas automáticas.</p>
+  </div>
+</section>
+
+<section id="sigue">
+  <div>
+    <h2>Todo está en ramas: lo que sigue es construir A1 y A2 y fusionar</h2>
+    <div class="next">
+      <div class="hecho"><h3>Hecho</h3><p>Medición real de tokens, banco, juez y línea base A0, en <code>feat/linea-base-bot</code>, que está en GitHub sin fusionar.</p></div>
+      <div class="hecho"><h3>Hecho</h3><p>Motor modular en <code>feat/arquitectura-modular</code>, que parte de la anterior. Todavía no está en GitHub.</p></div>
+      <div class="sigue"><h3>Sigue</h3><p>Construir el filtro de tema (A1) y los agentes por intención (A2) como piezas del catálogo, y correrlos contra A0.</p></div>
+      <div><h3>Después</h3><p>Fusionar en orden, revisando antes los umbrales de la alerta y el precio del modelo de imágenes. Tablero en Grafana y A3 con otros modelos.</p></div>
+    </div>
+    <p class="note">Para la reunión: ¿quién revisa las dos ramas antes de fusionar? Fusionar a <code>main</code> despliega a producción.</p>
+  </div>
+</section>
+
+<script>
+{
+const ARQ = {
+  actual: {
+    nombre: 'Actual', est: 'hecha',
+    nota: 'Es la arquitectura de hoy, descrita en el archivo. Reproduce el bot actual y ya se corrió con el banco.',
+    nodos: [['Pregunta', ''], ['Selección de herramientas', 'ToolRouter'], ['Agente general', 'todas las herramientas'], ['Respuesta', '']],
+    nuevos: []
+  },
+  a1: {
+    nombre: 'A1 · Filtro de tema', est: 'por construir',
+    nota: 'Por construir. Así se describiría: se agrega una pieza antes del agente y lo demás no cambia. Lo que no es de COLFLUX se rechaza sin gastar en el agente.',
+    nodos: [['Pregunta', ''], ['Filtro de tema', 'rechaza lo que no es de COLFLUX'], ['Selección de herramientas', 'ToolRouter'], ['Agente general', 'todas las herramientas'], ['Respuesta', '']],
+    nuevos: [1]
+  },
+  a2: {
+    nombre: 'A2 · Agentes por intención', est: 'por construir',
+    nota: 'Por construir. Así se describiría: después del filtro, un clasificador manda cada pregunta a un agente con un prompt corto y solo sus herramientas. Lo dudoso o mixto va al agente general.',
+    nodos: [['Pregunta', ''], ['Filtro de tema', ''], ['Intención', 'clasificador'], ['Agentes por intención', 'datos · proyecto · dudosa → general'], ['Respuesta', '']],
+    nuevos: [1, 2, 3]
+  }
+};
+const MOD = {
+  cerebras: ['gpt-oss-120b', 'cerebras'],
+  groq: ['modelo-en-groq', 'groq'],
+  otro: ['otro-modelo', 'otro_proveedor']
+};
+const $ = id => document.getElementById(id);
+let arq = 'actual';
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+$('arqs').innerHTML = Object.entries(ARQ).map(([k, a]) =>
+  `<button type="button" id="b-${k}" data-k="${k}" aria-pressed="${k === arq}">${a.nombre}</button>`).join('');
+
+function diagrama() {
+  const a = ARQ[arq], n = a.nodos.length, W = 760, h = 74, top = 20;
+  const w = Math.min(170, (W - 40 - (n - 1) * 26) / n), gap = (W - n * w) / (n + 1);
+  let s = '<defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z"/></marker></defs>';
+  a.nodos.forEach(([t, sub], i) => {
+    const x = gap + i * (w + gap), y = top + 60;
+    const cls = a.nuevos.includes(i) ? 'nuevo' : (i === 0 || i === n - 1 ? 'fin' : '');
+    s += `<rect class="${cls}" x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/>`;
+    const words = t.split(' '), half = Math.ceil(words.length / 2);
+    const lines = t.length > 16 ? [words.slice(0, half).join(' '), words.slice(half).join(' ')] : [t];
+    lines.forEach((l, j) => s += `<text x="${x + w / 2}" y="${y + 30 + j * 19 - (lines.length - 1) * 9}">${esc(l)}</text>`);
+    if (sub) s += `<text class="s" x="${x + w / 2}" y="${y + h + 22}">${esc(sub)}</text>`;
+    if (i < n - 1) s += `<path d="M${x + w + 3} ${y + h / 2}H${x + w + gap - 5}" marker-end="url(#f)"/>`;
+    if (cls === 'nuevo') s += `<text class="s" x="${x + w / 2}" y="${y - 12}" style="fill:var(--hot);font-weight:600">pieza nueva</text>`;
+  });
+  const m = MOD[$('modelo').value];
+  s += `<text class="s" x="${W / 2}" y="${top + 250}">Modelo del agente: ${esc(m[0])} (${esc(m[1])})</text>`;
+  $('diag').innerHTML = s;
+}
+
+function yaml() {
+  const a = ARQ[arq], m = MOD[$('modelo').value], cm = $('modelo').value !== 'cerebras';
+  const L = [];
+  const add = (t, c) => L.push(c ? `<span class="cambio">${esc(t)}</span>` : esc(t));
+  add(`nombre: ${arq}`, arq !== 'actual');
+  add('entradas:');
+  add(`  texto: ${arq === 'a2' ? 'por_intencion' : 'general'}`, arq === 'a2');
+  add('  imagen: imagenes');
+  add('  # … y las otras cuatro entradas');
+  if (arq !== 'actual') { add('filtro_tema:', true); add('  activo: true', true); }
+  if (arq === 'a2') { add('intencion:', true); add('  datos: agente_datos', true); add('  proyecto: agente_proyecto', true); add('  dudosa: general', true); }
+  add('agentes:');
+  add('  general:');
+  add(`    proveedor: ${m[1]}`, cm);
+  add(`    modelo: ${m[0]}`, cm);
+  add('  imagenes:');
+  add('    proveedor: gemini');
+  $('yaml').innerHTML = L.join('\n');
+}
+
+function estado() {
+  const a = ARQ[arq];
+  let t = a.nota;
+  if ($('modelo').value !== 'cerebras') t += ' Cambiar el modelo es cambiar dos líneas; si conviene o no lo dice la corrida del banco, no la intuición.';
+  $('estado').textContent = t;
+}
+
+function pintar() {
+  document.querySelectorAll('#arqs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === arq));
+  diagrama(); yaml(); estado();
+}
+
+$('arqs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { arq = b.dataset.k; pintar(); } });
+$('modelo').addEventListener('change', pintar);
+
+const BARRAS = [
+  ['A0 · línea base', 63.1, '', '3 repeticiones, 102 preguntas calificadas'],
+  ['Motor modular «actual»', 60.8, 'prov', 'una sola corrida, provisional'],
+  ['A1 · filtro de tema', 0, 'vacio', 'sin correr'],
+  ['A2 · agentes por intención', 0, 'vacio', 'sin correr'],
+  ['A3 · otros modelos', 0, 'vacio', 'sin correr']
+];
+$('barras').innerHTML = BARRAS.map(([n, v, c, d]) =>
+  `<div class="bar ${c}"><span><b>${n}</b><br><span class="soft">${d}</span></span><i style="width:${c === 'vacio' ? 100 : v}%"></i><strong>${v ? v.toString().replace('.', ',') + ' %' : '—'}</strong></div>`).join('');
+
+function regla() {
+  const p = parseFloat($('r-prec').value), c = parseFloat($('r-cat').value), k = parseFloat($('r-costo').value);
+  const v = $('verd');
+  if ([p, c, k].some(Number.isNaN)) { v.className = 'verd'; v.innerHTML = '<b>Faltan cifras</b>Llena los tres campos.'; return; }
+  const fmt = x => x.toFixed(1).replace('.', ',');
+  let ok, t, why;
+  if (p < 62.7) { ok = false; t = 'No entra'; why = `La precisión (${fmt(p)} %) baja más que el margen de las repeticiones de A0 (62,7 % a 63,7 %).`; }
+  else if (c > 5) { ok = false; t = 'No entra'; why = `Una categoría pierde ${fmt(c)} puntos, y el máximo es 5.`; }
+  else if (k < 0) { ok = true; t = 'Entra'; why = `La precisión se sostiene y el costo baja un ${Math.abs(k)} %.`; }
+  else if (p > 63.7 && k > 0) { ok = null; t = 'Se discute'; why = `Sube la precisión a ${fmt(p)} %, pero cuesta un ${k} % más. Entra si el equipo considera que ese costo extra se justifica.`; }
+  else if (p > 63.7) { ok = true; t = 'Entra'; why = `Sube la precisión a ${fmt(p)} % sin costar más.`; }
+  else { ok = false; t = 'No aporta'; why = 'Queda igual en precisión y no baja el costo: no hay razón para cambiar. (La regla también acepta una pieza que baje la latencia.)'; }
+  v.className = 'verd' + (ok === true ? ' si' : ok === false ? ' no' : '');
+  v.innerHTML = `<b>${t}</b>${why}`;
+}
+['r-prec', 'r-cat', 'r-costo'].forEach(id => $(id).addEventListener('input', regla));
+
+pintar(); regla();
+}
+</script>
+</body>
+</html>
