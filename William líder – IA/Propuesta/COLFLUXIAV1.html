@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COLFLUX IA · Estado actual y propuesta de arquitectura</title>
+<style>
+:root{--bg:#f7f6f2;--card:#fff;--ink:#1d1d1b;--mut:#6b6a64;--line:#d9d6cc;--ok:#1D9E75;--okbg:#e6f6ef;--par:#B26B0A;--parbg:#fdf1de;--fal:#D64545;--falbg:#fdeaea;--ext:#7a786f;--extbg:#efede6;--new:#3b5bdb;--newbg:#e7ecfb;--acc:#3b5bdb}
+@media (prefers-color-scheme: dark){:root{--bg:#1b1b19;--card:#252523;--ink:#ecebe6;--mut:#a3a098;--line:#3d3c38;--okbg:#17372c;--parbg:#3a2b12;--falbg:#3d1f1f;--extbg:#2e2d2a;--newbg:#1f2844}}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.5}
+header{padding:22px 24px 6px}
+h1{font-size:21px;margin:0 0 4px}
+.sub{color:var(--mut);font-size:13px}
+nav.tabs{display:flex;flex-wrap:wrap;gap:6px;padding:10px 24px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+nav.tabs button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 11px;border-radius:8px;cursor:pointer;font-size:13px}
+nav.tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+main{padding:18px 24px 48px;max-width:1200px}
+.view{display:none}.view.on{display:block}
+h2{font-size:17px;margin:18px 0 8px}
+h3{font-size:15px;margin:0 0 6px}
+.note{font-size:12.5px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.card.hl{outline:2px solid var(--acc);outline-offset:2px}
+.card .file{font-size:11.5px;color:var(--mut);font-family:ui-monospace,Menlo,Consolas,monospace;margin:-2px 0 6px}
+ul{margin:6px 0 0 18px;padding:0}
+li{margin:3px 0}
+ul.items{list-style:none;margin:0;padding:0}
+ul.items li{display:grid;grid-template-columns:auto 1fr;gap:8px;padding:6px 0;border-top:1px solid var(--line);margin:0}
+ul.items .m{font-size:11.5px;color:var(--mut);font-family:ui-monospace,Menlo,Consolas,monospace}
+.tag{font-size:11px;font-weight:600;padding:2px 7px;border-radius:999px;border:1px solid;white-space:nowrap;height:fit-content}
+.tag.ok{color:var(--ok);border-color:var(--ok);background:var(--okbg)}
+.tag.parcial{color:var(--par);border-color:var(--par);background:var(--parbg)}
+.tag.falta{color:var(--fal);border-color:var(--fal);background:var(--falbg)}
+.tag.ext{color:var(--ext);border-color:var(--ext);background:var(--extbg)}
+.tag.nuevo{color:var(--new);border-color:var(--new);background:var(--newbg)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin:4px 0 10px;font-size:12px;color:var(--mut)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:16px;height:11px;border-radius:3px;border:1.5px solid}
+.sw.ok{border-color:var(--ok);background:var(--okbg)}.sw.parcial{border-color:var(--par);background:var(--parbg)}
+.sw.falta{border-color:var(--fal);background:var(--falbg);border-style:dashed}.sw.ext{border-color:var(--ext);background:var(--extbg)}
+.sw.nuevo{border-color:var(--new);background:var(--newbg)}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-width:150px}
+.stat b{font-size:22px;display:block}
+.stat span{font-size:12px;color:var(--mut)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:820px){.two{grid-template-columns:1fr}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:12px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:13px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--extbg);font-size:12px}
+.tablewrap{overflow-x:auto}
+.canvasWrap{overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.canvas{position:relative;width:1100px;height:580px}
+.node{position:absolute;border-radius:8px;padding:7px 10px;border:1.5px solid;cursor:pointer;transition:transform .12s,box-shadow .2s}
+.node:hover{transform:translateY(-1px);box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.node b{display:block;font-size:12.5px}
+.node small{display:block;font-size:11px;color:var(--mut);margin-top:2px;line-height:1.3}
+.node.ok{border-color:var(--ok);background:var(--okbg)}
+.node.parcial{border-color:var(--par);background:var(--parbg)}
+.node.falta{border-color:var(--fal);background:var(--falbg);border-style:dashed}
+.node.ext{border-color:var(--ext);background:var(--extbg)}
+.node.nuevo{border-color:var(--new);background:var(--newbg)}
+.node.sel{box-shadow:0 0 0 3px var(--acc)}
+.node.lit{box-shadow:0 0 0 3px #f2a900;transform:scale(1.02)}
+.grp{position:absolute;border:1.5px dashed var(--line);border-radius:12px;padding:6px 10px;font-size:12px;color:var(--mut);font-weight:600}
+svg.edges{position:absolute;left:0;top:0;pointer-events:none}
+svg.edges path{stroke:#7a786f;stroke-width:1.4;fill:none}
+svg.edges path.dash{stroke-dasharray:5 4}
+svg.edges path.lit{stroke:#f2a900;stroke-width:3}
+svg.edges text{fill:var(--mut);font-size:10.5px;paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
+.detail{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-height:90px}
+.detail h3{margin-bottom:4px}
+.player{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.player button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 12px;border-radius:8px;cursor:pointer;font-size:13px}
+.player button:disabled{opacity:.4;cursor:default}
+.step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-top:10px}
+.step .k{font-size:11.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chip{font-size:11.5px;padding:3px 8px;border-radius:6px;background:var(--extbg);color:var(--mut)}
+.dec{border-left:4px solid var(--new)}
+.dec .rec{color:var(--ok);font-weight:600}
+</style>
+</head>
+<body>
+<header>
+  <h1>COLFLUX IA · Estado actual y propuesta de arquitectura</h1>
+  <div class="sub">Qué tenemos, qué falta y cómo propongo organizarlo: un orquestador único, una sola fuente de verdad y un piloto en una máquina común. Todo lo que aparece en las tablas viene del código de <code>ia-functions</code> y <code>colflux-backend-ia</code>, y de los documentos del proyecto.</div>
+</header>
+<nav class="tabs">
+  <button class="on" data-v="v0">Resumen</button>
+  <button data-v="v1">1 · Lo que tenemos</button>
+  <button data-v="v2">2 · Propuesta (diagrama)</button>
+  <button data-v="v3">3 · Flujo paso a paso</button>
+  <button data-v="v4">4 · Agentes y fuente única</button>
+  <button data-v="v5">5 · Decisiones</button>
+  <button data-v="v6">6 · Máquina común</button>
+  <button data-v="v7">7 · Ruta, riesgos y falta</button>
+</nav>
+<main>
+
+<!-- RESUMEN -->
+<section class="view on" id="v0">
+  <div class="stats" id="stats"></div>
+  <div class="two">
+    <div class="card">
+      <h3>Lo que ya funciona en el código</h3>
+      <ul>
+        <li>Consulta de datos por Telegram y por la web, con herramientas que leen la API geográfica del backend.</li>
+        <li>RAG sobre la wiki del proyecto y el diccionario de campo, en una sola tabla vectorial.</li>
+        <li>Transcripción local de audios con Whisper, sin costo de tokens.</li>
+        <li>Grupos de observación: fotos del equipo y descripciones privadas en cada foto.</li>
+        <li>Cambio de proveedor de modelo con respaldo automático, por variable de entorno.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Lo que falta para un piloto medible</h3>
+      <ul>
+        <li>Registro de cada interacción (tokens, proveedor, herramientas, estado). Sin esto no medimos costo ni calidad.</li>
+        <li>Respuestas frecuentes sin consumir tokens.</li>
+        <li>Auditor que revise cifras sin respaldo y fallos de proveedor.</li>
+        <li>Una sola fuente de verdad: hoy hay dos asistentes con bases de conocimiento distintas.</li>
+        <li>Responsable y bandeja para escalar a una persona.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="box">
+    <h3>Mi propuesta en una frase</h3>
+    <p style="margin:0">Un gateway (n8n) recibe todo lo que llega del canal y decide la ruta; un orquestador único en Python arma el contexto, consulta solo la base de datos y el conocimiento del proyecto, responde, y deja cada interacción registrada; un auditor vigila la calidad. Todos los agentes leen y escriben en una sola base. Arranca en una máquina común con Docker, sin puertos públicos.</p>
+  </div>
+  <div class="box">
+    <h3>Lo que pido decidir</h3>
+    <p style="margin:0">Siete decisiones, en la sección 5. Las dos que bloquean el arranque son el canal (quién consume Telegram) y el asistente oficial (cuál de los dos se queda).</p>
+  </div>
+</section>
+
+<!-- LO QUE TENEMOS -->
+<section class="view" id="v1">
+  <p class="note">Estado por componente, según el código. «Existe» significa que está implementado en el repo; «parcial» significa que existe con límites o duplicado; «falta» significa que no existe.</p>
+  <div class="legend">
+    <span><i class="sw ok"></i>Existe</span><span><i class="sw parcial"></i>Parcial</span><span><i class="sw falta"></i>Falta</span>
+  </div>
+  <div class="grid" id="cards"></div>
+</section>
+
+<!-- PROPUESTA DIAGRAMA -->
+<section class="view" id="v2">
+  <p class="note">Haz clic en cualquier caja para ver qué hace, qué recibe, qué entrega y qué reglas tiene. Azul = pieza nueva o por reorganizar; verde = ya existe; punteado = falta.</p>
+  <div class="legend">
+    <span><i class="sw nuevo"></i>Nuevo o reorganizado</span><span><i class="sw ok"></i>Existe</span><span><i class="sw parcial"></i>Parcial</span><span><i class="sw falta"></i>Falta</span><span><i class="sw ext"></i>Externo</span>
+  </div>
+  <div class="canvasWrap"><div class="canvas" id="canvas"><svg class="edges" id="edges" width="1100" height="580"></svg></div></div>
+  <div class="detail" id="detail"><h3>Selecciona una caja</h3><div class="note">Aquí aparecerán la función, la entrada, la salida, las reglas y el estado de cada pieza.</div></div>
+</section>
+
+<!-- FLUJO -->
+<section class="view" id="v3">
+  <p class="note">Recorre el flujo paso a paso. Cada paso resalta en el diagrama de la sección 2 las piezas que intervienen.</p>
+  <div class="player">
+    <button id="prev">← Anterior</button>
+    <button id="next">Siguiente →</button>
+    <span class="note" id="pos"></span>
+  </div>
+  <div id="stepBox"></div>
+  <div class="canvasWrap" style="margin-top:12px"><div class="canvas" id="canvas2" style="height:580px"><svg class="edges" id="edges2" width="1100" height="580"></svg></div></div>
+</section>
+
+<!-- AGENTES -->
+<section class="view" id="v4">
+  <h2>Agentes y responsabilidades</h2>
+  <div class="tablewrap"><table id="agentes"></table></div>
+  <div class="box">
+    <h3>¿Hace falta entrenar un agente exclusivo para responder datos?</h3>
+    <p style="margin:0 0 6px"><strong>Propongo que no al inicio.</strong> Razones:</p>
+    <ul>
+      <li>Responder datos no exige entrenar nada: exige herramientas bien definidas y una regla de fuente. El agente de consulta es el mismo modelo de lenguaje con herramientas.</li>
+      <li>Enrutar ya lo hace el enrutador por embeddings locales, sin tokens. Solo lo reemplazaríamos si mide mal.</li>
+      <li>Si el enrutador falla con frecuencia, el paso siguiente es un clasificador ligero (regresión logística) sobre embeddings existentes, entrenado con 300 a 500 interacciones que el auditor etiqueta. Es barato y corre en CPU.</li>
+      <li>Afinar un modelo de lenguaje requiere datos etiquetados y GPU que hoy no tenemos. Lo descartaría en esta fase.</li>
+    </ul>
+  </div>
+  <h2>Fuente única de verdad</h2>
+  <p class="note">Cada tipo de dato tiene un solo lugar oficial. Los agentes leen de ahí; nadie guarda copias.</p>
+  <div class="tablewrap"><table id="fuentes"></table></div>
+  <div class="box">
+    <h3>Qué hay que retirar para llegar a una sola fuente</h3>
+    <p style="margin:0">El backend Django tiene <code>/api/asistente/chat</code> con su propia RAG (embeddings de Google, 768 dimensiones) y su propio proveedor de modelo. Congelarlo y apuntar a la API común evita que dos respuestas a la misma pregunta difieran según el canal.</p>
+  </div>
+</section>
+
+<!-- DECISIONES -->
+<section class="view" id="v5">
+  <p class="note">Siete decisiones. Las marcadas con «bloquea» deben resolverse antes de construir.</p>
+  <div id="decisiones"></div>
+</section>
+
+<!-- MAQUINA -->
+<section class="view" id="v6">
+  <h2>Máquina común para el piloto</h2>
+  <p class="note">Las cifras de RAM son estimaciones, no mediciones. Hay que validarlas con <code>docker stats</code> durante la primera semana de piloto.</p>
+  <div class="stats" id="ram"></div>
+  <div class="two">
+    <div class="card">
+      <h3>Especificación recomendada</h3>
+      <ul>
+        <li><strong>CPU:</strong> 8 núcleos (Ryzen 5 o Core i5 de generación reciente o superior). Mínimo 4. Whisper y los embeddings son intensivos en CPU; no se usa GPU.</li>
+        <li><strong>RAM:</strong> 16 GB recomendado. 8 GB funciona, pero sin holgura y con riesgo de swap.</li>
+        <li><strong>Disco:</strong> SSD de 256 GB o más. Los audios de grupos se borran a los 5 días; las transcripciones quedan.</li>
+        <li><strong>Sistema:</strong> Ubuntu o Debian con Docker. Windows con Docker Desktop funciona, pero es menos estable para un servicio que debe estar siempre encendido.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Operación</h3>
+      <ul>
+        <li><strong>Red:</strong> conexión estable. No necesita IP pública ni puertos abiertos: Telegram se consulta por salida (polling).</li>
+        <li><strong>Energía:</strong> desactivar suspensión y apagado automático; UPS recomendado.</li>
+        <li><strong>Respaldo:</strong> copia diaria de la base y del archivo <code>.env</code> cifrado, fuera de la máquina.</li>
+        <li><strong>Acceso remoto:</strong> SSH con llave, sin contraseña, o VPN. Nada expuesto a internet salvo, más adelante, nginx con HTTPS.</li>
+        <li><strong>Alertas:</strong> el servicio de alertas por correo ya existe para cuando el bot deje de leer Telegram.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="tablewrap" style="margin-top:12px"><table id="servicios"></table></div>
+  <div class="box">
+    <h3>Cuándo migrar a un servidor</h3>
+    <p style="margin:0">Cuando el piloto demuestre valor y se necesite disponibilidad (la máquina en casa o en la oficina es un punto único de falla), o cuando se active el webhook con HTTPS. El cambio es de infraestructura, no de arquitectura: los mismos contenedores, con el mismo docker-compose.</p>
+  </div>
+  <div class="box">
+    <h3>Redis</h3>
+    <p style="margin:0">No lo propongo para el piloto. Hoy el estado vive en Postgres, y los límites funcionan porque hay un solo proceso. Lo consideraría solo si varios procesos deben compartir una cuota o una cola de trabajos.</p>
+  </div>
+</section>
+
+<!-- RUTA Y RIESGOS -->
+<section class="view" id="v7">
+  <h2>Ruta por fases</h2>
+  <div class="tablewrap"><table id="fases"></table></div>
+  <h2>Métricas para decidir si el piloto funciona</h2>
+  <div class="tablewrap"><table id="metricas"></table></div>
+  <h2>Riesgos</h2>
+  <div class="tablewrap"><table id="riesgos"></table></div>
+  <h2>Lo que falta en el repo</h2>
+  <div class="tablewrap"><table id="falta"></table></div>
+</section>
+
+</main>
+
+<script>
+/* ============ DATOS: ESTADO ACTUAL ============ */
+const CARDS = [
+ {id:'c_tg', t:'telegram (bot)', f:'ia-functions/telegram_bot/', items:[
+  ['Recibe mensajes por consulta periódica (getUpdates)','ok','telegram/__main__.py · telegram.py'],
+  ['Webhook con HTTPS','falta','requiere colflux.com con certificado en el servidor'],
+  ['Envía cada mensaje de texto a POST /chat','ok','asistente.py'],
+  ['Límite de 20 mensajes por persona y hora','parcial','bot.py · LimitePorPersona, en memoria del proceso'],
+  ['Orden por chat y hasta 4 hilos','ok','bot.py'],
+  ['Transcripción con Whisper small en CPU','ok','transcriptor.py · 2 hilos'],
+  ['Grupos de observación y descripciones privadas','ok','grupos.py · registro_grupos.py'],
+  ['Fotos, documentos o ubicación fuera de grupo','parcial','responde «solo texto»; sin visión en privado'],
+  ['Alertas de conexión por correo','ok','alertas.py']]},
+ {id:'c_api', t:'api (FastAPI, ia-functions)', f:'ia-functions/app/', items:[
+  ['Rutas /chat, /ingest, /documentos, /descargas/excel, /chat/historial','ok','api/routes.py'],
+  ['Rutas de grupos de observación','ok','api/grupos.py'],
+  ['Orquestador: máx. 7 vueltas, 6 turnos y 6.000 caracteres de historial','ok','domain/services/agent_orchestrator.py'],
+  ['Saludos y bienvenida sin llamar al modelo','ok','domain/services/bienvenida.py'],
+  ['Selección de 3 herramientas por embeddings','ok','domain/services/tool_router.py'],
+  ['Registro de herramientas locales y remotas (MCP)','ok','tool_registry.py · mcp_tool_provider.py'],
+  ['RAG con fragmentación y pgvector (colecciones)','ok','rag_service.py · chunking.py · pgvector_store.py'],
+  ['Embeddings locales multilingual-e5-base','ok','adapters/embeddings/'],
+  ['LLM con failover (Cerebras → Groq → Gemini)','ok','adapters/llm/failover.py'],
+  ['Visión de imágenes subidas (Gemini)','ok','adapters/vision/gemini_vision.py'],
+  ['Wiki del proyecto como fuente, cada 24 h','ok','domain/services/wiki.py'],
+  ['Preguntas frecuentes sin tokens (respuesta fija o caché)','falta','no existe; solo hay respuestas para saludos'],
+  ['Resumen compacto de contexto','falta','hoy: historial de 6 turnos'],
+  ['Registro por interacción (tokens, proveedor, estado)','falta','hoy: logs de texto'],
+  ['Límite de cuota compartido entre procesos','parcial','en memoria; funciona porque hay un solo proceso']]},
+ {id:'c_mcp', t:'mcp-backend (servidor MCP)', f:'ia-functions/mcp_server/', items:[
+  ['Servidor MCP por HTTP (FastMCP)','ok','__main__.py'],
+  ['Cliente httpx a la API geo del backend','ok','backend_client.py'],
+  ['Tools de sitios, mediciones y datos','ok','tools/sitios.py · mediciones.py · mediciones_gei.py · datos.py'],
+  ['Caché de respuestas del backend','falta','opcional; no es necesaria con el volumen actual']]},
+ {id:'c_db', t:'Base del asistente (Postgres 16 + pgvector)', f:'ia-functions/app/db/session.py', items:[
+  ['document_chunks con columna collection','ok','RAG y diccionario de campo'],
+  ['conversations, messages, pending_confirmations','ok','verificar: arquitectura.md la marca como pendiente'],
+  ['mediciones_chat (estado pendiente_etl)','ok','specs/mediciones-chat-y-excel.md'],
+  ['Tablas de grupos, observaciones, ubicaciones y descripciones','ok','domain/services/observaciones_grupo.py'],
+  ['interacciones (base de auditoría)','falta','propuesta v2, sección 5.2'],
+  ['resumenes_contexto','falta','propuesta v2, sección 5.1']]},
+ {id:'c_aud', t:'Auditor (proceso nuevo)', f:'por crear', items:[
+  ['Cifras que no aparecen en el resultado de una herramienta','falta','regla de la propuesta v2'],
+  ['Unidades mezcladas o unidad nula','falta','regla'],
+  ['Respuestas vacías o de saludo ante una pregunta de datos','falta','regla'],
+  ['Fallos de proveedor por hora (cuota, 429, 503)','falta','alerta por correo'],
+  ['Latencia mayor a 30 segundos','falta','regla'],
+  ['Muestreo semanal con un LLM distinto','falta','informe de calidad'],
+  ['Fallos convertidos en casos de regresión','falta','batería de pruebas']]},
+ {id:'c_n8n', t:'n8n (gateway)', f:'no existe en el repo', items:[
+  ['Recibir el canal, normalizar el evento y enrutar','falta','propuesta v2, fase 0'],
+  ['Revisión de la licencia Sustainable Use con la líder y la Universidad','falta','decisiones-fase-1, pendiente']]},
+ {id:'c_dj', t:'Backend Django (colflux-backend-ia)', f:'colflux-backend-ia/', items:[
+  ['API geo: /sitios, /series, /resumen','ok','app/api/geo/views.py'],
+  ['ETL importar_carga y carga de veredas (550.460 registros)','ok','ROADMAP.md'],
+  ['PostGIS para departamentos, municipios, sitios y veredas','ok','CLAUDE.md'],
+  ['Tabla materializada ResumenGeoMensual','falta','diseñada en ROADMAP; no implementada'],
+  ['Asistente propio en /api/asistente/chat (app/ia)','parcial','duplica al de ia-functions; embeddings de Google, 768 dimensiones'],
+  ['Cuota por IP con la caché de Django','parcial','sin CACHES en settings.py: caché por proceso'],
+  ['Escritura de mediciones con campo de origen','falta','depende del ETL']]}
+];
+const LBL = {ok:'existe', parcial:'parcial', falta:'falta', ext:'externo', nuevo:'nuevo'};
+function renderCards(){
+  document.getElementById('cards').innerHTML = CARDS.map(c => `
+   <div class="card" id="${c.id}"><h3>${c.t}</h3><div class="file">${c.f}</div>
+   <ul class="items">${c.items.map(i => `<li><span class="tag ${i[1]}">${LBL[i[1]]}</span><div><div>${i[0]}</div><div class="m">${i[2]}</div></div></li>`).join('')}</ul></div>`).join('');
+  const cnt = {ok:0,parcial:0,falta:0};
+  CARDS.forEach(c => c.items.forEach(i => cnt[i[1]]++));
+  document.getElementById('stats').innerHTML = [
+    ['componentes que existen', cnt.ok, 'ok'], ['parciales o duplicados', cnt.parcial, 'parcial'],
+    ['faltan', cnt.falta, 'falta'], ['bloques en el mapa', CARDS.length, '']
+  ].map(s => `<div class="stat"><b>${s[1]}</b><span>${s[0]}</span></div>`).join('');
+}
+
+/* ============ DIAGRAMA DE PROPUESTA ============ */
+const NODES = [
+ {id:'u_tg', x:16, y:30, w:200,h:54, t:'Persona en Telegram', s:'chat privado', k:'ext'},
+ {id:'u_grp',x:16, y:100,w:200,h:54, t:'Equipo de observación', s:'grupo de Telegram', k:'ext'},
+ {id:'u_web',x:16, y:170,w:200,h:54, t:'Usuario web', s:'colflux.com', k:'ext'},
+ {id:'u_wa', x:16, y:240,w:200,h:54, t:'WhatsApp', s:'fase 5 (futuro)', k:'falta'},
+ {id:'ll',   x:16, y:330,w:200,h:60, t:'Proveedores LLM', s:'failover entre proveedores', k:'ext'},
+ {id:'bkt',  x:16, y:410,w:200,h:54, t:'Bucket de archivos', s:'fotos y audios', k:'ext'},
+ {id:'esc',  x:16, y:484,w:200,h:54, t:'Escalamiento humano', s:'correo; falta responsable', k:'falta'},
+
+ {id:'gw',   x:256,y:30, w:210,h:70, t:'n8n · gateway', s:'recibe, normaliza, guarda, responde', k:'nuevo'},
+ {id:'rt',   x:256,y:130,w:210,h:70, t:'Enrutador', s:'reglas + embeddings locales · 0 tokens', k:'nuevo'},
+ {id:'av',   x:256,y:230,w:210,h:56, t:'Audio y visión', s:'Whisper local · visión barata', k:'parcial'},
+
+ {id:'orq',  x:506,y:30, w:220,h:86, t:'Orquestador (Python)', s:'arma contexto, llama LLM, valida fuente, registra', k:'nuevo'},
+ {id:'ctx',  x:506,y:146,w:220,h:54, t:'Contexto compartido', s:'resumen + últimos turnos por persona', k:'parcial'},
+ {id:'agq',  x:506,y:230,w:220,h:70, t:'Agente de consulta', s:'LLM con herramientas: datos y conocimiento', k:'ok'},
+ {id:'obs',  x:506,y:330,w:220,h:58, t:'Agente de observaciones', s:'flujo con estado · sin LLM', k:'ok'},
+ {id:'fq',   x:506,y:418,w:220,h:50, t:'Respuestas frecuentes', s:'fijas o caché · 0 tokens', k:'falta'},
+
+ {id:'mcp',  x:786,y:30, w:270,h:60, t:'Servidor MCP de datos', s:'listar_sitios, consultar_promedio, …', k:'ok'},
+ {id:'bd',   x:786,y:118,w:270,h:64, t:'Backend Django + PostGIS', s:'fuente oficial de mediciones y sitios', k:'ok'},
+ {id:'kb',   x:786,y:210,w:270,h:64, t:'Índice de conocimiento', s:'wiki, diccionario, documentos · pgvector', k:'ok'},
+ {id:'bdia', x:786,y:302,w:270,h:70, t:'Base única del asistente', s:'conversaciones, interacciones, contexto, grupos', k:'parcial'},
+ {id:'aud',  x:786,y:400,w:270,h:60, t:'Auditor y panel', s:'reglas + muestreo semanal', k:'falta'}
+];
+const EDGES = [
+ {a:'u_tg', b:'gw',  l:'mensaje'},
+ {a:'u_web',b:'gw',  l:'POST'},
+ {a:'u_wa', b:'gw',  l:'futuro', d:1},
+ {a:'u_grp',b:'obs', l:'fotos y descripciones'},
+ {a:'gw',   b:'rt',  l:'normaliza'},
+ {a:'rt',   b:'av',  l:'audio o imagen'},
+ {a:'rt',   b:'fq',  l:'saludo o FAQ'},
+ {a:'rt',   b:'orq', l:'datos u otro'},
+ {a:'av',   b:'orq', l:'texto'},
+ {a:'orq',  b:'ctx', l:'arma contexto'},
+ {a:'orq',  b:'agq', l:'herramientas'},
+ {a:'orq',  b:'obs', l:'estado de grupo'},
+ {a:'agq',  b:'mcp', l:'tools'},
+ {a:'agq',  b:'kb',  l:'RAG'},
+ {a:'mcp',  b:'bd',  l:'GET /api/geo'},
+ {a:'agq',  b:'ll',  l:'converse()', d:0},
+ {a:'orq',  b:'bdia',l:'guarda turno'},
+ {a:'aud',  b:'bdia',l:'lee interacciones'},
+ {a:'orq',  b:'esc', l:'sin respuesta: escala', d:1},
+ {a:'agq',  b:'bkt', l:'Excel', d:1}
+];
+const DETAIL = {
+ u_tg:{t:'Persona en Telegram', f:'Escribe al bot en privado.', in:'Mensaje de texto, audio, foto o ubicación.', out:'Respuesta en texto o Excel.', r:'Cada persona tiene una clave telegram:<id>.', st:'existe (telegram, polling)'},
+ u_grp:{t:'Equipo de observación', f:'Envía fotos en un grupo registrado y describe cada una en privado.', in:'Fotos, audios y textos del grupo.', out:'Registro de la observación en la base.', r:'El grupo no guarda lo que dicen los demás; solo se guardan fotos del equipo.', st:'existe (grupos de observación)'},
+ u_web:{t:'Usuario web', f:'Usa el chat y la subida de archivos en colflux.com.', in:'Preguntas, archivos.', out:'Respuesta del mismo núcleo que Telegram.', r:'Mismo orquestador y mismas herramientas que el canal de Telegram.', st:'existe (POST /chat)'},
+ u_wa:{t:'WhatsApp', f:'Segundo canal, como adaptador más del gateway.', in:'Mensajes de la API oficial de WhatsApp Business.', out:'Igual que Telegram.', r:'Requiere cuenta business, HTTPS y plantillas para mensajes iniciados por la empresa. Va en la fase 5.', st:'falta (futuro)'},
+ ll:{t:'Proveedores LLM', f:'Modelos de lenguaje externos con respaldo automático.', in:'Mensajes, herramientas, contexto.', out:'Respuesta o llamadas a herramientas.', r:'El orquestador no sabe qué proveedor responde; se cambia por variable de entorno.', st:'existe (failover)'},
+ bkt:{t:'Bucket de archivos', f:'Guarda fotos, audios y archivos subidos.', in:'Archivos del canal o de la web.', out:'Enlaces internos.', r:'Los audios de grupos se borran a los 5 días; las transcripciones se conservan.', st:'existe (Lightsail)'},
+ esc:{t:'Escalamiento humano', f:'Pasa la conversación a una persona cuando el asistente no puede responder.', in:'Caso marcado por el orquestador o el auditor.', out:'Correo a una bandeja compartida.', r:'Sin responsable asignado, no es operable todavía.', st:'falta (decisión D5)'},
+ gw:{t:'n8n · gateway', f:'Único punto de entrada del canal. Recibe el evento, lo normaliza en texto, audio, imagen u otro, y guarda el mensaje. Responde al canal al final.', in:'Evento de Telegram (o de WhatsApp después).', out:'Evento normalizado hacia el enrutador; respuesta de vuelta al canal.', r:'Sin lógica de negocio: solo transporta y normaliza. No llama al modelo de lenguaje. Un solo consumidor de Telegram.', st:'nuevo (decisión D1)'},
+ rt:{t:'Enrutador', f:'Decide la ruta sin consumir tokens: saludo o FAQ, audio o imagen, o datos.', in:'Evento normalizado.', out:'Respuesta fija, o ruta al agente correspondiente.', r:'Reglas primero; embeddings locales (multilingual-e5) después. Si un clasificador ligero mide mejor, se entrena con interacciones etiquetadas.', st:'parcial: existe ToolRouter por embeddings; falta el enrutamiento completo'},
+ av:{t:'Audio y visión', f:'Convierte el audio en texto (Whisper local) y describe las imágenes (visión de bajo costo).', in:'Nota de voz o foto.', out:'Texto que entra al orquestador.', r:'Whisper en CPU, sin costo de tokens. La visión tiene prompt corto y respuesta corta. En grupos de observación, las fotos no pasan por el orquestador.', st:'parcial: audio existe; visión en privado falta'},
+ orq:{t:'Orquestador (Python)', f:'Cerebro único. Arma el contexto de la persona, decide qué herramientas usar, llama al modelo, valida que la respuesta salga de los datos y registra la interacción.', in:'Texto normalizado + contexto compartido.', out:'Respuesta, herramientas usadas, Excel si aplica, registro en la base.', r:'Máximo 7 vueltas de herramientas. Si ninguna herramienta devuelve el dato, responde «no está en la base» y ofrece escalar. No inventa cifras.', st:'existe (agent_orchestrator.py); se refuerza con la regla de fuente y el registro'},
+ ctx:{t:'Contexto compartido', f:'Memoria corta por persona: resumen compacto y últimos turnos.', in:'Mensajes de la persona.', out:'Contexto para el modelo.', r:'Un resumen en lugar del historial completo. Clave única por persona y canal.', st:'parcial: hoy historial de 6 turnos; el resumen falta'},
+ agq:{t:'Agente de consulta', f:'El modelo de lenguaje con herramientas: datos del backend, conocimiento del proyecto, diccionario de campo y Excel.', in:'Pregunta y contexto.', out:'Respuesta fundamentada en herramientas.', r:'Solo responde con lo que devuelven las herramientas. Herramientas declaradas: 3 por pregunta, por embeddings.', st:'existe'},
+ obs:{t:'Agente de observaciones', f:'Conduce la captura de observaciones de campo con preguntas una por una y estado por persona. No usa el modelo de lenguaje.', in:'Fotos, audios y respuestas.', out:'Registro estructurado de la observación.', r:'Preguntas en listado editable. Termina con «Terminar» o 24 horas sin escribir.', st:'existe en código (verificar con decisiones-fase-1)'},
+ fq:{t:'Respuestas frecuentes', f:'Respuestas fijas para preguntas repetidas, con caché por similitud.', in:'Pregunta que coincide con una frecuente.', out:'Respuesta fija, sin llamar al modelo.', r:'Lista curada y revisada por el equipo. Vencimiento de la caché en la base.', st:'falta'},
+ mcp:{t:'Servidor MCP de datos', f:'Expone los datos del backend como herramientas. El núcleo no llama APIs de datos directamente.', in:'Llamada de herramienta.', out:'Resultado estructurado con unidad y fuente.', r:'Solo lectura. Agregar otra API = otro servidor MCP.', st:'existe'},
+ bd:{t:'Backend Django + PostGIS', f:'Fuente oficial de sitios, municipios, veredas y mediciones.', in:'Cargas del ETL.', out:'API geo.', r:'Única fuente de cifras. El asistente no guarda copias de las mediciones.', st:'existe'},
+ kb:{t:'Índice de conocimiento', f:'Wiki del proyecto, diccionario de campo y documentos subidos, indexados en vectores.', in:'Wiki cada 24 horas; documentos subidos.', out:'Fragmentos con fuente.', r:'Solo se responde con lo indexado; cada respuesta cita su fuente.', st:'existe (pgvector, colecciones)'},
+ bdia:{t:'Base única del asistente', f:'Postgres con pgvector. Conversaciones, interacciones, contexto, pendientes, grupos y mediciones de chat.', in:'Todos los agentes escriben aquí.', out:'Lectura para orquestador, auditor y panel.', r:'Una sola base de conversación para todos los canales. Los agentes no tienen bases propias.', st:'parcial: faltan interacciones y resúmenes'},
+ aud:{t:'Auditor y panel', f:'Revisa cada interacción con reglas y, una vez por semana, una muestra con un modelo distinto. Alerta por correo.', in:'Tabla de interacciones.', out:'Alertas y panel de consumo, calidad y fallos.', r:'Reglas: cifras sin respaldo, unidades mezcladas, respuestas vacías, fallos de proveedor, latencia mayor a 30 s.', st:'falta'}
+};
+const GROUPS = [{x:246,y:16,w:236,h:270,t:'Entrada'},{x:496,y:16,w:240,h:470,t:'Orquestación y agentes'},{x:776,y:16,w:300,h:460,t:'Fuente única de verdad'}];
+const byId = Object.fromEntries(NODES.map(n => [n.id, n]));
+function geom(a,b){
+  if (b.x >= a.x+a.w) return {h:1,x1:a.x+a.w,y1:a.y+a.h/2,x2:b.x,y2:b.y+b.h/2};
+  if (a.x >= b.x+b.w) return {h:1,x1:a.x,y1:a.y+a.h/2,x2:b.x+b.w,y2:b.y+b.h/2};
+  if (b.y > a.y) return {h:0,x1:a.x+a.w/2,y1:a.y+a.h,x2:b.x+b.w/2,y2:b.y};
+  return {h:0,x1:a.x+a.w/2,y1:a.y,x2:b.x+b.w/2,y2:b.y+b.h};
+}
+function drawCanvas(canvasId, svgId, clickable){
+  const c = document.getElementById(canvasId);
+  GROUPS.forEach(g => { const d = document.createElement('div'); d.className='grp'; d.style.cssText=`left:${g.x}px;top:${g.y}px;width:${g.w}px;height:${g.h}px`; d.textContent=g.t; c.appendChild(d); });
+  let svg = '<defs><marker id="ar'+svgId+'" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7a786f"/></marker></defs>';
+  EDGES.forEach((e,i) => {
+    const g = geom(byId[e.a], byId[e.b]);
+    let d, lx, ly, an;
+    if (g.h===1){ const mx=(g.x1+g.x2)/2; d=`M${g.x1},${g.y1} C${mx},${g.y1} ${mx},${g.y2} ${g.x2},${g.y2}`; lx=mx; ly=(g.y1+g.y2)/2-5; an='middle'; }
+    else { d=`M${g.x1},${g.y1} L${g.x2},${g.y2}`; lx=g.x1+6; ly=(g.y1+g.y2)/2; an='start'; }
+    svg += `<path id="e${svgId}${i}" d="${d}" class="${e.d?'dash':''}" marker-end="url(#ar${svgId})"/>`;
+    svg += `<text data-e="${i}" x="${lx}" y="${ly}" text-anchor="${an}">${e.l}</text>`;
+  });
+  document.getElementById(svgId).innerHTML = svg;
+  NODES.forEach(n => {
+    const d = document.createElement('div');
+    d.className = 'node ' + n.k; d.dataset.id = n.id;
+    d.style.cssText = `left:${n.x}px;top:${n.y}px;width:${n.w}px;height:${n.h}px`;
+    d.innerHTML = `<b>${n.t}</b><small>${n.s}</small>`;
+    if (clickable) d.onclick = () => selectNode(n.id);
+    c.appendChild(d);
+  });
+}
+function selectNode(id){
+  document.querySelectorAll('#canvas .node').forEach(x => x.classList.toggle('sel', x.dataset.id===id));
+  const D = DETAIL[id]; if(!D) return;
+  document.getElementById('detail').innerHTML = `
+    <h3>${D.t}</h3><div style="margin-bottom:8px">${D.f}</div>
+    <div class="two"><div><strong>Recibe:</strong> ${D.in}</div><div><strong>Entrega:</strong> ${D.out}</div></div>
+    <div style="margin-top:6px"><strong>Reglas:</strong> ${D.r}</div>
+    <div style="margin-top:6px"><span class="chip">Estado: ${D.st}</span></div>`;
+}
+
+/* ============ FLUJO PASO A PASO ============ */
+const STEPS = [
+ {t:'1 · Llega el mensaje', d:'La persona escribe al bot. El gateway (n8n) recibe el evento, lo normaliza en texto, audio, imagen u otro, identifica a la persona como telegram:<id> y guarda el mensaje en la base. No se llama al modelo.', n:['u_tg','gw','bdia'], ed:[0]},
+ {t:'2 · Enrutamiento sin tokens', d:'El enrutador decide la ruta. Si es un saludo o una pregunta frecuente, responde con texto fijo y termina ahí. Si es audio o imagen, va a Whisper o a visión. Si es una pregunta de datos u otra cosa, va al orquestador.', n:['gw','rt','fq','orq'], ed:[4,5,6,7]},
+ {t:'3 · Audio convertido en texto', d:'Si llegó una nota de voz, Whisper local la transcribe en CPU. El texto vuelve al enrutador y sigue el mismo camino que un mensaje escrito. Quien envió la nota no ve la transcripción en el canal.', n:['rt','av','orq'], ed:[5,8]},
+ {t:'4 · El orquestador arma el contexto', d:'Toma el resumen de la conversación y los últimos turnos de esa persona. Elige las tres herramientas más cercanas a la pregunta y las entrega al agente de consulta.', n:['orq','ctx','bdia'], ed:[9,10]},
+ {t:'5 · El agente de consulta busca', d:'El modelo decide qué herramientas llamar: datos oficiales del backend por el servidor MCP, o el índice de conocimiento de la wiki y el diccionario. Puede hacer varias vueltas, con máximo 7.', n:['agq','mcp','bd','kb','ll'], ed:[12,13,14,15]},
+ {t:'6 · Regla de fuente', d:'Si ninguna herramienta devolvió el dato, la respuesta no inventa: dice que no está en la base y ofrece escalar a una persona. Las cifras de la respuesta deben aparecer en el resultado de una herramienta.', n:['agq','esc','orq'], ed:[18,10]},
+ {t:'7 · Respuesta y registro', d:'El orquestador envía la respuesta al canal. Si la consulta fue tabular, ofrece el Excel. Cada interacción queda registrada: tokens, proveedor, herramientas, estado y latencia.', n:['orq','bdia','gw','u_tg','bkt'], ed:[16,19]},
+ {t:'8 · El auditor revisa después', d:'De forma asíncrona, el auditor revisa las interacciones con reglas. Una vez por semana toma una muestra y la evalúa con un modelo distinto. Los casos fallidos pasan a la batería de pruebas.', n:['aud','bdia'], ed:[17]},
+ {t:'9 · Observación de grupo (otra ruta)', d:'Las fotos y descripciones de un grupo de observación no pasan por el agente de consulta. El gateway las entrega al agente de observaciones, que conduce la captura con preguntas y estado, sin modelo de lenguaje, y guarda el registro en la base.', n:['u_grp','gw','obs','bdia'], ed:[3]}
+];
+let stepIdx = 0;
+function showStep(){
+  const s = STEPS[stepIdx];
+  document.getElementById('stepBox').innerHTML = `<div class="step"><div class="k">Paso ${stepIdx+1} de ${STEPS.length}</div><h3>${s.t}</h3><div>${s.d}</div><div class="chips">${s.n.map(id => `<span class="chip">${byId[id].t}</span>`).join('')}</div></div>`;
+  document.getElementById('pos').textContent = `${stepIdx+1} / ${STEPS.length}`;
+  document.getElementById('prev').disabled = stepIdx===0;
+  document.getElementById('next').disabled = stepIdx===STEPS.length-1;
+  document.querySelectorAll('#canvas2 .node').forEach(x => x.classList.toggle('lit', s.n.includes(x.dataset.id)));
+  document.querySelectorAll('#edges2 path').forEach(p => p.classList.remove('lit'));
+  document.querySelectorAll('#edges2 path').forEach(p => { const m = p.id.match(/^edges2(\d+)$/); if(m && s.ed.includes(+m[1])) p.classList.add('lit'); });
+}
+
+/* ============ TABLAS ============ */
+const AGENTES = [
+ ['Gateway n8n','Recibe, normaliza, guarda y devuelve la respuesta al canal.','No','Telegram API, base única','nuevo (decisión D1)'],
+ ['Enrutador','Decide la ruta: fijo, audio, imagen o datos.','No (embeddings locales)','e5 local, reglas','parcial'],
+ ['Transcriptor','Convierte audio en texto.','No (Whisper en CPU)','transcriptor.py','existe'],
+ ['Visión','Describe una imagen en pocas palabras.','Sí, de bajo costo','Gemini vision','existe en web; falta en Telegram'],
+ ['Orquestador','Arma contexto, llama al modelo, valida la fuente, registra.','Sí, para coordinar','agent_orchestrator.py','existe; se refuerza'],
+ ['Agente de consulta','Responde con datos y conocimiento.','Sí','servidor MCP, RAG, Excel','existe'],
+ ['Agente de observaciones','Conduce la captura de campo con estado.','No','observaciones_grupo.py','existe (verificar)'],
+ ['Auditor','Revisa interacciones; muestreo semanal.','Solo en la muestra','tabla de interacciones','falta'],
+ ['Escalamiento','Pasa a una persona por correo.','No','SMTP, bandeja compartida','falta (sin responsable)']
+];
+const FUENTES = [
+ ['Mediciones y sitios','Backend Django + PostGIS','ETL del backend','Agentes vía servidor MCP','Única fuente de cifras. Nadie guarda copias.'],
+ ['Wiki, diccionario y documentos','Índice pgvector en la base única','Sincronizador cada 24 horas; ingesta','Agente de consulta','Solo se responde con lo indexado; cada respuesta cita la fuente.'],
+ ['Conversaciones e interacciones','Base única del asistente','Gateway y orquestador','Orquestador, auditor, panel','Una clave por persona y canal.'],
+ ['Observaciones de grupo','Base única (tablas de grupos)','Agente de observaciones','Equipo; ETL futuro','Solo registros de fotos y textos del equipo.'],
+ ['Mediciones hechas por chat','mediciones_chat (pendiente_etl)','Agente de consulta','ETL, cuando el backend acepte el origen','Se marcan como de chat hasta que el ETL las valide.'],
+ ['Archivos','Bucket','API','Enlaces internos','Los audios de grupos caducan a los 5 días.']
+];
+const FASES = [
+ ['F0 · Preparación','1 a 2 semanas','Decisiones D1 a D5. Bot en BotFather. n8n instalado en la máquina. Revisión de licencia.','El bot responde «ping» a través del gateway.'],
+ ['F1 · Texto en Telegram','2 semanas','Gateway → orquestador → respuesta. Tabla de interacciones. Respuestas frecuentes.','Pregunta de datos respondida y registrada, con costo medido.'],
+ ['F2 · Contexto y una sola fuente','2 semanas','Resumen de contexto. Retirar el asistente duplicado del backend.','Seguimiento correcto en 5 turnos. Una sola respuesta por pregunta en ambos canales.'],
+ ['F3 · Audio, imagen y enrutamiento','2 a 3 semanas','Visión en privado. Clasificador ligero si el enrutador mide mal.','Notas de voz y fotos con costo por interacción medido.'],
+ ['F4 · Auditor y panel','2 semanas','Reglas, muestreo semanal, alertas, panel de consumo y fallos.','Alertas probadas con fallos simulados.'],
+ ['F5 · WhatsApp','Según el contrato','Segundo adaptador. Requiere cambio por escrito (cláusula 19).','Mismo flujo de F2 en WhatsApp.']
+];
+const METRICAS = [
+ ['Respuestas correctas','Porcentaje de una muestra semanal revisada contra la fuente.','Objetivo a fijar con el piloto'],
+ ['Tokens por interacción','Promedio de tokens de entrada y salida, por tipo de pregunta.','Debe bajar tras F1 por las respuestas frecuentes'],
+ ['Respuestas sin tokens','Porcentaje de interacciones resueltas por reglas o FAQ.','Objetivo a fijar tras medir F1'],
+ ['Latencia','Segundos desde el mensaje hasta la respuesta.','Alerta si pasa de 30 s'],
+ ['Fallos de proveedor','Cuota, 429 o 503 por hora.','Alerta si supera el umbral'],
+ ['Escalamientos atendidos','Casos derivados a una persona y tiempo de respuesta.','Requiere responsable (D5)']
+];
+const RIESGOS = [
+ ['Cuotas gratuitas de los proveedores','Cerebras acepta unas 5 peticiones por minuto; Groq tiene límite de tokens por minuto.','Failover ya implementado; medir en F1; plan de pago con un solo proveedor si hace falta.'],
+ ['Máquina única','Si cae la máquina, el bot se apaga.','Alertas por correo, respaldo diario, plan para migrar a un servidor.'],
+ ['Datos personales','Fotos y audios de comunidades.','Aviso de tratamiento y consentimiento (cláusulas 11 y 21; habeas data).'],
+ ['Licencia de n8n','Sustainable Use: uso interno permitido; dar acceso a terceros tiene restricciones.','Revisión con la líder y la Universidad antes de F0 (D3).'],
+ ['Propiedad de los productos','Los productos pasan a la Universidad (cláusula 8).','Documentar flujos de n8n y código desde el inicio.'],
+ ['Alcance creciente','Tres capacidades en un sprint.','Mantener la fase 1 pequeña; WhatsApp requiere modificación firmada (cláusula 19).'],
+ ['Cambios de Telegram o Meta','Permisos y políticas cambian.','Revisar documentación antes de cada fase.']
+];
+const FALTA = [
+ ['Interacciones (tabla de auditoría)','falta','db + api','F1','Sí'],
+ ['Respuestas frecuentes sin tokens','falta','api','F1','Sí'],
+ ['Asistente oficial (dos hoy)','parcial','backend + ia-functions','F2','Sí'],
+ ['Responsable y bandeja de escalamiento','falta','proceso','F0','Sí'],
+ ['Gateway n8n','falta','nuevo servicio','F0','Sí (decisión D1)'],
+ ['Resumen de contexto','falta','db + api','F2','No'],
+ ['Auditor y panel','falta','proceso nuevo','F4','No'],
+ ['Visión en chat privado','falta','telegram + api','F3','No'],
+ ['Webhook con HTTPS','falta','nginx + telegram','después','No'],
+ ['Escritura de mediciones a la plataforma','falta','backend','cuando haya ETL','No'],
+ ['Captura de observaciones','verificar','telegram + api','F1','No'],
+ ['Memoria de conversación','verificar','db + api','F2','No']
+];
+const DECISIONES = [
+ {id:'D1', t:'Quién consume Telegram', bl:true,
+  op:'A · n8n recibe todo (privado y grupos) y llama a la API. Requiere mover el polling y la lógica de grupos. B · el servicio Python telegram sigue como adaptador en el piloto y n8n llega en F2 para WhatsApp.',
+  rec:'A, si la fecha lo permite. Una sola entrada da una sola ruta de control. Si el plazo aprieta, B, con n8n desde F2.', owner:'Coordinación + equipo técnico', fecha:'Antes de F0'},
+ {id:'D2', t:'Asistente oficial', bl:true,
+  op:'A · ia-functions (ya tiene las herramientas, el RAG y el registro de grupos). B · el asistente del backend (app/ia).',
+  rec:'A. Congelar app/ia y apuntarlo a la API común para que haya una sola respuesta por pregunta.', owner:'Equipo técnico', fecha:'Antes de F2'},
+ {id:'D3', t:'Licencia de n8n', bl:true,
+  op:'Revisión legal con la Universidad (cláusula 8) y con la líder del proyecto.',
+  rec:'Enviar la consulta esta semana. Si no hay respuesta a tiempo, usar B.', owner:'Coordinación', fecha:'Antes de F0'},
+ {id:'D4', t:'Máquina del piloto', bl:false,
+  op:'A · equipo común de 16 GB recomendado. B · equipo de 8 GB (funciona, sin holgura). C · VPS desde el inicio.',
+  rec:'A, con respaldo y energía estable. Migrar a VPS cuando el piloto lo justifique.', owner:'Coordinación', fecha:'Antes de F0'},
+ {id:'D5', t:'Responsable y bandeja de escalamiento', bl:true,
+  op:'Una persona con tiempo de respuesta definido, y una bandeja compartida.',
+  rec:'Definir nombre y tiempo de respuesta (por ejemplo, un día hábil) antes de abrir el piloto.', owner:'Líder del proyecto', fecha:'Antes de F0'},
+ {id:'D6', t:'Grupo piloto y criterios de éxito', bl:false,
+  op:'Un sitio de observación con un grupo activo; métricas de la sección 7.',
+  rec:'Un grupo, cuatro semanas, con líneas base medidas en la primera semana.', owner:'Coordinación', fecha:'Antes de F1'},
+ {id:'D7', t:'¿Entrenar un agente exclusivo?', bl:false,
+  op:'A · no, al inicio: consulta con herramientas y reglas. B · clasificador ligero si el enrutador mide mal. C · afinar un modelo de lenguaje.',
+  rec:'A en F1. B solo si las métricas lo piden (F3). C, descartado en esta fase.', owner:'Equipo técnico', fecha:'Revisar en F3'}
+];
+const SERVICIOS = [
+ ['n8n','nuevo','red interna; sin puertos públicos','500–1.000','telegram o api (no ambos)'],
+ ['telegram (bot + Whisper)','existe','sin puertos (polling)','1.000–1.500','api; API de Telegram'],
+ ['api (FastAPI + e5-base)','existe','red interna','1.500–2.000','base; mcp; LLM; bucket; backend'],
+ ['mcp-backend','existe','red interna','150–200','backend Django por HTTP'],
+ ['db (pgvector pg16)','existe','red interna','500–1.000','api; auditor'],
+ ['auditor','nuevo','red interna; sin puertos','150–200','base (lee interacciones); correo'],
+ ['nginx + certbot (más adelante)','opcional','público 80 y 443, solo si se activa el webhook','50–100','api (ruta /ia/)']
+];
+const RAM_ITEMS = SERVICIOS.filter(s => s[1]!=='opcional').map(s => {
+  const v = s[3].split('–').map(x => parseInt(x.replace('.',''),10));
+  return v;
+});
+
+function renderTables(){
+  document.getElementById('agentes').innerHTML = `<thead><tr><th>Agente</th><th>Qué hace</th><th>¿Usa modelo de lenguaje?</th><th>Herramientas o fuente</th><th>Estado</th></tr></thead><tbody>${AGENTES.map(r => `<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>`;
+  document.getElementById('fuentes').innerHTML = `<thead><tr><th>Tipo de dato</th><th>Fuente oficial</th><th>Quién escribe</th><th>Quién lee</th><th>Regla</th></tr></thead><tbody>${FUENTES.map(r => `<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>`;
+  document.getElementById('decisiones').innerHTML = DECISIONES.map(d => `
+   <div class="card dec" style="margin-bottom:10px"><h3>${d.id} · ${d.t} ${d.bl?'<span class="tag falta">bloquea</span>':''}</h3>
+   <div><strong>Opciones:</strong> ${d.op}</div>
+   <div style="margin-top:6px"><span class="rec">Recomendación:</span> ${d.rec}</div>
+   <div class="note" style="margin-top:6px">Responsable: ${d.owner} · Fecha: ${d.fecha}</div></div>`).join('');
+  document.getElementById('servicios').innerHTML = `<thead><tr><th>Servicio</th><th>Estado</th><th>Exposición</th><th>RAM estimada (MB)</th><th>Conecta con</th></tr></thead><tbody>${SERVICIOS.map(r => `<tr><td>${r[0]}</td><td><span class="tag ${r[1]==='existe'?'ok':r[1]==='nuevo'?'nuevo':'ext'}">${r[1]}</span></td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join('')}</tbody>`;
+  let lo=0, hi=0; RAM_ITEMS.forEach(v => { lo+=v[0]; hi+=(v[1]||v[0]); });
+  const gb = mb => (mb/1024).toFixed(1).replace('.',',');
+  document.getElementById('ram').innerHTML = `
+    <div class="stat"><b>${gb(lo*1.3)}–${gb(hi*1.3)} GB</b><span>RAM sin n8n, con 30 % de margen</span></div>
+    <div class="stat"><b>${gb((lo+500)*1.3)}–${gb((hi+1000)*1.3)} GB</b><span>RAM con n8n</span></div>
+    <div class="stat"><b>8 núcleos</b><span>recomendado (mínimo 4)</span></div>
+    <div class="stat"><b>16 GB</b><span>RAM recomendada (8 GB funciona sin holgura)</span></div>`;
+  document.getElementById('fases').innerHTML = `<thead><tr><th>Fase</th><th>Duración</th><th>Contenido</th><th>Criterio de salida</th></tr></thead><tbody>${FASES.map(r => `<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>`;
+  document.getElementById('metricas').innerHTML = `<thead><tr><th>Métrica</th><th>Qué mide</th><th>Meta</th></tr></thead><tbody>${METRICAS.map(r => `<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>`;
+  document.getElementById('riesgos').innerHTML = `<thead><tr><th>Riesgo</th><th>Descripción</th><th>Mitigación</th></tr></thead><tbody>${RIESGOS.map(r => `<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>`;
+  document.getElementById('falta').innerHTML = `<thead><tr><th>Pieza</th><th>Estado</th><th>Dónde</th><th>Fase</th><th>¿Bloquea?</th></tr></thead><tbody>${FALTA.map(r => `<tr><td>${r[0]}</td><td><span class="tag ${r[1]==='verificar'?'ext':r[1]}">${r[1]==='verificar'?'verificar':LBL[r[1]]||r[1]}</span></td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join('')}</tbody>`;
+}
+
+/* ============ NAVEGACIÓN ============ */
+function show(v){
+  document.querySelectorAll('.view').forEach(s => s.classList.toggle('on', s.id===v));
+  document.querySelectorAll('nav.tabs button').forEach(b => b.classList.toggle('on', b.dataset.v===v));
+  window.scrollTo({top:0});
+}
+document.querySelectorAll('nav.tabs button').forEach(b => b.onclick = () => show(b.dataset.v));
+document.getElementById('prev').onclick = () => { if(stepIdx>0){ stepIdx--; showStep(); } };
+document.getElementById('next').onclick = () => { if(stepIdx<STEPS.length-1){ stepIdx++; showStep(); } };
+
+renderCards();
+drawCanvas('canvas','edges',true);
+drawCanvas('canvas2','edges2',false);
+renderTables();
+showStep();
+</script>
+</body>
+</html>

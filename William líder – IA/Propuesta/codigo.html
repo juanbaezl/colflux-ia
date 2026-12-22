@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COLFLUX IA · Plano de código</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=JetBrains+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--niebla:#E8ECE6;--hoja:#F4F7F2;--turba:#1F2A26;--tinta:#4A5751;--frailejon:#4F7A62;--laguna:#2F5A6B;--ocre:#B8792A;--linea:#C4CEC6;--serif:"Newsreader",Georgia,serif;--sans:"Instrument Sans",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+html,body{margin:0}
+body{background:var(--niebla);color:var(--turba);font:15px/1.55 var(--sans)}
+:focus-visible{outline:2px solid var(--laguna);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:32px 28px 56px}
+h1{font:500 38px/1.05 var(--serif);margin:0}
+.lede{margin:10px 0 0;color:var(--tinta);max-width:68ch}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--linea);margin:22px 0 0;flex-wrap:wrap}
+.tabs button{background:none;border:0;font:inherit;color:var(--tinta);padding:10px 12px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected="true"]{color:var(--turba);border-bottom-color:var(--frailejon)}
+.panel{display:none;padding-top:22px}.panel.on{display:block}
+h2{font:500 22px/1.2 var(--serif);margin:0 0 6px}
+p.small{font-size:13.5px;color:var(--tinta);margin:0 0 12px;max-width:72ch}
+
+/* plano: zonas como carpetas de repositorio */
+.plano{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.zona{border:1px solid var(--linea);background:var(--hoja);border-radius:2px;padding:0 0 10px}
+.zona header{padding:10px 14px;border-bottom:1px solid var(--linea);display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.zona header b{font:500 17px/1.2 var(--serif)}
+.zona header code{font:12px var(--mono);color:var(--tinta)}
+.arch{list-style:none;margin:0;padding:8px 10px 0;display:grid;gap:6px}
+.arch li{display:block}
+.arch button{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;padding:7px 9px 8px;border:1px solid var(--linea);background:#fff;border-radius:2px}
+.arch button:hover{border-color:var(--tinta)}
+.arch button[aria-pressed="true"]{border-color:var(--laguna);box-shadow:inset 3px 0 0 var(--laguna)}
+.arch .f{font:12px var(--mono);color:var(--laguna);display:block}
+.arch .d{font-size:13px;color:var(--tinta);display:block;margin-top:2px}
+.arch .e{font-size:11.5px;display:inline-block;margin-top:4px;padding:0 6px;border:1px solid;border-radius:2px}
+.e-hoy{color:var(--frailejon);border-color:var(--frailejon)}
+.e-nuevo{color:var(--laguna);border-color:var(--laguna)}
+.e-falta{color:var(--ocre);border-color:var(--ocre);border-style:dashed}
+.e-ext{color:var(--tinta);border-color:var(--tinta)}
+.fuera{border:1px dashed var(--ocre);background:#FBF4EA}
+.leyenda{font-size:13px;color:var(--tinta);margin:14px 0 0;display:flex;gap:14px;flex-wrap:wrap}
+.ficha{margin-top:18px;border-top:1px solid var(--linea);padding-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:24px;min-height:110px}
+.ficha h3{font:500 21px/1.2 var(--serif);margin:0 0 6px}
+.ficha dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px}
+.ficha dt{color:var(--tinta)}.ficha dd{margin:0}
+@media (max-width:900px){.plano,.ficha{grid-template-columns:1fr}}
+
+/* orden y capacidad */
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--linea);vertical-align:top}
+th{font-weight:600;color:var(--tinta);font-size:13px}
+td code,th code{font:12.5px var(--mono)}
+.aviso{font-size:13px;color:var(--tinta);border-left:3px solid var(--ocre);padding:4px 0 4px 12px;margin:14px 0 0;max-width:80ch}
+
+/* modelo y redis */
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.dos .bloque{border:1px solid var(--linea);background:var(--hoja);padding:14px 16px}
+.bloque h3{font:500 18px/1.2 var(--serif);margin:0 0 6px}
+.bloque ol,.bloque ul{margin:6px 0 0 18px;padding:0;font-size:14px}
+.bloque li{margin:0 0 6px}
+@media (max-width:820px){.dos{grid-template-columns:1fr}}
+
+/* cambios */
+.cambios{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.cambios li{display:grid;grid-template-columns:200px 1fr;gap:16px;border-bottom:1px solid var(--linea);padding-bottom:10px;font-size:14.5px}
+.cambios b{font-weight:600}
+@media (max-width:700px){.cambios li{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Plano de código</h1>
+  <p class="lede">Dónde vive cada pieza del código hoy, qué falta y dónde iría con la propuesta de varias máquinas. Cada recuadro es un archivo o un servicio real, con su estado.</p>
+
+  <nav class="tabs" role="tablist" aria-label="Secciones">
+    <button role="tab" aria-selected="true" aria-controls="p-plano" id="b-plano">Plano</button>
+    <button role="tab" aria-selected="false" aria-controls="p-orden" id="b-orden" tabindex="-1">Orden y capacidad</button>
+    <button role="tab" aria-selected="false" aria-controls="p-modelo" id="b-modelo" tabindex="-1">Modelo propio y Redis</button>
+    <button role="tab" aria-selected="false" aria-controls="p-cambios" id="b-cambios" tabindex="-1">Qué cambia desde hoy</button>
+  </nav>
+
+  <section class="panel on" id="p-plano" role="tabpanel" aria-labelledby="b-plano">
+    <div class="plano">
+
+      <div class="zona">
+        <header><b>Canales</b><code>telegram_bot/</code></header>
+        <ul class="arch" id="z-canal"></ul>
+      </div>
+
+      <div class="zona">
+        <header><b>IA · ia-functions</b><code>app/</code></header>
+        <ul class="arch" id="z-ia"></ul>
+      </div>
+
+      <div class="zona">
+        <header><b>Plataforma</b><code>colflux-backend-ia/</code></header>
+        <ul class="arch" id="z-plat"></ul>
+      </div>
+
+    </div>
+
+    <div class="plano" style="margin-top:16px">
+      <div class="zona fuera">
+        <header><b>Todavía no existe</b><code>sin código</code></header>
+        <ul class="arch" id="z-falta"></ul>
+      </div>
+      <div class="zona">
+        <header><b>Externos</b><code>APIs de terceros</code></header>
+        <ul class="arch" id="z-ext"></ul>
+      </div>
+      <div class="zona">
+        <header><b>Gestionado</b><code>colflux-DB</code></header>
+        <ul class="arch" id="z-gest"></ul>
+      </div>
+    </div>
+
+    <div class="leyenda">
+      <span><i class="e-hoy e-nuevo" style="display:none"></i><span class="e e-hoy">existe</span></span>
+      <span><span class="e e-nuevo">nuevo</span></span>
+      <span><span class="e e-falta">falta</span></span>
+      <span><span class="e e-ext">externo</span></span>
+    </div>
+
+    <div class="ficha" id="ficha" aria-live="polite">
+      <div><h3>Elige una pieza</h3><p class="small" style="margin:0">Verás el archivo, qué hace, la regla que debe cumplir y su estado.</p></div>
+      <div></div>
+    </div>
+  </section>
+
+  <section class="panel" id="p-orden" role="tabpanel" aria-labelledby="b-orden">
+    <h2>Cómo se atiende a cada persona</h2>
+    <p class="small">Hoy el bot de Telegram procesa con hasta 4 hilos y un límite de 20 mensajes por persona y hora, guardado en memoria del proceso. La propuesta pasa esa cola a Redis, con una fila por persona y un tope global de trabajadores.</p>
+    <table>
+      <thead><tr><th>Etapa</th><th>Hoy</th><th>Propuesta</th></tr></thead>
+      <tbody>
+        <tr><td>Entrada</td><td><code>getUpdates</code> (polling) en telegram_bot</td><td>Webhook por nginx; un solo consumidor por mensaje (decisión D1)</td></tr>
+        <tr><td>Cola</td><td>En memoria del proceso; se pierde si se reinicia</td><td>Redis, una fila por persona, con persistencia activada</td></tr>
+        <tr><td>Trabajadores</td><td>Hasta 4 hilos (HILOS = 4)</td><td>N réplicas; N se fija con la prueba de carga</td></tr>
+        <tr><td>Límite por persona</td><td>20 mensajes por hora, en memoria</td><td>Mismo límite, guardado en Redis</td></tr>
+        <tr><td>Audio</td><td>Whisper small en CPU, dentro del servicio de Telegram</td><td>Servicio Whisper propio; GPU en fase 4</td></tr>
+        <tr><td>Orquestador</td><td>MAX_TURNS = 7 por consulta, historial de 6 turnos o 30 minutos</td><td>Igual; sin estado en memoria para poder escalar</td></tr>
+        <tr><td>Mientras espera</td><td>Indicador "escribiendo" (sendChatAction, typing) una vez por consulta</td><td>Indicador renovado cada 4 a 5 s mientras dure la respuesta, y un aviso de estado si pasa de 20 s</td></tr>
+      </tbody>
+    </table>
+    <p class="aviso">Cifras de la columna "Hoy" tomadas del código. La columna "Propuesta" es diseño; el número N de trabajadores y la capacidad real se miden en el piloto.</p>
+
+    <h2 style="margin-top:26px">Simultáneas no es lo mismo que por minuto</h2>
+    <p class="small">"Simultáneas" son las respuestas que se generan al mismo tiempo. Las personas que escriben pueden ser muchas más: la cola absorbe la diferencia y cada persona espera su turno. La fórmula es simple: respuestas por segundo = simultáneas ÷ segundos por respuesta.</p>
+    <table>
+      <thead><tr><th>Escenario</th><th>Simultáneas</th><th>Segundos por respuesta</th><th>Respuestas por minuto</th></tr></thead>
+      <tbody>
+        <tr><td>Piloto con modelo completo</td><td>15</td><td>10</td><td>90</td></tr>
+        <tr><td>1000 por minuto con modelo completo</td><td>167</td><td>10</td><td>1000</td></tr>
+        <tr><td>1000 por minuto si la mayoría se resuelve con consulta directa</td><td>17</td><td>1</td><td>1000</td></tr>
+      </tbody>
+    </table>
+    <p class="aviso">Cálculo con supuestos, no medido: 10 segundos por respuesta con modelo, 1 segundo sin modelo. La prueba de carga en el piloto reemplaza esos números. Si llegan 1000 mensajes en un solo minuto con 90 respuestas por minuto, el último usuario espera unos 10 minutos: hay que avisarle con el mensaje de estado.</p>
+
+    <h2 style="margin-top:26px">Qué necesita el modelo para correr</h2>
+    <p class="small">Para el piloto conviene sobredimensionar: se baja después con datos. Propuesta inicial, sin medir:</p>
+    <ul class="small" style="margin-left:18px">
+      <li>Máquina de IA dedicada con 32 GB de RAM y 8 núcleos, con todos los contenedores de IA en ella.</li>
+      <li>Modelo de 3B a 8B cuantizado, cargado en su contenedor; su memoria exacta se mide con la primera carga.</li>
+      <li>GPU de 12 GB o más como opción para la fase 4, solo si la prueba de carga muestra que la CPU no alcanza.</li>
+      <li>Para 1000 por minuto con modelo completo, el cálculo da unas 170 respuestas simultáneas: eso no cabe en una máquina. Ahí la decisión es entre proveedor externo con cuota alta o varias GPU; no se decide hoy.</li>
+    </ul>
+    <p class="aviso">Antes de comprar capacidad, medir con una prueba de carga (15, 50 y 100 usuarios simultáneos): tiempo a primer token, tiempo total y porcentaje de consultas que resuelve la consulta directa.</p>
+  </section>
+
+  <section class="panel" id="p-modelo" role="tabpanel" aria-labelledby="b-modelo">
+    <div class="dos">
+      <div class="bloque">
+        <h3>Modelo propio</h3>
+        <p class="small" style="margin:0 0 8px">Hoy no existe un modelo entrenado por el equipo. Existe un orquestador que usa proveedores externos (Cerebras, Groq, Gemini) y un RAG con embeddings e5. Para responder solo desde las bases, hay tres niveles, de menos a más esfuerzo:</p>
+        <ol>
+          <li>Consulta directa parametrizada: la respuesta sale de la base o de la API, sin modelo que redacte datos.</li>
+          <li>Modelo abierto local que redacta, con los datos recuperados dentro del contexto. Es el primer paso propuesto.</li>
+          <li>Ajuste ligero con ejemplos verificados, solo si el paso 2 no basta.</li>
+        </ol>
+        <p class="small" style="margin:8px 0 0">Estimaciones de hardware, no medidas: CPU de 16 GB con modelo de 3B, unas 3 a 5 respuestas por minuto; CPU de 32 GB con 7 a 8B, unas 1 a 2; GPU de 12 GB, unas 10 a 15.</p>
+      </div>
+      <div class="bloque">
+        <h3>Redis</h3>
+        <p class="small" style="margin:0 0 8px">No hay Redis en ninguno de los repositorios revisados. Se propone desde la fase 1 con tres usos:</p>
+        <ul>
+          <li>Cola por persona, con orden propio.</li>
+          <li>Límites de uso por persona y por proveedor.</li>
+          <li>Caché de respuestas frecuentes (solo lo que no depende de la persona).</li>
+        </ul>
+        <p class="small" style="margin:8px 0 0">Postgres sigue siendo la fuente de registro: si Redis se cae, la cola se reconstruye desde Postgres.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="p-cambios" role="tabpanel" aria-labelledby="b-cambios">
+    <ul class="cambios">
+      <li><b>Canal</b><span>El bot pasa de polling a webhook detrás de nginx con TLS. La lógica de negocio no cambia.</span></li>
+      <li><b>Cola</b><span>Se agrega Redis y el orden por persona. El límite de 20 por hora pasa de memoria a Redis.</span></li>
+      <li><b>Servicios</b><span>Whisper, embeddings y mcp-datos salen del proceso de Telegram y ganan contenedor propio.</span></li>
+      <li><b>Asistente duplicado</b><span>Existe una copia en el backend (app/ia/asistente.py con /api/asistente/chat) y otra en ia-functions. Se decide cuál queda; la propuesta asume una sola.</span></li>
+      <li><b>Base del asistente</b><span>La base de IA (Postgres 16 con pgvector) se separa del servidor actual. El backend sigue usando colflux-DB.</span></li>
+      <li><b>Seguridad</b><span>La API del backend tiene permisos abiertos (AllowAny) en el ViewSet de datos. Mientras esté así, mcp-datos no debe exponerse fuera de la red interna.</span></li>
+      <li><b>Faltan</b><span>Tablas interacciones y resumenes_contexto; auditor; WhatsApp; n8n; el modelo propio.</span></li>
+    </ul>
+  </section>
+</div>
+
+<script>
+const PIEZAS = {
+  canal: [
+    {f:'telegram_bot/bot.py',t:'Bot de Telegram',d:'Consulta Telegram por polling, con 4 hilos y SOLO_TEXTO.',e:'hoy',r:'Pasa a webhook en la máquina de canal.'},
+    {f:'telegram_bot/asistente.py',t:'Asistente del bot',d:'Conecta el bot con el orquestador de ia-functions.',e:'hoy',r:'Pasa a encolar en Redis, no a responder directo.'},
+    {f:'telegram_bot/transcriptor.py',t:'Transcriptor (Whisper small)',d:'Notas de voz a texto en CPU, 2 hilos.',e:'hoy',r:'Se separa como servicio propio.'},
+    {f:'telegram_bot/grupos.py',t:'Grupos de observación',d:'Registro de grupos, observaciones y descripciones privadas que vencen a las 24 h.',e:'hoy',r:'Estado en Postgres, no en memoria.'},
+    {f:'nginx + TLS',t:'Entrada HTTPS',d:'Puerto público para el webhook.',e:'falta',r:'Solo 80 y 443 abiertos (propuesta).'},
+    {f:'WhatsApp Cloud API',t:'Canal WhatsApp',d:'Mismo patrón que Telegram.',e:'falta',r:'Fase 5. Requiere cambio de alcance por escrito.'}
+  ],
+  ia: [
+    {f:'app/api/routes.py',t:'Rutas HTTP',d:'Endpoints del servicio de IA.',e:'hoy',r:'Sin estado; varias réplicas.'},
+    {f:'app/domain/services/agent_orchestrator.py',t:'Orquestador de herramientas',d:'Bucle de tool-calling con MAX_TURNS = 7; historial de 6 turnos o 30 minutos y 6000 caracteres.',e:'hoy',r:'Llama herramientas solo a través del ToolRouter.'},
+    {f:'app/domain/services/tool_router.py',t:'ToolRouter por embeddings',d:'Elige las 3 herramientas más cercanas a la pregunta.',e:'hoy',r:'Sin cambios en la fase 1.'},
+    {f:'app/adapters/llm/failover.py',t:'Proveedores con respaldo',d:'Cerebras, luego Groq, luego Gemini.',e:'hoy',r:'Cuota por proveedor; llevar el conteo a Redis.'},
+    {f:'mcp_server/',t:'Servidor MCP de datos',d:'FastMCP por HTTP; cliente httpx hacia la API geo del backend.',e:'hoy',r:'Token de servicio; solo lectura.'},
+    {f:'pgvector · document_chunks',t:'RAG',d:'Fragmentos de documentos con vectores, por colección.',e:'hoy',r:'Índice dentro de Postgres.'},
+    {f:'app/bootstrap/container.py',t:'Composición de dependencias',d:'Une puertos con adaptadores; embeddings e5 locales (~1,2 GB).',e:'hoy',r:'Cada servicio pasa a su contenedor.'},
+    {f:'app/domain/ports/',t:'Puertos',d:'Contratos que separan dominio de infraestructura.',e:'hoy',r:'Se mantienen.'},
+    {f:'interacciones · resumenes_contexto',t:'Tablas faltantes',d:'Registro de cada interacción y resúmenes del contexto.',e:'falta',r:'Necesarias para el auditor y el historial largo.'},
+    {f:'auditor',t:'Auditor',d:'Revisión de interacciones con reglas y muestreo.',e:'falta',r:'Proceso aparte, sin puertos.'}
+  ],
+  plat: [
+    {f:'app/api/geo/',t:'API geo',d:'/api/geo/sitios, /series, /resumen. Fuente oficial de datos.',e:'hoy',r:'Requiere autenticación real antes de exponerla (pendiente).'},
+    {f:'ETL · importar_carga',t:'Carga de datos',d:'Importa la base de veredas: 550.460 registros.',e:'hoy',r:'La IA no la ejecuta; la plataforma la mantiene.'},
+    {f:'MultiPolygonField · SRID 4326',t:'PostGIS',d:'Geometrías de sitios y veredas.',e:'hoy',r:'Sin cambios.'},
+    {f:'app/ia/asistente.py',t:'Asistente duplicado',d:'/api/asistente/chat, con cuota por IP usando la caché de Django.',e:'hoy',r:'Decidir una sola copia. La caché es por proceso.'},
+    {f:'app/ia/cliente.py',t:'Embeddings de Google',d:'Cliente de embeddings del backend.',e:'hoy',r:'Revisar si se usa en el flujo de IA.'}
+  ],
+  falta: [
+    {f:'Redis',t:'Redis',d:'Cola por persona, límites y caché.',e:'falta',r:'No existe en ningún repositorio. Desde la fase 1.'},
+    {f:'n8n',t:'n8n · gateway',d:'Normaliza el mensaje del canal y lo reenvía.',e:'falta',r:'No existe en el código. Decisión D1 pendiente.'},
+    {f:'Modelo propio',t:'Modelo local',d:'Redacta respuestas con los datos recuperados.',e:'falta',r:'No existe. Primero en la máquina de IA; GPU después.'},
+    {f:'Máquina de IA',t:'Contenedores por servicio',d:'Cada servicio en su propio contenedor con límites propios.',e:'falta',r:'Se define en el archivo de composición de cada máquina.'}
+  ],
+  ext: [
+    {f:'Telegram Bot API',t:'Telegram',d:'Entrega los mensajes.',e:'ext',r:'Un consumidor por mensaje.'},
+    {f:'Cerebras · Groq · Gemini',t:'Modelos externos',d:'Respaldo del orquestador.',e:'ext',r:'Cuota gratuita limitada por minuto.'},
+    {f:'Whisper, e5',t:'Modelos locales',d:'Audio y embeddings en la máquina de IA.',e:'ext',r:'Modelos abiertos.'}
+  ],
+  gest: [
+    {f:'colflux-DB',t:'Base de la plataforma',d:'Base gestionada (RDS). Fuente de registro de la plataforma.',e:'ext',r:'La IA no se conecta directo.'},
+    {f:'Lightsail 44.213.47.34',t:'Servidor de producción',d:'Repos en /home/ubuntu/colflux/<repo>, nginx en el puerto 80.',e:'ext',r:'Hoy aloja todo; la propuesta lo separa por máquina.'},
+    {f:'GitHub Actions',t:'Deploy',d:'Conexión SSH; git reset --hard origin/main y docker compose.',e:'ext',r:'Un pipeline por máquina.'}
+  ]
+};
+const CLASE = {hoy:'e-hoy',nuevo:'e-nuevo',falta:'e-falta',ext:'e-ext'};
+const ETIQ = {hoy:'existe',nuevo:'nuevo',falta:'falta',ext:'externo'};
+function pintar(){
+  const mapa = {canal:'z-canal',ia:'z-ia',plat:'z-plat',falta:'z-falta',ext:'z-ext',gest:'z-gest'};
+  Object.entries(mapa).forEach(([k,id])=>{
+    const ul=document.getElementById(id);
+    ul.innerHTML=PIEZAS[k].map((p,i)=>`<li><button type="button" data-k="${k}" data-i="${i}" aria-pressed="false"><span class="f">${p.f}</span><span class="d">${p.t}. ${p.d}</span><span class="e ${CLASE[p.e]}">${ETIQ[p.e]}</span></button></li>`).join('');
+  });
+  document.querySelectorAll('.arch button').forEach(b=>b.addEventListener('click',()=>elegir(b)));
+}
+function elegir(btn){
+  document.querySelectorAll('.arch button').forEach(b=>b.setAttribute('aria-pressed','false'));
+  btn.setAttribute('aria-pressed','true');
+  const p=PIEZAS[btn.dataset.k][+btn.dataset.i];
+  document.getElementById('ficha').innerHTML=`<div><h3>${p.t}</h3><p class="small" style="margin:0"><code style="font:12.5px var(--mono)">${p.f}</code></p></div><dl><dt>Hace</dt><dd>${p.d}</dd><dt>Regla</dt><dd>${p.r}</dd><dt>Estado</dt><dd>${ETIQ[p.e]}</dd></dl>`;
+}
+const tabs=[...document.querySelectorAll('[role="tab"]')];
+function mostrar(id){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id===id));
+  tabs.forEach(t=>{const on=t.getAttribute('aria-controls')===id;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;});
+}
+tabs.forEach((t,i)=>{
+  t.addEventListener('click',()=>{mostrar(t.getAttribute('aria-controls'));t.focus();});
+  t.addEventListener('keydown',e=>{if(e.key==='ArrowRight')tabs[(i+1)%tabs.length].click();if(e.key==='ArrowLeft')tabs[(i+tabs.length-1)%tabs.length].click();});
+});
+pintar();
+</script>
+</body>
+</html>
