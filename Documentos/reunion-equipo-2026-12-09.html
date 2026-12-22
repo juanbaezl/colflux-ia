@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frente de IA: evaluación y comparación de arquitecturas</title>
+<style>
+  :root {
+    --bg: #fbfaf7; --surface: #ffffff; --ink: #1d2320; --muted: #5b6660;
+    --line: #dfe3dc; --accent: #1f6f4a; --accent-soft: #e6f2ea;
+    --warn: #8a5a00; --warn-soft: #fff4dc; --bad: #9b2c2c; --bad-soft: #fde8e8;
+    --ok: #1f6f4a; --code: #f1f3ef;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #141816; --surface: #1b201d; --ink: #e6ebe7; --muted: #9aa69f;
+      --line: #2e3631; --accent: #6cc795; --accent-soft: #1e3427;
+      --warn: #f0b34a; --warn-soft: #3a2e14; --bad: #f08a8a; --bad-soft: #3b1f1f;
+      --ok: #6cc795; --code: #232a26;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 1040px; margin: 0 auto; padding: 32px 20px 80px; }
+  header.doc { border-bottom: 2px solid var(--accent); padding-bottom: 20px; margin-bottom: 28px; }
+  header.doc .kicker { color: var(--accent); font-weight: 600; letter-spacing: .04em; text-transform: uppercase; font-size: 13px; }
+  h1 { font-size: 32px; line-height: 1.2; margin: 6px 0 12px; }
+  h2 { font-size: 24px; margin: 48px 0 14px; padding-top: 10px; border-top: 1px solid var(--line); }
+  h2 .n { color: var(--accent); margin-right: 8px; }
+  h3 { font-size: 19px; margin: 24px 0 8px; }
+  p, li { max-width: 76ch; }
+  .meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px 24px; font-size: 14px; color: var(--muted); }
+  .meta b { color: var(--ink); font-weight: 600; }
+  nav.toc { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 20px; font-size: 15px; }
+  nav.toc ol { margin: 6px 0; padding-left: 20px; columns: 2; column-gap: 32px; }
+  nav.toc a { color: var(--ink); text-decoration: none; }
+  nav.toc a:hover { color: var(--accent); }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 20px; font-size: 15px; background: var(--surface); }
+  th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--accent-soft); font-weight: 600; }
+  .scroll { overflow-x: auto; }
+  code { background: var(--code); padding: 1px 5px; border-radius: 4px; font-size: .9em; overflow-wrap: anywhere; }
+  .callout { border-left: 4px solid var(--accent); background: var(--accent-soft); padding: 12px 16px; border-radius: 6px; margin: 16px 0; }
+  .callout.warn { border-color: var(--warn); background: var(--warn-soft); }
+  .callout p { margin: 4px 0; }
+  .diagram { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin: 14px 0 6px; overflow-x: auto; }
+  .diagram .mermaid { display: flex; justify-content: center; }
+  .caption { font-size: 13px; color: var(--muted); margin: 0 0 18px; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; white-space: nowrap; }
+  .tag.ok { background: var(--accent-soft); color: var(--ok); }
+  .tag.warn { background: var(--warn-soft); color: var(--warn); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin: 14px 0 20px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .card h4 { margin: 2px 0 6px; font-size: 16px; color: var(--accent); }
+  .card p { margin: 4px 0; font-size: 15px; }
+  .big { font-size: 30px; font-weight: 700; color: var(--accent); line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 760px) {
+    nav.toc ol { columns: 1; }
+    h1 { font-size: 26px; }
+    .two { grid-template-columns: 1fr; }
+  }
+  @media print {
+    body { background: #fff; color: #000; font-size: 11.5pt; }
+    main { max-width: none; padding: 0; }
+    h2 { break-before: page; border-top: none; }
+    .diagram, .card, table { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+<header class="doc">
+  <div class="kicker">Proyecto COLFLUX · Objetivo 2 · Frente de IA</div>
+  <h1>Cómo vamos a decidir cada cambio del asistente con datos</h1>
+  <div class="meta">
+    <div><b>Reunión:</b> semanal de todo el equipo, miércoles 9 de diciembre de 2026</div>
+    <div><b>Presenta:</b> Juan Baez, por el frente de IA (con William Herrera)</div>
+    <div><b>Detalle completo:</b> documento «Comparación de arquitecturas» (v0.1)</div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Contenido">
+  <strong>Contenido</strong>
+  <ol>
+    <li><a href="#s1">Para qué</a></li>
+    <li><a href="#s2">El asistente hoy</a></li>
+    <li><a href="#s3">Lo que proponemos</a></li>
+    <li><a href="#s4">El flujo de evaluación</a></li>
+    <li><a href="#s5">Cómo comparamos las dos</a></li>
+    <li><a href="#s6">Regla de decisión</a></li>
+    <li><a href="#s7">Medición de tokens y costo</a></li>
+    <li><a href="#s8">Lo que necesitamos del equipo</a></li>
+  </ol>
+</nav>
+
+<!-- 1 -->
+<h2 id="s1"><span class="n">1</span>Para qué</h2>
+<div class="cards">
+  <div class="card"><h4>Justificar cada cambio</h4><p>Cada ajuste al prompt, a las herramientas o al orquestador se mide contra la versión anterior antes de entrar.</p></div>
+  <div class="card"><h4>Escoger el modelo</h4><p>Una gráfica de <strong>precisión frente a costo</strong> para sustentar qué modelo comprar y cuántos tokens: «necesitamos este modelo, cuesta tanto, por esto».</p></div>
+  <div class="card"><h4>Cumplir lo que piden</h4><p>Las recomendaciones de la DTI sobre monitorear el consumo de IA y el riesgo del documento técnico: «respuestas poco precisas que afecten la credibilidad».</p></div>
+</div>
+
+<!-- 2 -->
+<h2 id="s2"><span class="n">2</span>El asistente hoy</h2>
+<p>La arquitectura actual ya resuelve por código varias cosas importantes. La propuesta <strong>se construye encima</strong>; no la reemplaza.</p>
+<div class="diagram"><pre class="mermaid">
+flowchart LR
+  IN(["Pregunta"]) --> FIJA{"Respuestas fijas<br/>saludos, cómo subir"}
+  FIJA -->|"No"| ROUTER["Enrutador por embeddings<br/>3 herramientas + fijas"]
+  ROUTER --> DIC["Diccionario anticipado"]
+  DIC --> LLM["Un solo agente<br/>prompt único"]
+  LLM <--> TOOLS["11 herramientas<br/>locales y MCP"]
+  LLM --> POST["Posproceso"] --> OUT(["Respuesta"])
+</pre></div>
+<p class="caption">Figura 1. Flujo actual de <code>/chat</code> en <code>ia-functions</code> (commit <code>633e716</code>).</p>
+
+<h3>Lo que encontramos al revisarlo</h3>
+<div class="cards">
+  <div class="card"><div class="big">~1.100</div><p>tokens estimados del prompt del sistema hoy (4.314 caracteres). Cuando se hizo el enrutador eran 538: cada regla nueva alarga todas las llamadas.</p></div>
+  <div class="card"><div class="big">11</div><p>herramientas declaradas desde la segunda vuelta del agente. El enrutador ahorra solo en la primera.</p></div>
+  <div class="card"><div class="big">÷ 4</div><p>Así se calcula hoy el costo: caracteres entre 4. Los proveedores devuelven el conteo real, pero el código no lo lee.</p></div>
+  <div class="card"><div class="big">Solo prompt</div><p>La regla de no responder lo que no es del proyecto vive solo en el prompt, y el modelo la incumple.</p></div>
+</div>
+
+<!-- 3 -->
+<h2 id="s3"><span class="n">3</span>Lo que proponemos</h2>
+<p>Cada agente es <strong>el mismo orquestador</strong> con un prompt más corto y solo sus herramientas. El contrato de <code>/chat</code>, los nombres de las herramientas y las tablas siguen iguales, y cada pieza entra apagada por defecto, con una variable.</p>
+<div class="diagram"><pre class="mermaid">
+flowchart TD
+  IN(["Mensaje: web, Telegram, WhatsApp"]) --> TIPO["Tipo de entrada por código"]
+  TIPO -->|"Audio"| WH["Whisper"] --> FIJA
+  TIPO -->|"Archivo"| CARGA["Flujo de subida actual"]
+  TIPO -->|"Texto"| FIJA{"Respuestas fijas actuales"}
+  FIJA -->|"No"| GUARD{"Filtro de tema"}
+  GUARD -->|"No es del proyecto"| FUERA(["Respuesta fija, sin modelo"])
+  GUARD -->|"Del proyecto"| INT{"Intención"}
+  INT --> A1["Datos y sitios"]
+  INT --> A2["Proyecto y documentos"]
+  INT --> A3["Campo y diccionario"]
+  INT --> A4["Registrar o cargar"]
+  INT -->|"Dudosa o mixta"| AG["Agente general (el actual)"]
+  A1 & A2 & A3 & A4 & AG --> POST["Posproceso actual"] --> OUT(["Respuesta"])
+  POST -.-> MET[("Medición real<br/>tokens · costo · latencia")]
+  POST -.-> AUD["Auditor fuera de línea"]
+  classDef nuevo fill:#e6f2ea,stroke:#1f6f4a,color:#1d2320
+  class TIPO,GUARD,FUERA,INT,A1,A2,A3,A4,AG,MET,AUD nuevo
+</pre></div>
+<p class="caption">Figura 2. En verde, lo nuevo. Si la intención es dudosa o mixta («el humedal está hirviendo, ¿cuánto metano tiene Calostros?»), la pregunta va al agente actual, para que una mala clasificación no deje al agente sin la herramienta correcta.</p>
+
+<div class="scroll"><table>
+  <tr><th>Pieza nueva</th><th>Lo que debería mejorar</th><th>Lo que hay que vigilar</th></tr>
+  <tr><td>Filtro de tema</td><td>Lo que no es del proyecto se rechaza sin gastar modelo</td><td>Que no rechace preguntas válidas de las comunidades</td></tr>
+  <tr><td>Agentes por intención</td><td>Prompts cortos y de 3 a 5 herramientas en cada vuelta: menos tokens, más precisión</td><td>Errores de clasificación y preguntas mixtas</td></tr>
+  <tr><td>Medición real</td><td>Saber cuánto cuesta cada pregunta y cada conversación</td><td>Nada: sin esto no se puede comparar</td></tr>
+  <tr><td>Auditor fuera de línea</td><td>Encontrar preguntas sin respuesta y palabras locales no entendidas</td><td>No cambia la respuesta del momento</td></tr>
+</table></div>
+<div class="callout warn"><p><strong>Cada paso extra gasta tokens.</strong> Por eso el filtro de tema y la intención se prueban primero por embeddings o reglas, que ya corren en el servicio y no cuestan llamadas.</p></div>
+
+<!-- 4 -->
+<h2 id="s4"><span class="n">4</span>El flujo de evaluación</h2>
+<div class="diagram"><pre class="mermaid">
+flowchart LR
+  BANCO[("Banco de preguntas<br/>versionado")] --> BOT["Asistente evaluado<br/>modelo pequeño + configuración"]
+  BOT --> RESP[("Respuestas, herramientas,<br/>tokens, costo, latencia")]
+  RESP --> JUEZ["Revisor: modelo grande<br/>(Claude Opus)"]
+  JUEZ --> INF["Informe por corrida<br/>precisión frente a costo"]
+  JUEZ -.->|"Propone ajustes"| AJ["Preguntas del banco<br/>prompt · modelo"]
+  AJ -.-> BANCO
+  CAL["El frente de IA revisa<br/>una muestra a mano"] -.->|"Calibra"| JUEZ
+</pre></div>
+<p class="caption">Figura 3. Un modelo pequeño (el que se paga en producción) responde; un modelo grande revisa, califica y propone ajustes; el frente de IA comprueba a mano que el revisor califica bien.</p>
+<div class="two">
+  <div>
+    <h3>El banco</h3>
+    <ul>
+      <li>Parte del banco y las pruebas que ya tiene el equipo.</li>
+      <li>Categorías: datos y sitios, proyecto y wiki, diccionario de campo, <strong>preguntas mixtas</strong>, fuera de tema, preguntas válidas que parecen fuera de tema, varios turnos (Excel, «confirmo») y nombres ambiguos.</li>
+      <li>Incluye las fallas ya documentadas: el sitio con más metano, «sitio 254», «turba desnuda», SWAMP como sitio y el Mundial.</li>
+    </ul>
+  </div>
+  <div>
+    <h3>El revisor</h3>
+    <ul>
+      <li>Rúbrica fija: exactitud frente a los datos, herramienta correcta, unidades, rechazo de lo que no es del proyecto y claridad para la comunidad.</li>
+      <li>No sabe qué configuración respondió y es de otra familia que el modelo evaluado.</li>
+      <li>Se usa solo si coincide con la revisión a mano en al menos el 85 % de una muestra.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- 5 -->
+<h2 id="s5"><span class="n">5</span>Cómo comparamos las dos arquitecturas</h2>
+<p>Una pieza a la vez, con el mismo modelo, el mismo banco y los mismos datos. Así se sabe cuánto aporta cada una y no solo el total.</p>
+<div class="scroll"><table>
+  <tr><th>Corrida</th><th>Qué se prende</th><th>Qué responde</th></tr>
+  <tr><td><strong>A0 · Línea base</strong></td><td>El asistente actual, solo con la medición real</td><td>Cuánto acierta y cuánto cuesta hoy</td></tr>
+  <tr><td><strong>A1 · Filtro de tema</strong></td><td>Por embeddings, clasificador barato o llamada corta</td><td>Cuánto ahorra, si rechaza preguntas válidas y qué variante conviene</td></tr>
+  <tr><td><strong>A2 · Agentes por intención</strong></td><td>A1 + agentes especializados</td><td>Si los prompts cortos y los subconjuntos de herramientas mejoran</td></tr>
+  <tr><td><strong>A3 · Modelos</strong></td><td>La mejor configuración con cada modelo con llave</td><td>La gráfica de precisión frente a costo para escoger qué comprar</td></tr>
+</table></div>
+<ul>
+  <li><strong>Sin respaldo de proveedor durante la corrida:</strong> si Cerebras falla y responde Groq, se mezclan modelos y la comparación no vale.</li>
+  <li><strong>Tres repeticiones</strong> por configuración y comparación pregunta por pregunta: interesa cuáles pasan de bien a mal, no solo el promedio.</li>
+</ul>
+
+<!-- 6 -->
+<h2 id="s6"><span class="n">6</span>Regla de decisión</h2>
+<p>Proponemos acordarla <strong>hoy, antes de correr</strong>, para que nadie lea el resultado a conveniencia:</p>
+<ol>
+  <li>Una pieza entra solo si la <strong>precisión global no baja</strong> y <strong>ninguna categoría pierde más de 5 puntos</strong>.</li>
+  <li>Cumplido eso, entra si <strong>baja el costo o la latencia</strong>, o si sube la precisión con un costo extra justificable.</li>
+  <li>El filtro de tema debe <strong>rechazar como máximo el 2 %</strong> de las preguntas válidas.</li>
+  <li>Si la propuesta completa no le gana al asistente actual, se quedan solo las piezas que aportaron por separado.</li>
+</ol>
+
+<!-- 7 -->
+<h2 id="s7"><span class="n">7</span>Medición de tokens y costo</h2>
+<div class="cards">
+  <div class="card"><h4>Conteo real</h4><p>Se lee el <code>usage</code> que devuelve cada proveedor: tokens de entrada y salida, modelo y latencia.</p></div>
+  <div class="card"><h4>Por conversación</h4><p>Se suma cada turno, incluidas las llamadas a herramientas y los cambios de proveedor. Al cerrar el chat, el equipo ve el consumo y el costo; las comunidades no.</p></div>
+  <div class="card"><h4>Precios en configuración</h4><p>Una tabla de precios por modelo, que se cambia sin desplegar. Hay totales diarios y una alerta por umbral.</p></div>
+  <div class="card"><h4>Tableros</h4><p>Prometheus y Grafana livianos para la infraestructura, y Grafana también lee la tabla de tokens. Sin Langfuse: un servicio menos que mantener.</p></div>
+</div>
+<p>Es la misma medición que usan las corridas de evaluación: los números del laboratorio y los de producción salen de la misma fuente.</p>
+
+<!-- 8 -->
+<h2 id="s8"><span class="n">8</span>Lo que necesitamos del equipo</h2>
+<div class="scroll"><table>
+  <tr><th>Qué</th><th>Para qué</th><th>A quién</th></tr>
+  <tr><td><strong>El banco de preguntas y las pruebas</strong> con que se han ajustado los modelos</td><td>Es la base del banco de evaluación</td><td>Dani</td></tr>
+  <tr><td><strong>El acceso a Cerebras</strong> (los USD 10)</td><td>Los planes gratuitos aceptan unas 5 peticiones por minuto, y una corrida completa son cientos de llamadas</td><td>Dani</td></tr>
+  <tr><td><strong>Una copia de la base del backend</strong> (o confirmar que los datos de demostración sirven)</td><td>Levantar el backend en local para que las herramientas del asistente consulten siempre los mismos datos, sin tocar producción</td><td>Dani y Viviana</td></tr>
+</table></div>
+
+<h3>Próximos pasos del frente de IA</h3>
+<ol>
+  <li>Implementar la medición real de tokens y costo.</li>
+  <li>Levantar el entorno local completo (backend, <code>ia-functions</code> y los datos).</li>
+  <li>Armar el banco con el material del equipo y calibrar el revisor.</li>
+  <li>Correr la línea base (A0) y traer los primeros resultados a la reunión.</li>
+</ol>
+
+</main>
+<script type="module">
+  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+  const dark = matchMedia("(prefers-color-scheme: dark)").matches;
+  mermaid.initialize({ startOnLoad: true, theme: dark ? "dark" : "neutral", securityLevel: "strict", flowchart: { htmlLabels: true } });
+</script>
+</body>
+</html>

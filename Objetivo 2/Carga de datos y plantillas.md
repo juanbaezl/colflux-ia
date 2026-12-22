@@ -13,6 +13,14 @@ Así entran hoy los datos estructurados a [colflux.com](https://colflux.com). Es
 4. Si no, hay una **pantalla de mapeo** donde cada columna del archivo se asigna a una entidad y un campo del modelo (*modelo → campo → Mapear*). Las columnas sin asignar quedan como "sin mapear".
 5. Cada columna muestra un contador de **Validación** con los registros que tienen problemas. El botón está pensado para corregir los datos dentro de la plataforma, pero **todavía no hace nada**.
 
+### Reportes desde el asistente (7 de diciembre de 2026)
+
+Según Dani ([[2026-12-07 Dudas COLFLUX]]):
+
+- Se usa la plantilla de "Reportar" de la plataforma, a la que le falta una última revisión de los científicos que van a campo.
+- **La plantilla es la misma para todos; lo que cambia es qué trae cada dato.** Si la Universidad del Rosario no mide la radiación fotosintética y la Javeriana sí, el dato del Rosario no se desecha: se acomoda si cumple los mínimos, y lo que traiga de más se guarda.
+- **Lo reportado hoy queda en la base no estructurada** y por eso **no aparece en el mapa**. A futuro se valida y, si cumple los mínimos (latitud, longitud y una medida), se muestra.
+
 ### Estados y capas de calidad
 
 - **En el backend:** el modelo `CargaArchivo` tiene los estados `subido → mapeado → validado → importado`. Funcionan **por archivo completo, no por registro**.
@@ -124,6 +132,17 @@ Esto explica los errores que encontraron Andrea y Jenny en la [[2026-12-01 Reuni
 
 Detalle completo en [[Backend y frontend (código)]].
 
+### Valores permitidos y ecosistemas (15 de diciembre de 2026)
+
+De la [[2026-12-15 Reunión semanal del equipo]]:
+
+- [[Martín Otálora]] definió los valores y límites de los atributos. Si un dato se sale, la plataforma debe generar una alerta. Falta MOM. [[Viviana Bautista]] lo implementa.
+- **Los datos de los proyectos ya están en la carga, pero no pasan a la plataforma hasta que exista esta validación.**
+- **Escritura:** todo en español. La idea es no distinguir mayúsculas y aceptar otras formas del mismo valor, como PNN o las variantes de EPSG:4326.
+- **El ecosistema queda como campo abierto.** La cobertura ya se clasifica con Corine Land Cover e IGBP, y el ecosistema es otra cosa.
+- **Mapa de ecosistemas del IDEAM:** 91 categorías, publicado en 2025 con datos de 2017. Es demasiado detalle para pedírselo a quien reporta, pero sirve para validar por ubicación. Habría que pedirle autorización al IDEAM.
+- **Pendiente:** hablar con el equipo de geografía, que trabaja en las coberturas de alta montaña.
+
 ## Problemas conocidos
 
 Detectados en las pruebas de carga de [[Andrea Chaparro]] y [[Jenny Díaz]]. Detalle en [[2026-12-01 Reunión semanal OB2]].
@@ -167,6 +186,8 @@ Los nombres de columna siguen el estándar **BADM de AmeriFlux**.
   - Custodiar: la ubicación está desordenada en un PDF;
   - fincas La Clara y Suebrá: solo hay ubicación por zona.
 - **El informe recomendó** "Recuperación de suelos degradados con incentivos financieros" como **"la base para el testeo de la carga de archivos externos"**. Tiene 34 fincas en Antioquia, Caldas, Risaralda, Meta y Vichada, con biomasa por individuo, DAP, altura y coordenadas (mediciones de 2019).
+
+**Estado (15 de diciembre de 2026):** las bases elegidas para el ETL son de biomasa. La carga desde el chat solo recibía flujos, y [[Daniel Ubaque]] la está adaptando. Después siguen [[Andrea Chaparro]] y [[Martín Otálora]], y el frente de IA revisa si el proceso es eficiente ([[2026-12-15 Reunión semanal del equipo]]).
 
 ### Los conjuntos "fácil" y "difícil"
 

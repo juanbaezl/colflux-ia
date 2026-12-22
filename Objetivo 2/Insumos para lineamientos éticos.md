@@ -16,7 +16,7 @@ Este es el material de base para el **"Documento de lineamientos éticos y técn
 | **Formato 05, obras audiovisuales** | Cesión de uso de obras | Solo una cláusula en la que quien firma garantiza que tiene autorización de terceros |
 | **Código de `ia-functions`** | Los audios se borran a los 5 días (la transcripción se queda); las descripciones se hacen en privado; los grupos solo se consultan con sesión | No hay consentimiento en el flujo del bot, ni anonimización. **Las conversaciones se guardan para siempre**, con el texto completo y sin forma de pedir que se borren. **El historial del chat no está protegido**, y **la ubicación del dispositivo de quien sube un archivo queda consultable por cualquiera** ([[Hallazgos de seguridad y calidad]], hallazgos 4 y 7) |
 | **Wiki F58** | Identifica la necesidad de cumplir Habeas Data | "No hay nada implementado" |
-| **Reunión de bienvenida** | Jurídica está revisando los consentimientos informados, incluido el uso de la IA | Falta el resultado ([[2026-12-01 Reunión de inicio]]) |
+| **Reunión de bienvenida** | Jurídica está revisando los consentimientos informados, incluido el uso de la IA | Ver [[#Lo que salió de jurídica (14 de diciembre de 2026)]] ([[2026-12-01 Reunión de inicio]]) |
 
 ## Temas que deben cubrir los lineamientos
 
@@ -34,10 +34,32 @@ Este es el material de base para el **"Documento de lineamientos éticos y técn
 8. **Datos de terceros en archivos subidos**: correos, nombres, fotos de personas.
 9. **Retención:** cuánto tiempo se guardan las conversaciones, las transcripciones y las ubicaciones, y cómo pide una persona que se borren. Hoy solo los audios (5 días) y los Excel del chat (7 días) tienen plazo.
 
+## Lo que salió de jurídica (14 de diciembre de 2026)
+
+Lo contó [[Milena González]] en la [[2026-12-15 Reunión semanal del equipo]]:
+
+- **La cláusula debe decir qué datos se usan y para qué.** Un uso que no esté ahí obliga a volver a firmar todos los consentimientos.
+- **Formato:** la Vicerrectoría de Investigación tiene uno base y lo va a enviar. El equipo lo adapta y lo devuelve para que lo validen.
+- **Aceptación en el bot o la plataforma:** [[William Herrera]] propuso un botón con una advertencia clara y un aviso cuando cambien los términos. Falta que la Universidad diga si eso vale como respaldo.
+- **El anonimato se pregunta, no se asume:** algunas personas quieren aparecer con su nombre.
+- **Sin definir:** cuánto tiempo se guardan las conversaciones.
+
+**Usos del asistente que deberían quedar en la cláusula** (propuesta del frente de IA, por validar): las conversaciones, los audios y sus transcripciones, las fotos, la ubicación, el envío a proveedores de IA y el entrenamiento.
+
+## Decisiones de diseño del frente de IA
+
+Tomadas por Juan el 7 de diciembre de 2026, antes de la reunión con jurídica del 14 de diciembre, que no definió plazos. Siguen vigentes:
+
+- **Ubicación por zona:** el asistente muestra la zona del reporte (por ejemplo, Chingaza), nunca las coordenadas del dispositivo.
+- **Anonimización** de los datos personales que se guardan. Hay que ajustarla para quien autorice que aparezca su nombre.
+- **Borrado a pedido:** dejar listo el borrado de los chats y de la información de una persona cuando lo pida.
+- **Borrado periódico configurable** de las conversaciones, para ajustar el plazo a lo que digan los abogados sin tocar el código.
+- **Si se roban la base de datos, que no se vea nada relevante:** cifrar o seudonimizar lo sensible. Va con la recomendación 6 de la DTI (cifrado en reposo) ([[Infraestructura y proveedores de IA#Recomendaciones de la DTI]]).
+
 ## Fuentes que hay que consultar
 
 - La política de tratamiento de datos de la PUJ.
-- El resultado de la revisión de jurídica.
+- El formato base de la Vicerrectoría de Investigación, cuando llegue.
 - El [[Anexo 2 - Documento técnico|Anexo 2]], en lo que pide sobre el bot y la IA.
 
 Relacionado: [[Motor de IA (ia-functions)]] · [[Hallazgos de seguridad y calidad]]

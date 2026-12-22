@@ -10,6 +10,12 @@ Es el centro del trabajo del frente de IA.
 
 El asistente está en [colflux.com](https://colflux.com). Hay que estar **registrado** para reportar y descargar, para saber quién sube y quién consume la información.
 
+> [!note] Roles e inicio de sesión (7 de diciembre de 2026)
+> - **Lo último decidido son dos roles:** registrado y no registrado. Puede cambiar ([[Catálogo de funcionalidades y roadmap#Roles de acceso (F57)]]).
+> - **Los dos pueden consultar todo.** **Solo con sesión** se puede descargar y reportar (subir datos, fotos o archivos). Falta un filtro en el registro que verifique si la persona es del proyecto o de los aliados.
+> - Ya hay una herramienta MCP que consulta si hay sesión iniciada.
+> - **El inicio de sesión desde WhatsApp o Telegram va a existir**; falta definir cómo, quizás por correo ([[2026-12-07 Dudas COLFLUX]]).
+
 - **Consultar** los datos que ya están cargados en la plataforma ([[Geoportal]]).
 - **Descargar** la información disponible.
 - **Subir fotos.** La validación funciona en dos pasos:
@@ -37,6 +43,8 @@ El asistente está en [colflux.com](https://colflux.com). Hay que estar **regist
   - No existe ninguna integración con WhatsApp en el código (F54 y F40).
   - En el roadmap está para abril–septiembre de 2027. Ver [[Catálogo de funcionalidades y roadmap]].
   - Las opciones están en [[#Opciones para WhatsApp]].
+  - **Se hará con la API de Meta directa.** La implementación empieza cuando [[Juan Carlos Benavides]] dé acceso a la cuenta (respuesta de Juan, 7 de diciembre de 2026).
+  - **Se pueden tener los dos canales:** Telegram puede quedar como respaldo cuando llegue WhatsApp. El equipo no ha investigado aún cómo montar WhatsApp. El proyecto ya tiene Facebook; para amarrarlo con WhatsApp en Meta Business hacen falta el ID y el token de la cuenta, que se verán con [[Juan Carlos Benavides]] ([[2026-12-07 Dudas COLFLUX]]).
 - **Formulario web "Reportar":** el avistamiento es una demo: confirma en pantalla, pero no envía nada, y la "foto" es un elemento decorativo. En el backend no hay ningún modelo para estos reportes.
 - **Chat web:** no muestra markdown, no acepta audio (el bot de Telegram sí), y guarda el historial solo en memoria. Ver [[Backend y frontend (código)#Frontend (React)]].
 
@@ -71,6 +79,11 @@ Lo construye el servicio [[Motor de IA (ia-functions)]], que incluye el bot de T
 
 ## Monitoreo participativo (con el Objetivo 3)
 
+> [!note] Propósito (respuesta de Juan, 7 de diciembre de 2026)
+> - **Lenguaje:** hoy se está entrenando para que después el bot hable con el **lenguaje propio de cada comunidad y zona**. Es el camino inverso del diccionario de campo: del dato científico a algo que la comunidad entienda.
+> - **Fotos que sube cualquiera por el chat:** por ahora sirven para **entrenar cómo ve y cómo interpreta** el asistente.
+> - **Nombre y tono:** se mantiene el actual.
+
 Se hizo con todo el equipo de COLFLUX (Objetivos 1, 2 y 3 y aliados) y **sigue en desarrollo**.
 
 1. El bot envía fotos de sitios donde hay una estación o un instrumento con un dato asociado. Las acompaña de instrucciones y preguntas basadas en las encuestas del Objetivo 3.
@@ -88,10 +101,27 @@ Se hizo con todo el equipo de COLFLUX (Objetivos 1, 2 y 3 y aliados) y **sigue e
    - En **Calostros** la gente se cansaba a mitad del cuestionario de 31 preguntas y empezaba a responder "no sé" o "no aplica". Ahora se hace **una sola pregunta: "describe la foto"**.
    - En **Monquentiva** solo respondieron 8 personas.
    - Quedan dos grupos (cuatro fotos, dos semanas). Se enviará un correo recordatorio. **William y Juan también van a participar.**
-   - [[Jenny Díaz]] tiene un análisis de quién respondió. Le falta muestrear los audios para comprobar si coinciden con lo que la IA extrae en la plantilla.
+   - El análisis de [[Jenny Díaz]] está en [[#Análisis del ejercicio de Telegram (corte del 13 de diciembre de 2026)]].
 7. **Meta:** en Colombia hay muchos ecosistemas que no se pueden monitorear con sensores. La idea es combinar las descripciones con datos satelitales (temperatura, etc.) y con condiciones similares (altitud, temperatura, tipo de ecosistema). Así se podrían estimar emisiones en sitios sin instrumentos, en un monitoreo participativo a escala nacional.
 
 Ver [[Contexto científico#Objetivo 3 — Componente social y apropiación]].
+
+### Análisis del ejercicio de Telegram (corte del 13 de diciembre de 2026)
+
+Lo presentó [[Jenny Díaz]] en la [[2026-12-15 Reunión semanal del equipo]]. Las cifras se leyeron de una captura pequeña: **hay que confirmarlas** con la presentación cuando la suba.
+
+- 1.881 registros, 70 de ellos pruebas internas: quedan 1.811 para analizar.
+- 44 autores y 115 participaciones, con 65 descripciones abiertas y 93 respuestas en audio, sobre 5 fotografías.
+- El 87,5 % de las respuestas es de Calostros.
+- Biodiversidad animal y agua son los temas con más "no sé" o "no aplica".
+
+**Lo que propone para la siguiente fase:**
+- **Prioridad alta:** revisar las preguntas de biodiversidad y agua, validar con un especialista las 65 codificaciones y comparar una muestra de audios con sus transcripciones.
+- **Prioridad media:** unificar los identificadores de participantes con seudónimos y armar una matriz que compare lo que dice la persona, lo que dice la IA y el dato de campo.
+- **Continuo:** actualizar los indicadores en cada corte, sin las pruebas internas.
+
+> [!warning] Los audios se borran a los 5 días
+> Por eso no se pudo comparar los audios con sus transcripciones. Dani va a revisar si se pueden recuperar. Para la siguiente fase hay que guardar la muestra antes de que se borre, y eso debe quedar cubierto en el consentimiento ([[Insumos para lineamientos éticos]]).
 
 ## Retos que lo afectan
 

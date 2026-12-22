@@ -3,7 +3,9 @@ tipo: tecnico
 ---
 # Diseño y accesibilidad
 
-Esto lo lidera el frente de diseño: [[Fabio Rodríguez]] (sistema visual y accesibilidad) y [[Paola Lozano]] (arquitectura de información y referentes).
+Esto lo lleva [[Paola Lozano]], que empezó con la arquitectura de información y los referentes. El sistema visual y la accesibilidad los trabajó [[Fabio Rodríguez]], que salió del proyecto ([[2026-12-15 Reunión semanal del equipo]]).
+
+**Qué sigue (15 de diciembre de 2026):** primero la arquitectura de información, comparando el mapa del sitio actual con el propuesto, antes de que empiece el desarrollo del frontend. Falta la reunión con Comunicaciones.
 
 ## Normas de accesibilidad
 

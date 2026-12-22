@@ -1,16 +1,50 @@
 ---
 tipo: preparacion
 fecha: 2026-12-07
-estado: listo
+estado: en curso
 ---
 # Cuestionario técnico (lunes 7 de diciembre de 2026)
 
 Son las preguntas para la reunión del lunes, como hizo el equipo de diseño ([[2026-12-02 Revisión de la plataforma#Acuerdos y logística]]). Salen de [[Preguntas abiertas]], donde quedan el contexto y las respuestas, y de la revisión del código ([[Documentos#Exploración del motor de IA|Exploración del motor de IA]]). Juan las revisó el 3 de diciembre de 2026 y dejó solo las que él no puede responder.
 
+## Qué se respondió el 7 de diciembre
+
+Solo estuvo Dani, así que se cubrió una parte ([[2026-12-07 Dudas COLFLUX]]). **Las demás (3, 4, 6, 8, 10, 11, 13, 15 a 23, 25, 26 y 27) pasan a la reunión de todo el equipo del miércoles 9 de diciembre**, junto con lo que quedó a medias.
+
+| # | Respuesta | Qué falta |
+| --- | --- | --- |
+| 1 | Dani reenvió las 17 recomendaciones ([[Infraestructura y proveedores de IA#Recomendaciones de la DTI]]). La revisión de vulnerabilidades será más adelante | Fecha de la revisión |
+| 2 | **Lo decide el equipo**, siempre que funcione y se solicite | — |
+| 5 | Dani va a compartir el banco de preguntas y las pruebas | Recibirlos |
+| 7 | El inicio de sesión desde WhatsApp o Telegram va a existir | Cómo (quizás por correo) |
+| 9 | Lo reportado queda en la base no estructurada y no sale en el mapa hasta validarse (mínimos: latitud, longitud y una medida) | Quién valida y lo de las fotos |
+| 12 | Se define con jurídica el 14 de diciembre | El plazo |
+| 14 | Se pueden tener Telegram y WhatsApp a la vez | Opción, rubro, fecha y cuenta de Meta Business (se verá con Juan Carlos Benavides) |
+| 24 | Lo último decidido son dos roles, registrado y no registrado; puede cambiar | Qué muestra el bot en cada caso, en detalle |
+
+### Lo que respondió Juan después de la reunión
+
+| # | Respuesta |
+| --- | --- |
+| 3 | Sí, `small` |
+| 4 | La v2 |
+| 6 | Falta decidir; se explicó qué páginas son internas ([[Preguntas abiertas]]) |
+| 8 | Todos consultan, pero con la zona del reporte, no las coordenadas del dispositivo |
+| 9 | El flujo de validación lo diseña el frente de IA ([[Motor de IA (ia-functions)#Mediciones dictadas por chat]]) |
+| 10, 11, 16 a 23 | Quedan para cuando arranque el ETL |
+| 12 | El frente de IA diseña anonimización, borrado a pedido y borrado periódico configurable ([[Insumos para lineamientos éticos#Decisiones de diseño del frente de IA]]) |
+| 13 | Se mantiene el actual |
+| 14 | API de Meta directa, cuando Juan Carlos Benavides dé acceso |
+| 15 | No hay que justificar por ahora. AWS en vez de Google Cloud; Redis y WhatsApp sí; Prometheus y Grafana por decidir |
+| 24 | Los dos consultan todo; con sesión se descarga y se reporta |
+| 25 | Queda para la semana del 14 de diciembre |
+| 26 | Sí: se entrena para que el bot tenga el lenguaje de cada comunidad y zona |
+| 27 | Por ahora, para entrenar cómo ve e interpreta el asistente |
+
 ## Para Dani ([[Daniel Ubaque]]): motor de IA e infraestructura
 
 1. **Recomendaciones de la DTI:** ¿nos las puedes compartir? ¿Cuándo es la revisión de vulnerabilidades?
-2. **Modelo local o por API:** ya sabemos que no lo decide el equipo. ¿De qué depende la decisión: costo, privacidad de los datos, capacidad, otra cosa? Así preparamos las métricas que la sustenten.
+2. **Modelo local o por API:** ~~ya sabemos que no lo decide el equipo~~ (corregido el 7 de diciembre: sí lo decide el equipo). ¿De qué depende la decisión: costo, privacidad de los datos, capacidad, otra cosa? Así preparamos las métricas que la sustenten.
 3. **Whisper:** ¿en producción corre el modelo `small`?
 4. **Diccionario de campo:** ¿qué versión está cargada en producción? ¿La v2, la que trae las reglas cuantitativas?
 5. **Evaluación:** ¿nos compartes el banco de preguntas con el que se ha probado el asistente, las bases de reentrenamiento y de fallos, y el anexo con el flujo de pruebas?

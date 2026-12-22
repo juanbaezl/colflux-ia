@@ -28,3 +28,21 @@ Versión 0.1.1 del 2 de diciembre de 2026, de Juan Baez.
 ## Resumen para la integración con William
 
 [resumen-integracion-william.html](resumen-integracion-william.html). Resume los dos documentos anteriores y termina con las preguntas del lunes 7 de diciembre. Lo preparó Juan Baez para la [[2026-12-04 Integración con William]].
+
+## Comparación de arquitecturas
+
+[comparacion-arquitecturas.html](comparacion-arquitecturas.html). Compara el asistente actual (`ia-functions` en `main`, commit `633e716`) con el orquestador propuesto por el frente de IA y diseña cómo medirlos con el flujo de evaluación:
+- las dos arquitecturas, pieza por pieza;
+- lo que se espera en costo y los riesgos de la propuesta;
+- las corridas, una pieza a la vez (A0 a A3), el banco, las métricas y la regla de decisión;
+- lo que hace falta para correrla y las preguntas para la reunión del 9 de diciembre.
+
+Versión 0.1.4 del 9 de diciembre de 2026, de Juan Baez. Todo el equipo la aprobó en la [[2026-12-09 Reunión semanal del equipo]]. El documento todavía no incluye resultados; los de la primera corrida están en [[Motor de IA (ia-functions)#Línea base A0 (diciembre de 2026)]].
+
+## Presentación de la reunión del 9 de diciembre
+
+[reunion-equipo-2026-12-09.html](reunion-equipo-2026-12-09.html). Es la versión corta de la [[#Comparación de arquitecturas]] para mostrar en la reunión semanal de todo el equipo: el flujo de evaluación, las dos arquitecturas, la regla de decisión, la medición de tokens y lo que el frente de IA necesita del equipo. Preparada por Juan Baez el 9 de diciembre de 2026.
+
+## Presentación de la reunión del 15 de diciembre
+
+[reunion-equipo-2026-12-15.html](reunion-equipo-2026-12-15.html). Muestra a todo el equipo los resultados de la línea base A0: la precisión, el flujograma de la evaluación, el consumo del bot y del juez, las causas de las fallas y lo que sigue. Enlaza los artefactos de Claude con el detalle de las pruebas. Preparada por Juan Baez el 15 de diciembre de 2026 para la [[2026-12-15 Reunión semanal del equipo]].

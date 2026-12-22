@@ -15,7 +15,7 @@ Es el servicio que hay detrás del [[Asistente IA y bot]] y **la pieza central d
 - **Autor principal:** [[Daniel Ubaque]], con unos 40 commits. [[Milena González]] revisa y fusiona los PR.
 - Cada funcionalidad tiene su spec en `specs/`, con contexto, cambios, plan por fases y verificación. **Ese es el estilo que hay que seguir.**
 - Los cambios se prueban en un **ambiente de laboratorio** (su propio backend, base y bucket con prefijo `lab/`) antes de ir a producción.
-- ⚠️ **No hay pruebas automáticas en el repo.** Se menciona una batería `pruebas-ia/bateria.py`, pero no está versionada. Según Dani, la evaluación ha sido **manual**: se arma un banco de preguntas, se revisan las respuestas y se ajusta el contexto. **No está documentada.** Dani tiene un anexo con el flujo básico de pruebas y quedó en compartirlo ([[2026-12-02 Revisión de la plataforma]]).
+- ⚠️ **No hay pruebas automáticas en el repo.** Se menciona una batería `pruebas-ia/bateria.py`, pero no está versionada. Según Dani, la evaluación ha sido **manual**: se arma un banco de preguntas, se revisan las respuestas y se ajusta el contexto. **No está documentada.** Dani tiene un anexo con el flujo básico de pruebas y quedó en compartirlo ([[2026-12-02 Revisión de la plataforma]]). **Lo compartió el 9 de diciembre de 2026:** la batería de 55 preguntas con lo que se espera de cada una, los parámetros de producción y los prompts ([[Batería de pruebas del asistente]]). El script sigue sin estar en el repo.
 - **Despliegue:** cuando se fusiona un PR a `main`, GitHub Actions entra por SSH al servidor y ejecuta `git reset --hard` + `docker compose build` + `up -d --wait`. Ver [[Arquitectura y repositorios]].
 
 ## Arquitectura
@@ -65,23 +65,105 @@ flowchart LR
 - Medido antes: sistema 538 + herramientas 1.535 = **2.314 tokens por llamada**, y una pregunta encadena varias llamadas.
 - **`ToolRouter`** compara la pregunta con la descripción de cada herramienta usando el modelo de embeddings local, y solo declara las **3 más parecidas**. Algunas herramientas se declaran siempre, como `listar_sitios`. Con eso el costo fijo bajó a **941 tokens por llamada**.
 - Se probó quitar las declaraciones de herramientas después del primer turno y **se descartó**: el modelo empezaba a inventar resultados.
+- ⚠️ **La cifra de 941 tokens ya no vale** (revisado el 7 de diciembre de 2026, commit `633e716`): el prompt del sistema creció a 4.314 caracteres, unos 1.100 tokens estimados, y desde la segunda vuelta se declaran las 11 herramientas. El conteo real ya se midió: está en [[#Línea base A0 (diciembre de 2026)]].
 - Los saludos y las preguntas frecuentes se responden con textos fijos, sin llamar al modelo.
 - Hay **trazas en el registro**: cada herramienta queda con sus argumentos y su resultado, y cada llamada al modelo con su costo. Pero no hay un tablero ni métricas agregadas.
+- **El costo del registro es una estimación**: `openai_compatible.py` divide los caracteres entre 4 antes de llamar. Los proveedores devuelven el conteo real en cada respuesta (`usage`; en Gemini, `usage_metadata`), pero **el código no lo lee** (revisado el 7 de diciembre de 2026, commit `633e716`).
+
+### Medición propia de tokens y costo
+
+Decisión de Juan, 7 de diciembre de 2026.
+
+1. **Leer el conteo real** de cada respuesta: tokens de entrada y salida, modelo, proveedor y latencia.
+2. **Sumar por turno y por conversación** en el orquestador, contando las llamadas extra a herramientas y los cambios de proveedor cuando uno falla.
+3. **Guardar cada llamada** en una tabla propia de la base del asistente, con la conversación, el canal y, si es una corrida de evaluación, su identificador.
+4. **Calcular el costo** con una tabla de precios por modelo en configuración, no en el código.
+5. **Mostrarlo al cerrar el chat solo al equipo** (chat web con sesión de administrador). A las comunidades no se les muestra; en Telegram queda solo en el registro.
+6. **Totales diarios y alerta** por umbral configurable. El tablero lo arma Grafana leyendo la tabla ([[Infraestructura y proveedores de IA#Monitoreo: Prometheus y Grafana frente a Langfuse]]).
+
+### Evaluación con banco de preguntas y modelo juez
+
+Decisión de Juan, 7 de diciembre de 2026.
+
+**Para qué:** justificar con datos **cada cambio** al motor (prompt, herramientas, enrutador, orquestador) y **la elección de un modelo frente a otro**. Cada decisión queda respaldada por una corrida comparable con la anterior. Es también la mitigación del riesgo que nombra el Anexo 2: "respuestas poco precisas que afecten la credibilidad".
+
+- **Banco de preguntas versionado** en el repositorio. Cada pregunta lleva la respuesta esperada o los criterios para calificarla, su categoría (tema, tipo de entrada, herramienta que debería usar) y su fuente. El banco está en [[Banco de evaluación]] (118 preguntas, 9 de diciembre de 2026). Parte de la batería de 55 preguntas que compartió Dani ([[Batería de pruebas del asistente]]); se le suman preguntas fuera de tema, que el bot debe rechazar, y términos del diccionario de campo.
+- **Decisión del frente de IA (9 de diciembre de 2026):** el banco vive en `ia-functions`, con los valores esperados incluidos, porque los datos que consulta el asistente son públicos. Por la misma razón, el revisor puede ser un modelo externo.
+- **Cambio del revisor (línea base A0, diciembre de 2026):** se había decidido usar Claude Opus por API. Al final el juez es **JEV, de TypeSafe**: contesta preguntas de sí o no y una regla fija da el resultado. **Claude, con la suscripción, da una segunda opinión** sobre las mismas respuestas, y los desacuerdos se revisan a mano.
+- **Aprobado por todo el equipo (9 de diciembre de 2026):** la comparación de arquitecturas, el flujo de evaluación y la regla de decisión. El código va en una rama nueva de `ia-functions`, y las primeras corridas iban a usar los datos de demostración del backend ([[2026-12-09 Reunión semanal del equipo]]). A0 terminó usando una copia congelada de la API pública.
+- **Corrida:** el banco completo contra una configuración (modelo, prompt, versión del código). Las respuestas, los tokens, el costo y la latencia van a la misma tabla de la medición, marcados con el identificador de la corrida.
+- **Juez:** un modelo distinto del evaluado, con temperatura 0 y una rúbrica fija: exactitud frente a los datos de la plataforma, herramienta correcta, unidades, rechazo de lo que no es del proyecto y claridad para la comunidad.
+- **Calibración:** una parte del banco la califica una persona, para comprobar que el juez coincide. Si no coincide, se ajusta la rúbrica antes de confiar en él.
+- **Resultado:** gráfica de **precisión frente a costo** por configuración y un informe corto por corrida. La primera corrida, con el modelo actual, es la **línea base**.
+- **Más adelante:** correr el banco automáticamente en cada pull request que toque el prompt, las herramientas o el modelo.
+- **Whisper va aparte:** se evalúa con audios de referencia y su tasa de error por palabra ([[#Transcripción con Whisper]]).
+
+### Línea base A0 (diciembre de 2026)
+
+Es la primera corrida: el bot actual con `gpt-oss-120b` en Cerebras, 3 veces por pregunta, sobre una copia congelada de la API pública (11 de diciembre). Juan la presentó en la [[2026-12-15 Reunión semanal del equipo]]. El código está en la rama `feat/linea-base-bot`, que ya está en GitHub (commit `5dff5a3`, revisado el 15 de diciembre). Ojo: **fusionar a `main` despliega a producción**.
+
+**Precisión: 63,1 %** (el valor real está probablemente entre 53,6 % y 71,6 %), sobre 102 preguntas: 64 correctas, 16 parciales y 22 incorrectas. Contando las parciales, el 78,8 % es aceptable. Las otras 16 preguntas del banco quedaron fuera por falta de insumos o porque siguen en prueba.
+
+| Categoría | Precisión |
+| --- | --- |
+| Fuera de alcance | 92,9 % |
+| Datos | 73,7 % |
+| Herramienta | 71,4 % |
+| En el límite | 53,3 % |
+| Proyecto | 48,0 % |
+| Mixtas | 12,5 % |
+
+**Qué falla.** Son 38 preguntas, y 37 fallan igual en las tres repeticiones: son problemas concretos, no azar.
+
+| Causa | Preguntas |
+| --- | --- |
+| Wiki | 9 |
+| Datos y promedios | 6 |
+| Preguntas mixtas | 6 |
+| Homónimos | 5 |
+| Diccionario y claridad | 5 |
+| Conversación, registro y sesión | 4 |
+| Respuestas fijas | 2 |
+| Filtro de tema | 1 |
+
+**Consumo:**
+
+| | Bot (Cerebras) | Juez (JEV) |
+| --- | --- | --- |
+| Costo | USD 1,23 por 339 respuestas | USD 0,19 por 5 rondas |
+| Tokens | Por pregunta, 9.560 de entrada y 360 de salida | Unos 2.900 por respuesta calificada |
+| Tiempo | La mitad responde en 1,3 s o menos; el 95 %, en 8,8 s o menos | — |
+
+- **La entrada es el 93 % del costo del bot.** Ahí está el ahorro que buscan A1 y A2.
+- Los precios por token están por confirmar en los paneles de los proveedores.
+
+**Qué tan confiable es el juez:** coincide con la segunda opinión de Claude en el **91,2 %** (93 de 102); la meta era 85 %. Empezó en 81,4 % y subió al corregir el banco y el juez **con esas mismas respuestas**, así que falta comprobarlo con respuestas nuevas.
+
+> [!warning] Cómo leer el 63,1 %
+> El primer juicio dio 51,0 %. Subió porque el banco y el juez exigían de más en varias preguntas. Las respuestas son las mismas: **el bot todavía no ha mejorado**.
+
+**Detalle** (artefactos de Claude; los privados solo los abre quien tenga acceso):
+- [Resumen de A0 y reparto](https://claude.ai/artifact/PnoUcr183up2Gb4aMZQBPi)
+- [Informe completo de A0](https://claude.ai/artifact/TRXqtCzaU6NHhDsSCWg6zR) (privado)
+
+Los errores que aparecieron al correrla están en [[Hallazgos de seguridad y calidad#Hallazgos de la línea base A0]].
 
 ## RAG y embeddings
 
+- **Parámetros de producción** (documento de Dani, 9 de diciembre de 2026): 8 fragmentos recuperados con parecido mínimo de 0,78 (el código trae 4 y 0,3); fragmentos de 900 caracteres, máximo 1.400, con 150 de solapamiento ([[Batería de pruebas del asistente#Parámetros de producción]]).
 - **Fragmentación** por párrafos completos. Si un párrafo es muy largo se corta por frases, y el solapamiento son las frases finales del fragmento anterior.
 - **Embeddings:** el código ya soporta **`multilingual-e5-base`** (768 dimensiones, con los prefijos `query:` y `passage:`). La spec `embeddings-espanol.md` lo midió así: con `all-MiniLM-L6-v2`, el fragmento correcto quedaba en 2.º o 3.º lugar; con e5, 5 de 6 preguntas lo ponen de primero. Al cambiar de modelo, la base se reindexa sola al arrancar.
   - El valor por defecto en `config.py` y en `.env.example` sigue siendo MiniLM, pero **en producción corre `multilingual-e5`**. Lo confirmó Dani el 2 de diciembre de 2026, y dijo que los fragmentos son de unos 900 caracteres.
   - El modelo e5 pesa más de 1 GB y se descarga en cada despliegue, porque no hay volumen de caché.
 - **No hay índice vectorial:** cada búsqueda recorre la tabla completa.
-- **No hay búsqueda híbrida.** Las specs dicen que es un pendiente: los embeddings no distinguen términos exactos, como códigos de sitio o fórmulas químicas. La solución propuesta es combinarlos con la búsqueda de texto en español de PostgreSQL. 👉 **Es la actividad 3 de Juan.**
+- **No hay búsqueda híbrida.** Las specs dicen que es un pendiente: los embeddings no distinguen términos exactos, como códigos de sitio o fórmulas químicas. La solución propuesta es combinarlos con la búsqueda de texto en español de PostgreSQL. 👉 **Es uno de los aportes que puede hacer el frente de IA.**
 - **Fuentes del RAG:**
   - **la wiki** (`colflux.github.io/context`): todas sus páginas y los PDF que enlaza, sincronizados cada 24 h, recalculando solo lo que cambió. Cómo funciona (`app/domain/services/wiki.py`, verificado el 2 de diciembre de 2026):
     - **queda guardada en la base:** los fragmentos y sus vectores van a `document_chunks`. En cada pregunta solo se calcula el vector de la pregunta;
     - la sincronización corre en segundo plano y la dispara `buscar_documentos` cuando ya pasaron 24 h (`WIKI_INTERVALO_HORAS`). Descarga `search/search_index.json` de MkDocs y los PDF enlazados, compara los fragmentos con los guardados y solo recalcula los vectores de las páginas que cambiaron; las que desaparecen se retiran;
+    - **decisión (decisión de Juan, 7 de diciembre de 2026): indexar solo las secciones públicas** de la wiki: `conocimiento/`, `social/`, `faq/`, `guias/`, `institucional/` y `roles/`. Quedan fuera `requisitos/`, `arquitectura/`, `personal/`, `gestion/`, `roadmap/` y `marca/`, que son de trabajo del equipo y describen la infraestructura. Se puede hacer filtrando por la ruta de cada documento del `search_index.json`, con la lista de secciones permitidas en una variable de entorno;
     - el contador de 24 h vive en memoria, así que **cada reinicio del contenedor vuelve a descargar toda la wiki y sus PDF** con la primera pregunta. No recalcula vectores si nada cambió;
-  - el **diccionario de campo** (colección `dictionary`). No es el glosario de Whisper: es un Excel que se carga con `app/scripts/cargar_diccionario.py`, una fila por término, con las columnas Observación de campo, Definición ecológica, Variable asociada, Variable secundaria, **Regla cuantitativa** e Interpretación. La v2 es la que trae llenas las reglas cuantitativas, y hay que verificar qué versión está cargada en producción;
+  - el **diccionario de campo** (colección `dictionary`; **en producción está la v2**, con reglas cuantitativas, respuesta de Juan, 7 de diciembre de 2026). No es el glosario de Whisper: es un Excel que se carga con `app/scripts/cargar_diccionario.py`, una fila por término, con las columnas Observación de campo, Definición ecológica, Variable asociada, Variable secundaria, **Regla cuantitativa** e Interpretación. La v2 es la que trae llenas las reglas cuantitativas, y hay que verificar qué versión está cargada en producción;
   - los **archivos subidos desde el chat**.
 - **Consulta anticipada del diccionario:** antes del primer turno, se le pasan al modelo hasta 2 términos con parecido ≥ 0,86, o cuyas palabras aparezcan en la pregunta.
 - **Reglas del diccionario evaluadas por código:** por ejemplo, "CH₄ ≥ 0,0735 µmol/m²/s" corresponde a "olor a huevo podrido". La frase la agrega el código, sin convertir unidades.
@@ -105,6 +187,18 @@ flowchart LR
   - el orquestador **saca las filas que se van a exportar a Excel antes de que lleguen al modelo**.
 - El Excel queda en el bucket, bajo `descargas/`, con un enlace temporal de 1 hora.
 
+### Mediciones dictadas por chat
+
+**El flujo lo decide el frente de IA** (respuesta de Juan, 7 de diciembre de 2026). Así está hoy, según el código de `ia-functions` (commit `633e716`, revisado el 7 de diciembre de 2026, `app/adapters/tools/mediciones_chat_tool_provider.py`); va a cambiar:
+
+- **Quién registra:** solo una sesión con nivel reportador o superior, verificada con el backend.
+- **Mínimos:** sitio, fecha, gas, valor, unidad y condición de luz, los mismos que para subir flujos. Las coordenadas se piden solo si el sitio no existe en la plataforma.
+- **Confirmación:** el modelo propone y la herramienta que escribe solo corre cuando la persona escribe «confirmo».
+- **Dónde queda:** en la tabla `mediciones_chat` de la base del asistente, con estado `pendiente_etl`. **Nada cambia ese estado:** no hay validación, ni endpoint en el backend, ni paso a la plataforma. No aparece en el mapa.
+- **Quién la ve:** `consultar_mediciones_chat` **no pide sesión** y devuelve latitud, longitud y el nombre de quien registró. Con la decisión de mostrar solo la zona (ver [[Hallazgos de seguridad y calidad]], hallazgo 7), esto también hay que ajustarlo.
+- **Fotos de una medición:** van por la subida de archivos; se guardan como archivo y no crean una medición.
+- **Lo que falta diseñar:** quién valida y con qué reglas, cómo se marca el origen (chat), cómo pasa a la base de la plataforma y qué se muestra mientras tanto.
+
 ## Subida de archivos desde el chat
 
 Requiere nivel reportador o superior, verificado contra `GET /api/auth/me/` del backend.
@@ -125,7 +219,7 @@ Requiere nivel reportador o superior, verificado contra `GET /api/auth/me/` del 
   - el nombre de quien subió el archivo no se indexa, solo va en los metadatos del bucket;
   - el enlace a las imágenes está abierto a propósito; el original de los documentos solo lo descargan reportadores.
 
-  Está por confirmar si eso es lo que se busca: [[Preguntas abiertas]].
+  **Decisión (respuesta de Juan, 7 de diciembre de 2026):** todos pueden consultar, pero se muestra la **zona** del reporte (por ejemplo, Chingaza) y no las coordenadas del dispositivo.
 - Limitaciones: los datos subidos quedan como texto consultable, no como mediciones. No hay OCR para PDF escaneados. Tampoco hay forma de borrar un archivo desde la plataforma.
 
 ## Bot de Telegram y grupos de observación
@@ -134,7 +228,7 @@ Requiere nivel reportador o superior, verificado contra `GET /api/auth/me/` del 
 - Avisa por correo si se cae; Telegram falló durante horas el 17 de noviembre de 2026.
 - **Grupos de observación** (el ejercicio de fotos que se mencionó en las reuniones):
   - el equipo envía fotos al grupo y cada persona las describe **en privado** con el bot, con las preguntas del instrumento (`app/data/preguntas_foto.csv`) o en descripción libre (PR del 2 de diciembre de 2026);
-  - **los audios se transcriben con faster-whisper** (`small`, int8, en CPU; Dani lo describió como "el modelo más básico" y quiere uno mejor para las entrevistas de campo). Detalle en [[#Transcripción con Whisper]];
+  - **los audios se transcriben con faster-whisper** (`small`, int8, en CPU, confirmado en producción por respuesta de Juan, 7 de diciembre de 2026; Dani lo describió como "el modelo más básico" y quiere uno mejor para las entrevistas de campo). Detalle en [[#Transcripción con Whisper]];
   - el equipo revisa y corrige con `/transcripcion` y `/corregir`, y se conserva la versión de Whisper para medir su error;
   - los audios se borran a los 5 días y la transcripción se queda;
   - se exporta a Excel por sitio.
@@ -221,6 +315,8 @@ Salió de la [[2026-12-02 Revisión de la plataforma]], a partir de una idea de 
 
 El primer entregable es un **diagrama de flujo**. Ojo con el costo: cada paso extra gasta tokens ([[Daniel Ubaque]]).
 
+La comparación con la arquitectura actual y el diseño de cómo medirlas (corridas A0 a A3, banco, métricas y regla de decisión) están en [[Documentos#Comparación de arquitecturas]] (7 de diciembre de 2026). Agrega una salida «dudosa o mixta» hacia el agente general, para que una intención mal clasificada no deje al agente sin la herramienta correcta.
+
 ## Dónde la wiki está desactualizada
 
 | La wiki dice | El código dice |
@@ -230,5 +326,6 @@ El primer entregable es un **diagrama de flujo**. Ojo con el costo: cada paso ex
 | No hay transcripción de audio | Whisper en el bot de Telegram |
 | Solo hay 4 proveedores de LLM | 5, con respaldo (también Cerebras) |
 | Usa MiniLM | En producción corre e5 multilingüe (confirmado por Dani) |
+| La guía de desarrollo local no menciona el servidor MCP ni `BACKEND_API_BASE_URL`, y la base del backend arranca vacía (solo migraciones) | Las herramientas de datos consultan la API del backend por MCP; para tener datos en local hay que correr `seed_ghg_data` (demostración) o restaurar `data/dump.sql` con `make db-restore`, que hoy no está en el repo (revisado el 9 de diciembre de 2026) |
 
 Relacionado: [[Arquitectura y repositorios]] · [[Catálogo de funcionalidades y roadmap]] · [[Carga de datos y plantillas]]

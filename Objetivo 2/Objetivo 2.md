@@ -12,10 +12,10 @@ Centraliza, estandariza y pone a disposición toda la información científica e
 
 | Frente | Personas conocidas |
 | --- | --- |
-| **Datos** | [[Andrea Chaparro]], [[Jenny Díaz]]. Martín apoya (por confirmar) |
+| **Datos** | [[Andrea Chaparro]], [[Jenny Díaz]], [[Martín Otálora]] |
 | **Inteligencia Artificial** | [[William Herrera]], Juan Baez |
 | **Desarrollo** | [[Daniel Ubaque]] (nube, GitHub e infraestructura), [[Viviana Bautista]] (carga y validación de datos) |
-| **Diseño** | [[Fabio Rodríguez]] (accesibilidad y sistema de diseño), [[Paola Lozano]] (arquitectura de información) |
+| **Diseño** | [[Paola Lozano]]. [[Fabio Rodríguez]] salió del proyecto ([[2026-12-15 Reunión semanal del equipo]]) |
 
 > [!note] Cómo se ha trabajado hasta ahora
 > El organigrama está desactualizado. Hasta diciembre de 2026 todos trabajaban en todo, porque no había profesionales para cada frente. Con la llegada del equipo de IA y de diseño, la idea es repartir mejor el trabajo. (Fuente: [[2026-12-01 Reunión de inicio]].)
@@ -36,7 +36,7 @@ Centraliza, estandariza y pone a disposición toda la información científica e
 
 ## Productos
 
-Están en rediseño con [[Paola Lozano]] y [[Fabio Rodríguez]].
+Están en rediseño con [[Paola Lozano]].
 
 - [[Geoportal]]: el producto principal.
 - [[Dashboard]]
@@ -60,5 +60,6 @@ Están en rediseño con [[Paola Lozano]] y [[Fabio Rodríguez]].
 ## Ritmo de trabajo
 
 - **Reunión semanal del Objetivo 2:** martes de 11:30 a. m. a 1:00 p. m., en Teams, hasta el 31 de diciembre de 2026. Cada persona cuenta sus avances de la semana. Hay que firmar la lista de asistencia.
+- Las próximas fechas, incluida la reunión presencial del 18 de diciembre, están en [[2026-12-15 Reunión semanal del equipo#8. Próximas reuniones]].
 - Hay un grupo de WhatsApp del equipo para dudas rápidas.
 - **Inducción del frente de IA (diciembre de 2026):** las dos primeras semanas son para tomar contexto. Las dudas se llevan en forma de **cuestionario** y se responden punto por punto en reuniones, como hizo el equipo de diseño. La primera es el lunes 7 de diciembre ([[2026-12-02 Revisión de la plataforma]]).
