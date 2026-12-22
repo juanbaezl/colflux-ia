@@ -54,7 +54,7 @@ flowchart LR
 >
 > El diagrama y las viñetas de arriba describen `main`. Fuente: Juan, 21 de diciembre de 2026.
 
-El motor modular permite cambiar la arquitectura del asistente desde un archivo de configuración. Sale del plan de Persephone «Arquitectura modular del asistente (motor configurable por YAML)», del proyecto ia-functions-colflux.
+El motor modular permite cambiar la arquitectura del asistente desde un archivo de configuración.
 
 - **Cada arquitectura es un archivo YAML** que combina piezas de un catálogo cerrado, definido en el código. Se elige con la variable `ARQUITECTURA`.
 - **La arquitectura de hoy se llama «actual»** y está pensada para que el bot se comporte igual que antes.

@@ -330,9 +330,9 @@ A0 usó el banco de 118 preguntas, `gpt-oss-120b` en Cerebras y el juez JEV (`je
 
 **Orden propuesto:**
 1. Levantar el entorno local completo (backend con datos, `ia-functions` con el diccionario v2 y la wiki). 🔁 **Se hizo de otra forma** (11 de diciembre de 2026): sin datos en un backend local; A0 usó una copia congelada de la API pública.
-2. Implementar la medición real de tokens y costo. ✅ **Hecho en ramas** (10 de diciembre de 2026): registro del consumo por llamada, suma por conversación y alerta diaria. **Pendiente:** mostrarlo al equipo, el tablero de Grafana y llevarlo a producción.
-3. Pasar este banco a `ia-functions`: la batería de Dani completa, más estas preguntas, en un archivo versionado con los campos de arriba. Escribir las consultas que calculan los valores esperados (`dato: sí`). ✅ **Hecho** (10 de diciembre de 2026): los valores esperados se calculan con referencias a la copia de la API.
-4. Escribir el script de corrida y el del revisor. ✅ **Hecho** (10 de diciembre de 2026), con el juez JEV en lugar de Opus.
+2. Implementar la medición real de tokens y costo. ✅ **Hecho en ramas** (21 de diciembre de 2026): registro del consumo por llamada, suma por conversación y alerta diaria. **Pendiente:** mostrarlo al equipo, el tablero de Grafana y llevarlo a producción.
+3. Pasar este banco a `ia-functions`: la batería de Dani completa, más estas preguntas, en un archivo versionado con los campos de arriba. Escribir las consultas que calculan los valores esperados (`dato: sí`). ✅ **Hecho**: primera versión del 10 de diciembre; quedó lista el 15 de diciembre de 2026. Los valores esperados se calculan con referencias a la copia de la API.
+4. Escribir el script de corrida y el del revisor. ✅ **Hecho**: primera versión del 10 de diciembre; quedó lista el 15 de diciembre de 2026, con el juez JEV en lugar de Opus.
 5. Calibrar el revisor con unas 40 respuestas revisadas a mano. 🔁 **Se hizo de otra forma** (14 de diciembre de 2026): segunda opinión de Claude sobre 102 respuestas. **Pendiente:** comprobar el juez con respuestas nuevas y con la revisión de una persona.
 6. Correr la línea base (A0) y escribir su informe. ✅ **Hecho** (corridas del 11 de diciembre y calificación final del 14 de diciembre de 2026).
 
