@@ -45,6 +45,9 @@ El asistente está en [colflux.com](https://colflux.com). Hay que estar **regist
   - Las opciones están en [[#Opciones para WhatsApp]].
   - **Se hará con la API de Meta directa.** La implementación empieza cuando [[Juan Carlos Benavides]] dé acceso a la cuenta (respuesta de Juan, 7 de diciembre de 2026).
   - **Se pueden tener los dos canales:** Telegram puede quedar como respaldo cuando llegue WhatsApp. El equipo no ha investigado aún cómo montar WhatsApp. El proyecto ya tiene Facebook; para amarrarlo con WhatsApp en Meta Business hacen falta el ID y el token de la cuenta, que se verán con [[Juan Carlos Benavides]] ([[2026-12-07 Dudas COLFLUX]]).
+  - **22 de diciembre de 2026:** hay que empezar la migración ([[2026-12-22 Reunión semanal del equipo]]).
+    - [[William Herrera]] pidió que quien tenga el acceso a Meta for Developers dé las credenciales, para generar los tokens y poner un número de WhatsApp propio de COLFLUX.
+    - [[Milena González]] lo habla con el encargado de Comunicaciones.
 - **Formulario web "Reportar":** el avistamiento es una demo: confirma en pantalla, pero no envía nada, y la "foto" es un elemento decorativo. En el backend no hay ningún modelo para estos reportes.
 - **Chat web:** no muestra markdown, no acepta audio (el bot de Telegram sí), y guarda el historial solo en memoria. Ver [[Backend y frontend (código)#Frontend (React)]].
 
@@ -122,6 +125,11 @@ Lo presentó [[Jenny Díaz]] en la [[2026-12-15 Reunión semanal del equipo]]. L
 
 > [!warning] Los audios se borran a los 5 días
 > Por eso no se pudo comparar los audios con sus transcripciones. Dani va a revisar si se pueden recuperar. Para la siguiente fase hay que guardar la muestra antes de que se borre, y eso debe quedar cubierto en el consentimiento ([[Insumos para lineamientos éticos]]).
+
+**Avance del 22 de diciembre de 2026** ([[2026-12-22 Reunión semanal del equipo]]):
+- [[Martín Otálora]] y [[Jenny Díaz]] vincularon cada foto numerada del ejercicio con su código en el Excel de datos ambientales.
+- Según Martín, **Whisper va bien con las palabras comunes y mal con los términos científicos**: «micorrizas» quedó como «micro risas». Es lo que se busca medir en [[Motor de IA (ia-functions)#Transcripción con Whisper]].
+- Esta semana revisan las preguntas del ejercicio y cuáles sumar para comparar lo cualitativo con lo cuantitativo.
 
 ## Retos que lo afectan
 

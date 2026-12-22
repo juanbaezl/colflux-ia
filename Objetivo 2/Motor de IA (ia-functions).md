@@ -286,6 +286,9 @@ Requiere nivel reportador o superior, verificado contra `GET /api/auth/me/` del 
 
 ### Transcripción con Whisper
 
+> [!note] Lo que vio el equipo de datos (22 de diciembre de 2026)
+> Al revisar las transcripciones del ejercicio de Telegram, [[Martín Otálora]] contó que Whisper va bien con las palabras comunes y mal con los términos científicos: «micorrizas» quedó como «micro risas». Preguntó si se puede entrenar o si conviene un modelo más grande. Las opciones para probar están abajo ([[2026-12-22 Reunión semanal del equipo]]).
+
 Según `telegram_bot/transcriptor.py` (verificado el 2 de diciembre de 2026):
 
 - **Configuración:** `language="es"`, `beam_size=5`, `vad_filter=True` (quita los silencios) y `condition_on_previous_text=False`. Modelo `small` en int8 sobre CPU (`WHISPER_MODELO`, `WHISPER_HILOS`).

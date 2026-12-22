@@ -93,9 +93,9 @@ Fuente: informe final de la DTI "Concepto tecnológico de software", solicitud S
 | 2 | **Proteger las API keys** y restringirlas para que solo se usen desde los servidores del proyecto | Revisar llave por llave qué proveedor permite restringir por IP. Relacionado con [[Hallazgos de seguridad y calidad]] |
 | 3 | **Revisar los términos de los proveedores de IA:** tratamiento, almacenamiento y retención de los datos, y uso de lo que se les envía | Nadie lo ha hecho. Va con los [[Insumos para lineamientos éticos\|lineamientos éticos]] y con las capas gratuitas (Cerebras, Groq, Gemini) |
 | 4 | **Subdominio `.javeriana.edu.co`:** requiere aprobación previa de la Dirección de Comunicaciones | Hoy el dominio es colflux.com |
-| 5 | **WAF y protección contra DDoS** para la web y las API | Dani ya evaluaba cambiar nginx por un WAF |
-| 6 | **Red y comunicaciones:** puertos restringidos, base de datos aislada, cifrado en tránsito y en reposo, HTTPS con certificado válido | HTTPS ya está activo en colflux.com |
-| 7 | **Autenticación:** MFA, CAPTCHA y roles y permisos bien definidos para cargar, consultar y modificar | Ver los dos roles en [[Asistente IA y bot]] y los hallazgos de endpoints sin autenticación |
+| 5 | **WAF y protección contra DDoS** para la web y las API | Dani ya evaluaba cambiar nginx por un WAF. **22 de diciembre de 2026:** lo implementa esta semana, con un costo adicional ([[2026-12-22 Reunión semanal del equipo]]) |
+| 6 | **Red y comunicaciones:** puertos restringidos, base de datos aislada, cifrado en tránsito y en reposo, HTTPS con certificado válido | HTTPS ya está activo en colflux.com (Dani lo contó como implementado el 22 de diciembre de 2026) |
+| 7 | **Autenticación:** MFA, CAPTCHA y roles y permisos bien definidos para cargar, consultar y modificar | Ver los dos roles en [[Asistente IA y bot]] y los hallazgos de endpoints sin autenticación. **22 de diciembre de 2026:** Dani trabaja el CAPTCHA esta semana, con apoyo de Andrea. El diseño del registro de usuarios va en una reunión aparte ([[Catálogo de funcionalidades y roadmap#Roles de acceso (F57)]]) |
 | 8 | **Gestión de secretos:** proteger credenciales, llaves y demás secretos | Hoy las llaves viven en la máquina |
 | 9 | **Vulnerabilidades y monitoreo:** aplicar parches según los análisis y registrar los eventos de seguridad | — |
 | 10 | **Continuidad:** respaldos, frecuencia, retención, pruebas de restauración | La solicitud solo menciona instantáneas del servidor. No se sabe si hay respaldos hoy ni si se han probado. Ver [[Preguntas abiertas]] |
