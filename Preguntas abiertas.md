@@ -16,7 +16,10 @@ Las que van a la reunión del lunes 7 de diciembre están ordenadas por persona 
   - **Sigue abierta después del 14 de diciembre de 2026:** la reunión se centró en el uso de los datos y los formatos de autorización. En lo que se contó al equipo no hubo un plazo ([[2026-12-15 Reunión semanal del equipo]]).
   - **Decisión del frente de IA (Respuesta de Juan, 7 de diciembre de 2026):** sin esperar a jurídica, se diseña con **anonimización**, **borrado de chats e información a pedido del usuario**, **borrado periódico configurable** (para ajustarlo a lo que digan los abogados) y el criterio de que **si se roban la base de datos, no se vean datos relevantes**. Detalle en [[Insumos para lineamientos éticos#Decisiones de diseño del frente de IA]].
 - **¿Qué versión de `anyio` corre en producción?** La 4.16 tumbó el servidor MCP en el entorno de pruebas ([[Hallazgos de seguridad y calidad#Hallazgos de la línea base A0]]).
-- **Validaciones del bot** para darse por aceptado (TRL 6, comité científico, DTI): queda para la semana del 14 de diciembre.
+- **Validaciones del bot** para darse por aceptado (TRL 6, comité científico, DTI): queda para la semana del 14 de diciembre. **22 de diciembre de 2026:** [[Andrea Chaparro]] va a documentar qué requisitos se cumplen y cuáles faltan para el TRL 5 o 6 ([[2026-12-22 Reunión semanal del equipo]]).
+- **¿Qué secciones de la wiki son públicas, y quién las marca?** La decisión técnica ya está (indexar solo lo público), pero falta que el equipo lo confirme sección por sección y defina quién decide. La planteó [[William Herrera]] el 22 de diciembre de 2026 ([[Wiki COLFLUX#Qué puede leer el asistente]]).
+- **¿Qué texto de consentimiento usa el bot, desde cuándo se pide y dónde queda guardada la respuesta?** Hay una maqueta para discutir ([[Insumos para lineamientos éticos#Lo que salió de jurídica (14 de diciembre de 2026)]]), y el director pidió además un registro con firma ([[2026-12-22 Reunión semanal del equipo]]).
+- **¿Cuántos roles va a tener la plataforma, y quién aprueba cada registro?** Lo último decidido eran dos roles, pero el 22 de diciembre de 2026 se vio que hay que diseñarlo de nuevo ([[Catálogo de funcionalidades y roadmap#Roles de acceso (F57)]]).
 
 ### Para más adelante
 

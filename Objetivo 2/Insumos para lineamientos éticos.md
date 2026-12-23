@@ -43,6 +43,11 @@ Lo contó [[Milena González]] en la [[2026-12-15 Reunión semanal del equipo]]:
 - **Aceptación en el bot o la plataforma:** [[William Herrera]] propuso un botón con una advertencia clara y un aviso cuando cambien los términos. Falta que la Universidad diga si eso vale como respaldo.
 - **El anonimato se pregunta, no se asume:** algunas personas quieren aparecer con su nombre.
 - **Sin definir:** cuánto tiempo se guardan las conversaciones.
+- **Actualización (22 de diciembre de 2026):** según contó [[Andrea Chaparro]], [[Juan Carlos Benavides]] quiere un registro más formal, **con firma**, además de la casilla en la plataforma. El formato de la Javeriana todavía no llega ([[2026-12-22 Reunión semanal del equipo]]).
+- **Maqueta del aviso en el bot (22 de diciembre de 2026):** [[William Herrera]] mostró cómo se vería antes de reportar.
+  - El texto de la maqueta: «si nos envías una medición, una foto o tu ubicación, la guardamos para la investigación de COLFLUX. No publicamos tu nombre ni tu ubicación exacta. Puedes pedir en cualquier momento que corrijamos o borremos tus datos».
+  - Lleva los botones «Autorizo» y «No autorizo».
+  - Es un ejemplo para discutir. **Falta definir qué texto se usa, desde cuándo se pide y dónde queda guardada la respuesta** ([[Preguntas abiertas]]).
 
 **Usos del asistente que deberían quedar en la cláusula** (propuesta del frente de IA, por validar): las conversaciones, los audios y sus transcripciones, las fotos, la ubicación, el envío a proveedores de IA y el entrenamiento.
 

@@ -63,4 +63,12 @@ Cada nivel incluye los permisos del anterior:
 - Hay además un sistema paralelo de **roles de proyecto**: coordinador, investigador y técnico.
 - Falta la matriz completa de unos 18 actores territoriales.
 
+> [!note] Registro de usuarios: hay que diseñarlo (22 de diciembre de 2026)
+> En la [[2026-12-22 Reunión semanal del equipo]] se vio que los roles no están cerrados:
+> - [[Daniel Ubaque]] propuso el flujo del inventario del laboratorio: la persona pide la cuenta con su correo y su entidad, un administrador la aprueba y le llega un correo para crear la contraseña.
+> - [[Viviana Bautista]] recordó que hoy hay cuatro niveles, los de la tabla, y que hay que diseñar qué información ve cada uno.
+> - [[Milena González]] recordó la decisión de dos roles, y que en el diseño original alguien con un cargo como el de Gerald validaba cada registro, como en AmeriFlux.
+>
+> **Dani coordina una reunión de diseño**, con [[Paola Lozano]] por la arquitectura de información. Mientras tanto, cualquiera puede inscribirse como ciudadano.
+
 Relacionado: [[Motor de IA (ia-functions)]] · [[Arquitectura y repositorios]]

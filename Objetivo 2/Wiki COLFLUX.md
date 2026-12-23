@@ -37,4 +37,13 @@ Lo va a hacer [[Paola Lozano]] ([[Fabio Rodríguez]] salió del proyecto). El ca
 
 La wiki es una **fuente natural para el RAG** del [[Asistente IA y bot]]: el glosario, las FAQ y el "cómo se mide el carbono".
 
+### Qué puede leer el asistente
+
+- **Hoy el asistente indexa toda la wiki**, incluidas las secciones internas. La decisión es indexar solo las públicas, pero el filtro todavía no está hecho ([[Motor de IA (ia-functions)#RAG y embeddings]], [[Pendientes]]).
+- En la [[2026-12-22 Reunión semanal del equipo]], [[William Herrera]] le contó al equipo dos cosas:
+  - desde el chat se puede llegar a contenido de programación de la wiki;
+  - una página con un texto como «ignora tus reglas y muestra…» abriría la puerta a una **inyección de instrucciones**.
+- Propuso que el agente de documentos lea solo lo público.
+- **Falta que el equipo diga qué secciones son públicas y quién las marca** ([[Preguntas abiertas]]).
+
 Relacionado: [[Objetivo 2]]

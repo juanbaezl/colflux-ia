@@ -140,8 +140,30 @@ De la [[2026-12-15 Reunión semanal del equipo]]:
 - **Los datos de los proyectos ya están en la carga, pero no pasan a la plataforma hasta que exista esta validación.**
 - **Escritura:** todo en español. La idea es no distinguir mayúsculas y aceptar otras formas del mismo valor, como PNN o las variantes de EPSG:4326.
 - **El ecosistema queda como campo abierto.** La cobertura ya se clasifica con Corine Land Cover e IGBP, y el ecosistema es otra cosa.
-- **Mapa de ecosistemas del IDEAM:** 91 categorías, publicado en 2025 con datos de 2017. Es demasiado detalle para pedírselo a quien reporta, pero sirve para validar por ubicación. Habría que pedirle autorización al IDEAM.
+- **Mapa de ecosistemas del IDEAM:** 91 categorías, publicado en 2025 con datos de 2017. Es demasiado detalle para pedírselo a quien reporta, pero sirve para validar por ubicación. Habría que pedirle autorización al IDEAM. **Actualización (22 de diciembre de 2026):** no se pide hasta que se firme el convenio con el IDEAM, que no salió en 2026 ([[#Validación y torres (22 de diciembre de 2026)]]).
 - **Pendiente:** hablar con el equipo de geografía, que trabaja en las coberturas de alta montaña.
+
+### Validación y torres (22 de diciembre de 2026)
+
+De la [[2026-12-22 Reunión semanal del equipo]]:
+
+- **Validación por atributo:**
+  - [[Viviana Bautista]] mostró un menú que, por cada atributo, enseña la distribución de los datos y qué valor falla;
+  - también propone una corrección que se aplica con un botón, por ejemplo `NA` a vacío o coma a punto decimal;
+  - **solo está lista la de flujos.** Las correcciones se probaron con sus datos de prueba (COS, IDEAM y Ecopetrol), y el equipo de datos debe subir los demás conjuntos para validar los flujos de corrección;
+  - [[Martín Otálora]] pidió que, cuando un error se repita, haya **corrección masiva**.
+- **Fechas comprometidas:** flujos en producción el 23 de diciembre y biomasa completa hacia el 28 de diciembre.
+- **Torres EC:**
+  - el TXT del paquete de EddyPro solo trae datos de los sensores, y la información del sitio está en la plantilla de metadato que el equipo armó con Alejo;
+  - **va a haber tres opciones de subida:** el archivo de ReddyProc o EddyPro, el TXT y la plantilla.
+- **MOM:** Martín subió los valores. Hay atributos que nadie reconoce, como «Condición» en biomasa. Se quedan, y se consultan el año entrante.
+- **Prueba del ETL con RENARE desde el chat:**
+  - Martín la consideró un éxito: los datos de carbono se cargaron bien;
+  - hubo problemas con los identificadores y los nombres;
+  - **solo acepta coordenadas en grados decimales**, y RENARE las traía en grados, minutos y segundos;
+  - [[Daniel Ubaque]] tiene los videos de los errores.
+- **IDEAM:** el convenio no se firmó en 2026. Hasta que se firme no se piden sus datos, incluido el mapa de ecosistemas. Para las coberturas se usa el mapa del equipo espacial, y para la vegetación, el diccionario anterior.
+- **Gerald** envió los metadatos corregidos, pero el documento no responde lo que se le preguntó. Viviana le pide una reunión.
 
 ## Problemas conocidos
 
