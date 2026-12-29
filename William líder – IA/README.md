@@ -9,3 +9,4 @@ Carpeta de William, líder – IA, dentro de la base de conocimiento del frente 
 - `Propuesta/`: documentos HTML de la propuesta previa.
 - `Reuniones/`: plantilla de acta.
 - `Acciones/`: pendientes urgentes.
+- `Avances/`: qué hizo William, qué sigue y qué necesita.

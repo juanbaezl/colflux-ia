@@ -159,7 +159,7 @@ Detalle de los roles en [[Catálogo de funcionalidades y roadmap#Roles de acceso
 ## Compromisos
 
 - **Todos:** firmar el acta. Reunión del artículo y reunión de diseño el 23 de diciembre.
-- **William y Juan:** propuesta del frente de IA para el congreso de Pasto y prompts por agente, probados con el banco. William sube a la carpeta del proyecto sus páginas de la charla y de los prompts.
+- **William y Juan:** propuesta del frente de IA para el congreso de Pasto y prompts por agente, probados con el banco. William sube a la carpeta del proyecto sus páginas de la charla y de los prompts. **Corrección (William, 28 de diciembre de 2026):** solo sube la de los prompts; lo de Pasto todavía no se ha definido.
 - **Viviana:** validación de flujos en producción el 23 de diciembre, la de biomasa hacia el 28, y las tres opciones de subida de torres. Pedirle una reunión a Gerald.
 - **Dani:** WAF y CAPTCHA, coordinar la reunión de diseño del registro de usuarios y la reunión del ETL con el frente de IA.
 - **Andrea:** apoyar el CAPTCHA, documentar qué falta para el TRL 5 o 6 y pasarle a Milena el documento de la DTI.
