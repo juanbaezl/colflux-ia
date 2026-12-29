@@ -21,6 +21,10 @@ Las que van a la reunión del lunes 7 de diciembre están ordenadas por persona 
 - **¿Qué texto de consentimiento usa el bot, desde cuándo se pide y dónde queda guardada la respuesta?** Hay una maqueta para discutir ([[Insumos para lineamientos éticos#Lo que salió de jurídica (14 de diciembre de 2026)]]), y el director pidió además un registro con firma ([[2026-12-22 Reunión semanal del equipo]]).
 - **¿Cuántos roles va a tener la plataforma, y quién aprueba cada registro?** Lo último decidido eran dos roles, pero el 22 de diciembre de 2026 se vio que hay que diseñarlo de nuevo ([[Catálogo de funcionalidades y roadmap#Roles de acceso (F57)]]).
 
+- **¿Cuánto tiempo guarda TypeSafe las preguntas que recibe JEV?** Según sus condiciones, consultadas el 21 de diciembre de 2026, no entrena modelos con ellas sin permiso, pero el plazo no está publicado. Hay que resolverlo antes de usar `un-agente` con personas reales.
+- **¿Qué se exige en RC1.1, RC2.2 y L08 del banco?** Fallan por la regla y no claramente por el bot. En RC2.2, por ejemplo, el banco espera que «3,2 umol» se tome como µmol/m²/s, y el bot vuelve a preguntar la unidad completa (28 de diciembre de 2026).
+- **¿Se incluyen las plantillas de carga de la wiki en lo que lee el bot?** Están en una sección interna ([[Wiki COLFLUX#Qué puede leer el asistente]]).
+
 ### Para más adelante
 
 - ¿Hay presupuesto para pasar de las capas gratuitas a APIs de pago? Primero hay que hacer las pruebas y tener métricas; después se pregunta. Dani dijo que un gasto así, por ejemplo USD 20 al mes en tokens, se aprueba más rápido si está documentado ([[2026-12-02 Revisión de la plataforma]]).
@@ -33,6 +37,7 @@ Las que van a la reunión del lunes 7 de diciembre están ordenadas por persona 
 
 ### Resueltas
 
+- ~~¿El bot puede responder con conocimiento general o solo con sus fuentes?~~ **Resuelta (28 de diciembre de 2026):** solo con sus fuentes, por decisión de Juan. Si no traen la respuesta, lo dice ([[Motor de IA (ia-functions)#Un solo agente (28 de diciembre de 2026)]]).
 - ~~¿Prometheus y Grafana van o no?~~ Sí, en versión liviana para la infraestructura; el consumo de IA se mide con un flujo propio, sin Langfuse (decisión de Juan, 7 de diciembre de 2026). Ver [[Infraestructura y proveedores de IA#Monitoreo: Prometheus y Grafana frente a Langfuse]].
 - ~~¿Conviene separar lo público de lo interno en la wiki que indexa el asistente?~~ Sí: **el asistente indexa solo lo público** (`conocimiento/`, `social/`, `faq/`, `guias/`, `institucional/`, `roles/`) (decisión de Juan, 7 de diciembre de 2026). Ver [[Motor de IA (ia-functions)#RAG y embeddings]].
 - ~~¿Qué modelo de Whisper corre en producción?~~ `small` (Respuesta de Juan, 7 de diciembre de 2026).

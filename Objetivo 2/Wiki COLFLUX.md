@@ -39,7 +39,12 @@ La wiki es una **fuente natural para el RAG** del [[Asistente IA y bot]]: el glo
 
 ### Qué puede leer el asistente
 
-- **Hoy el asistente indexa toda la wiki**, incluidas las secciones internas. La decisión es indexar solo las públicas, pero el filtro todavía no está hecho ([[Motor de IA (ia-functions)#RAG y embeddings]], [[Pendientes]]).
+- **Hoy el asistente indexa toda la wiki**, incluidas las secciones internas. La decisión es indexar solo las públicas, pero en producción el filtro todavía no está ([[Motor de IA (ia-functions)#RAG y embeddings]], [[Pendientes]]).
+- **En la rama ya está hecho** (22 de diciembre de 2026) y se comprobó en la base local el 28: el bot lee **37 de las 127 páginas y 2 PDF**.
+  - **Lee:** la portada, Conocimiento (10), Social (22), FAQ (1), Guías (1), Institucional (1) y Roles (1).
+  - **No lee:** Requisitos (60), Arquitectura (20), Roadmap (3), Conceptos (2), Marca (2), Personal (2) y Gestión (1).
+  - Una página nueva dentro de esas secciones entra sola; una sección nueva hay que agregarla. No lee lo que está dentro de las imágenes.
+  - **Por decidir:** las **plantillas de carga** están en Arquitectura y le servirían a quien sube datos. Se podrían incluir solo esas páginas.
 - En la [[2026-12-22 Reunión semanal del equipo]], [[William Herrera]] le contó al equipo dos cosas:
   - desde el chat se puede llegar a contenido de programación de la wiki;
   - una página con un texto como «ignora tus reglas y muestra…» abriría la puerta a una **inyección de instrucciones**.
