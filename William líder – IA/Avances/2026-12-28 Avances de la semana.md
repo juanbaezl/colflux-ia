@@ -11,6 +11,7 @@ fecha: 2026-12-28
 - **Filtro de tema:** queda cubierto con lo que hizo Juan (JEV).
 - **Bot de prueba:** `un-agente` corre en el servidor de pruebas de William, separado de la evaluación y de producción. Usa las llaves de William y todavía no está abierto al equipo.
 - **Alcance:** hay un avance en la página de la reunión del 29, en `Plataforma / Inteligencia Artificial` de la carpeta del proyecto. El consumo se presenta en tokens y no en precios.
+- **Primer mensaje y consentimiento:** hay una propuesta de texto en [[Insumos para lineamientos éticos#Propuesta de primer mensaje y consentimiento (29 de diciembre de 2026)]]. Juan debe confirmar si ya funcionan el borrado a pedido y la ubicación por zona.
 - **Medición preliminar:** unos 7.400 tokens por pregunta con `un-agente`, contando el clasificador. Sale de siete preguntas.
 
 ### Para revisar entre Juan y William

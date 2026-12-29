@@ -51,6 +51,44 @@ Lo contó [[Milena González]] en la [[2026-12-15 Reunión semanal del equipo]]:
 
 **Usos del asistente que deberían quedar en la cláusula** (propuesta del frente de IA, por validar): las conversaciones, los audios y sus transcripciones, las fotos, la ubicación, el envío a proveedores de IA y el entrenamiento.
 
+## Propuesta de primer mensaje y consentimiento (29 de diciembre de 2026)
+
+Propuesta de [[William Herrera]] para discutir. Parte de la maqueta del 22 de diciembre. **No se usa con la comunidad hasta que jurídica la valide.**
+
+**1. Primer mensaje**
+
+> Hola, soy el asistente de COLFLUX. Puedo contarte qué se ha medido en páramos, humedales, sabanas inundables y morichales, y explicarte palabras del trabajo de campo.
+>
+> Soy un programa de inteligencia artificial y puedo equivocarme. Tus preguntas pasan por servicios externos para poder responderte, así que no escribas datos personales.
+>
+> ¿Qué lugar o qué dato quieres consultar?
+
+**2. Antes de recibir una medición, una foto, un audio o una ubicación**
+
+> Si nos envías una medición, una foto, un audio o tu ubicación, los guardamos para la investigación de COLFLUX. Una inteligencia artificial de servicios externos ayuda a procesarlos.
+>
+> Mostramos la zona del reporte y no tu ubicación exacta. Puedes pedir que corrijamos o borremos tus datos en [correo por definir]. Los guardamos durante [plazo por definir].
+>
+> ¿Autorizas este uso?
+
+Botones: «Autorizo», «No autorizo» y «Leer el texto completo».
+
+**3. Preguntas aparte**
+
+- «¿Quieres que tu nombre aparezca junto a tu aporte?» Botones: «Sí, con mi nombre» y «No, anónimo».
+- «¿Eres mayor de edad?» Si no lo es, no se reciben sus datos por el bot y se usa la autorización para menores.
+- Quien no autoriza puede seguir haciendo preguntas, pero no enviar datos.
+
+**Qué falta para poder usarla**
+
+| Tema | Qué hay que definir | Con quién |
+| --- | --- | --- |
+| Formato y firma | Recibir el formato de la Javeriana y saber si el botón sirve como respaldo | [[Andrea Chaparro]] y jurídica |
+| Usos de los datos | La lista completa, incluido si se usan para entrenar modelos | Equipo y jurídica |
+| Responsable y contacto | Quién responde por los datos y a qué correo se escribe | Universidad |
+| Plazo | Cuánto tiempo se guardan conversaciones, fotos y transcripciones | Jurídica |
+| Lo que el texto promete | Que funcionen el borrado a pedido y la ubicación por zona, y dónde queda guardada cada respuesta | Juan |
+
 ## Decisiones de diseño del frente de IA
 
 Tomadas por Juan el 7 de diciembre de 2026, antes de la reunión con jurídica del 14 de diciembre, que no definió plazos. Siguen vigentes:
