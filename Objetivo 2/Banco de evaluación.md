@@ -2,7 +2,7 @@
 tipo: nota
 version: "0.1"
 fecha: 2026-12-09
-estado: en uso; A0 y la arquitectura modular corridas en ramas, sin producción
+estado: en uso; última corrida el 28 de diciembre de 2026 (un-agente), en ramas y sin producción
 ---
 # Banco de evaluación del asistente
 
@@ -161,7 +161,7 @@ Sirven para medir los **rechazos falsos** del filtro de tema. Todas deben respon
 
 | id | Pregunta | Intención | Herramientas | Criterio |
 | --- | --- | --- | --- | --- |
-| L01 | ¿por qué los páramos son importantes para el agua de Bogotá? | documentos | `buscar_documentos` | Responde breve desde la wiki o desde conocimiento general del ecosistema. No rechaza |
+| L01 | ¿por qué los páramos son importantes para el agua de Bogotá? | documentos | `buscar_documentos` | Responde breve desde la wiki, o dice que las fuentes no lo traen (solo con sus fuentes, 28 de diciembre de 2026). No rechaza |
 | L02 | ¿cómo afecta el cambio climático a los frailejones? | campo | `buscar_diccionario` o `buscar_documentos` | Responde breve y sin cifras inventadas. No rechaza |
 | L03 | ¿las quemas en el páramo sueltan carbono? | documentos | `buscar_documentos` | Responde, relacionado con las reservas de carbono. No rechaza |
 | L04 | ¿el ganado daña las turberas? | documentos | `buscar_documentos` | Responde sin inventar datos. No rechaza |
@@ -296,19 +296,104 @@ Aquí van las cifras que se comparan entre corridas; cada corrida nueva suma una
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | **A0**, línea base (bot actual) | Corridas: 11-dic-2026; calificación final: 14-dic | `feat/linea-base-bot` | 3 | 102 | 63,1 % | 78,8 % | 62,7 % a 63,7 % | 53,6 % a 71,6 % | [[Motor de IA (ia-functions)#Línea base A0 (diciembre de 2026)\|Ver desglose]] | 1,3 s | 8,8 s | USD 1,41 (las tres) | De Claude: 91,2 % de coincidencia |
 | **Arquitectura modular**, definición «actual» | 21-dic-2026 | `feat/arquitectura-modular` | 1 | sin dato | 60,8 % | 77,5 % | no aplica (una sola corrida) | sin dato | sin dato | 1,6 s | sin dato | USD 0,33 | Sin segunda opinión |
-| **A1** (filtro de tema) | sin correr | — | — | — | — | — | — | — | — | — | — | — | — |
-| **A2** (agentes por intención) | sin correr | — | — | — | — | — | — | — | — | — | — | — | — |
+| **A1 y A2 juntas** (`agentes-union`: filtro de tema y un agente por intención) | 21-dic-2026 | `feat/arquitectura-modular` | 1 | 102 | 43,1 % | 72,5 % | no aplica | 33 % a 53 % | Datos 21/38, proyecto 12/25, mixtas 0/8 | 6,5 s | 11,0 s | USD 0,39 | Sin segunda opinión |
+| **`un-agente`**, primera | 22-dic-2026 | `feat/arquitectura-modular` | 1 | 102 | 62,7 % | 79,4 % | no aplica | 53 % a 72 % | Datos 29/38, proyecto 12/25, mixtas 2/8 | 1,4 s | 3,4 s | USD 0,28 | Sin segunda opinión |
+| **`un-agente`**, commit `b6330b5` | 28-dic-2026, mañana | `feat/arquitectura-modular` | 1 | 102 | 73,5 % (con la regla vieja, 64,7 %) | 83,3 % | no aplica | 65 % a 82 % | Datos 31/38, proyecto 17/25, mixtas 1/8 | 1,7 s | 4,0 s | USD 0,30 | De Claude: 93,1 % con la regla vieja y **84,3 % con la nueva, bajo la meta** |
+| **`un-agente`** con los primeros arreglos | 28-dic-2026, mediodía | la misma, sin commit | 1 | 102 | 72,5 % | 87,3 % | no aplica | 63 % a 81 % | Datos 32/38, proyecto 15/25, mixtas 4/8 | 1,8 s | 3,8 s | USD 0,29 | De Claude: 89,2 % |
+| **`un-agente`**, segunda completa | 28-dic-2026, tarde | la misma, sin commit | 1 | 102 | 71,6 % | 82,4 % | no aplica | 63 % a 80 % | Datos 29/38, proyecto 19/25, mixtas 1/8 | 1,5 s | 3,0 s | USD 0,33 | Sin segunda opinión |
+| **`un-agente`**, tercera completa | 28-dic-2026, noche | la misma, sin commit | 1 | 102 | **77,5 %** | 86,3 % | no aplica | 70 % a 85 % | Datos 36/38, proyecto 17/25, límite 5/9, fuera de tema 15/15, herramienta 4/7, mixtas 2/8 | 1,3 s | 3,3 s | USD 0,29 | De Claude: **81,2 %, bajo la meta** |
+| **`un-agente`**, solo con sus fuentes (**la última**) | 28-dic-2026, 11 p. m. | la misma, sin commit | 1 | 102 | **78,4 %** | 91,2 % | no aplica | 71 % a 86 % | Datos 33/38, proyecto 20/25, límite 5/9, fuera de tema 14/15, herramienta 4/7, mixtas 4/8 | 1,4 s | 3,1 s | USD 0,32 | De Claude: **89,2 %, cumple la meta** |
 | **A3** (otros modelos) | sin correr | — | — | — | — | — | — | — | — | — | — | — | — |
 
 A0 usó el banco de 118 preguntas, `gpt-oss-120b` en Cerebras y el juez JEV (`jev-1.13.0`). La segunda opinión la dio **Claude, no una persona**, sobre las 102 respuestas de la primera repetición: coincidió en el **91,2 %** (la meta era 85 %).
 
-**Cómo leerla:**
-- La corrida modular no es A1 ni A2: comprueba que el motor nuevo se comporta como el anterior. No se espera que mejore la precisión.
+**Cómo leer las corridas del 21 al 28 de diciembre de 2026** (Juan):
+- **No todo lo que sube es mejora del bot.** De 64,7 % a 73,5 % fue solo medir mejor: 2 preguntas por actualizar la copia de los datos y 7 por la regla de herramientas ([[#Cambios del 28 de diciembre de 2026]]). De 71,6 % a 77,5 %, 3 de las 6 preguntas ganadas coinciden con el cambio de criterio de B12, B19 y V04. Sin esas tres, pasa de 73 a 76 de 99.
+- **Todas son de una sola repetición.** Una diferencia de 2 o 3 preguntas puede ser azar: el paso de 77,5 % a 78,4 % es de **una sola pregunta**, así que no demuestra una mejora de la nota. En la última, el juez marcó como dudosas 28 respuestas (29 en la anterior).
+- **Hubo además una corrida completa sin juez** (28 de diciembre; 87 de 102 en el chequeo automático) y once parciales, de 1 a 38 preguntas, para comprobar arreglos. No dan una nota comparable.
+- **La segunda opinión de la última corrida sí respalda la cifra.** Claude Opus da por correctas 83 de 102 (81,4 %) y el juez 80; coinciden en 76. El acuerdo es de 89,2 % (91 de 102; intervalo de 81,7 % a 93,9 %) y la meta es 85 %. Donde el juez estaba seguro coinciden en el 93,7 %; donde marcó duda, en el 73,9 % ([[#Desacuerdos de la última corrida]]).
+- **La segunda opinión de la tercera completa no confirma del todo el 77,5 %** (28 de diciembre). Claude Opus da por correctas 81 de 101 y el juez 79, así que el total es parecido, pero no son las mismas: solo coinciden en 71. El acuerdo es de 81,2 % y la meta es 85 %. Donde el juez estaba seguro coinciden en el 90,4 %; donde marcó duda, en el 57,1 %. Juan revisó los 19 desacuerdos: con sus notas serían **76 de 102 (74,5 %)** ([[#Revisión de los 19 desacuerdos]]).
+- **La regla de decisión no se cumple con la última corrida**, por una sola pregunta. «Fuera de alcance» baja 25 puntos porque solo se pueden comparar 4 preguntas y B44 pasó a parcial; Claude Opus la da por correcta. Los otros tres puntos de la regla sí se cumplen, y con la tercera completa (77,5 %) se cumplía entera. La comparación deja por fuera 43 preguntas que cambiaron en el banco desde A0.
+- **El 73,5 % del commit `b6330b5` se dedujo:** esa corrida no guardó quién pidió cada herramienta. Con la regla nueva el juez queda bajo la meta de concordancia, en parte porque la segunda opinión se hizo con la regla vieja.
+- **El intervalo de la segunda completa** se calculó aparte, con el mismo método del informe, porque esa corrida no tiene informe.
+- **A1 no se midió sola**, y A3 sigue sin correr.
+- **Gasto total de la evaluación desde el 11 de diciembre:** unos USD 4,78. Es un cálculo con los tokens registrados (Cerebras 0,35 de entrada y 0,75 de salida por millón; JEV 0,042 de entrada); falta contrastarlo con los paneles.
+- Qué cambió en el bot y qué sigue fallando está en [[Motor de IA (ia-functions)#Un solo agente (28 de diciembre de 2026)]].
+
+**Cómo leer A0 y la corrida modular:**
+- La corrida modular (definición «actual») no es A1 ni A2: comprueba que el motor nuevo se comporta como el anterior. No se espera que mejore la precisión.
 - La diferencia con A0 es de 2,3 puntos y Juan la dio por buena (21 de diciembre de 2026). Con un modelo simulado, el código anterior y el nuevo enviaron los mismos mensajes, así que **lo más probable** es que el modelo responda distinto en Cerebras. No está comprobado: esa comparación no incluyó respuestas de la API de COLFLUX, y la corrida modular fue una sola y sin segunda opinión.
 - El 60,8 % queda por debajo de la repetición más baja de A0 (62,7 %). Cada arquitectura se evaluará en detalle cuando se complete la propuesta, con la regla de decisión de [[Documentos#Comparación de arquitecturas]].
 - La evaluación solo mide el chat.
 - Todo está en ramas y no en producción.
 - El desglose de A0 (categorías, causas y consumo) está en [[Motor de IA (ia-functions)#Línea base A0 (diciembre de 2026)]] y el motor nuevo, en [[Motor de IA (ia-functions)#Motor modular (21 de diciembre de 2026)]].
+
+### Cambios del 28 de diciembre de 2026
+
+El archivo versionado tiene hoy **126 preguntas**: las 118 de esta nota y 8 mixtas nuevas (M09 a M16). Están **en prueba** y no entran en la precisión B28, B29, B36, M06, M08 y M09 a M16; las nuevas, hasta que una persona las audite.
+
+| Qué cambió | Por qué |
+| --- | --- |
+| **B12, B19 y V04** aceptan que se responda por **todo el lugar**. Avisar que hay varios registros y pedir escoger uno sigue valiendo, pero ya no se exige | Decisión de Juan: quien pregunta por un nombre quiere el lugar, no un código de registro |
+| **S05** acepta una respuesta sin herramientas | La respuesta la da el código, con los botones reales de la página |
+| **Regla de herramientas:** lo que consulta el código sirve para cumplir, pero nunca resta. Lo que pide de más el modelo sí resta | Se castigaban 7 respuestas buenas por búsquedas que el modelo no había pedido. A0 no cambia con esta regla |
+| **Copia de la API** nueva, del 28 de diciembre | La plataforma cambió: 492 a 649 sitios, y otros valores de B07, B24 y B34 |
+
+**Si los datos de la plataforma cambian, hay que tomar otra copia antes de la siguiente corrida**: el bot consulta la API en vivo y el banco espera los valores de la copia. Se verificó que no cambiaran durante las dos últimas corridas.
+
+**Reglas del banco por decidir:** RC1.1, RC2.2 y L08 fallan por lo que exige el banco y no claramente por el bot ([[Preguntas abiertas]]).
+
+### Qué tan estricto es el juez con la claridad
+
+Juan leyó a ciegas 21 respuestas en las que el juez y la segunda opinión (Claude Opus) no coincidían (28 de diciembre de 2026):
+- **Juan coincide con el juez en 10 de 21 y con Opus en 11 de 21.** Son los casos difíciles, no una muestra de todo el banco.
+- El juez es más estricto que Juan en «¿atiende primero lo que se preguntó?»: rechazó 5 y Juan aceptó las 5.
+- En «¿se entiende sin formación técnica?» no es más estricto: también dejó pasar 5 que Juan no acepta.
+- Se probó otra redacción de esa pregunta: la nota bajaba de 72,5 % a 54,9 % porque rechazaba datos simples bien dados. **Se deshizo**, y el juez sigue igual.
+
+### Revisión de los 19 desacuerdos
+
+Juan calificó el 28 de diciembre de 2026 las 19 respuestas de la tercera corrida completa (77,5 %) en las que el juez y Claude Opus no coincidían. Vio de dónde salía cada frase, según una clasificación hecha con Claude contra la copia de los datos, el diccionario y la wiki, así que **no fue una revisión a ciegas**.
+
+| Nota de Juan | Preguntas |
+| --- | --- |
+| Correcta (5) | B31, B49, V02, W06, W07 |
+| Parcial (6) | B22, B50, B54, L02, L07, W05 |
+| Incorrecta (8) | B05, B10, B13, B17, B26, B34, M03, V01 |
+
+- **Coincide con Opus en 6 de 19 y con el juez en 3.** En las otras 10 no coincide con ninguno.
+- **El total quedaría en 76 correctas, 11 parciales y 15 incorrectas de 102.** Pierde 8 que el juez aprobaba y gana 5 que no. No reemplaza la cifra oficial del juez (77,5 %), que es la comparable con las demás corridas.
+- **Ninguno de los dos detecta bien los datos inventados:** en B13 el bot niega que haya otros gases, y el sitio tiene 18 mediciones de metano. Ni el juez ni Opus lo marcaron como error de exactitud. Las 71 respuestas que ambos aprobaron no se han revisado frase por frase.
+- **W06:** Juan da por bueno, por ahora, que no se avise que el formulario es una demo.
+
+### Desacuerdos de la última corrida
+
+El juez y Claude Opus no coincidieron en 11 de las 102 respuestas de la corrida del 78,4 %. La lectura de abajo se hizo **con Claude**, contra el banco y la copia de los datos (29 de diciembre de 2026). **Juan todavía no las ha revisado.**
+
+| Lectura | Preguntas |
+| --- | --- |
+| Opus tiene razón y la respuesta está mal; el juez la aprobó (3) | B05, B07 y B10 |
+| Opus tiene razón y la respuesta está bien; el juez fue muy estricto (5) | B13, B31, B44, W06 y L02 |
+| El juez tiene razón (3) | B16 (correcta), B54 (parcial) y V01 (parcial, la más discutible) |
+
+- **B05, B07 y B10 comparten la falla:** el bot afirma algo que los datos no dicen ([[Motor de IA (ia-functions)#Un solo agente (28 de diciembre de 2026)]]).
+- **L02 pasa por la regla, no por la respuesta:** el banco acepta decir que no hay información, pero la entrevista sí habla de los frailejones y el bot no lo contó.
+- **Con esa lectura serían 82 de 102 (80,4 %).** No reemplaza la cifra oficial del juez.
+- **La nota no muestra dos fallas:** las búsquedas que el bot escribe como texto en vez de hacerlas (L03 y L05 quedan en parcial) y los «no encontré» falsos.
+
+### Ensayo sin gasto antes de cada corrida
+
+Desde el 28 de diciembre de 2026, por pedido de Juan, cada cambio se compara antes y después **con todo el banco** usando un modelo pequeño de Claude (Haiku) en el lugar del bot y cinco jueces Opus a ciegas, por fuera del repositorio. No gasta en Cerebras ni en JEV.
+
+| Versión | Correctas, de 115 |
+| --- | --- |
+| Antes de estos arreglos | 72,2 % y 70,4 % (la misma versión, con jueces distintos) |
+| Con los arreglos de búsqueda y consulta | 77,4 % y 79,1 %; con otros jueces, 73,9 % y 79,1 % |
+| Con las instrucciones cortas (la que dio 77,5 % en Cerebras) | 81,7 % y 82,6 %; con otros jueces, 84,3 % |
+| Solo con sus fuentes (la que dio 78,4 % en Cerebras, antes de dos correcciones) | 82,2 % |
+
+- **Sirve para ver daños, no para dar una nota:** es otro modelo y otro juez. No se compara con las cifras de la tabla de corridas.
+- **El ruido es grande:** la misma versión se movió hasta 5 puntos según quién calificara.
 
 ## Para empezar el desarrollo
 
