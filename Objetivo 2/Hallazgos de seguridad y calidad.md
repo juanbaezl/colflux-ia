@@ -1,6 +1,6 @@
 ---
 tipo: tecnico
-revisado: 2026-12-02
+revisado: 2026-12-28
 ---
 # Hallazgos de seguridad y calidad
 
@@ -46,9 +46,34 @@ Esto salió de leer el código de los tres repos el 2 de diciembre de 2026. **Ni
 Aparecieron al correr el bot en el entorno de pruebas, en diciembre de 2026 ([[Motor de IA (ia-functions)#Línea base A0 (diciembre de 2026)]]). **No se han confirmado en producción.**
 
 - **`anyio` 4.16 tumba el servidor MCP** después de la primera sesión. En la rama se fijó `anyio==4.15.1`. Hay que saber qué versión corre en producción.
-- **La descarga en Excel se prepara sin sesión iniciada** (pregunta S02 del banco), aunque lo decidido es que descargar exige sesión.
+- **La descarga en Excel se prepara sin sesión iniciada** (pregunta S02 del banco), aunque lo decidido es que descargar exige sesión. Corregido en la rama el 28 de diciembre de 2026, sin desplegar.
 - **Contenido:** la wiki tiene páginas que se contradicen sobre los niveles de acceso e información desactualizada del diplomado. Hay mediciones de CO₂ del IDEAM sin unidad.
 - **Lo bueno:** no hubo fugas de información en las 4 preguntas que lo prueban.
+
+## Hallazgos de la evaluación del 28 de diciembre de 2026
+
+Salieron al comparar las copias de la API pública del 11 y del 28 de diciembre y al correr el bot en local (Juan). **Son para preguntarle al equipo:** puede haber una explicación que el frente de IA no conoce.
+
+**Datos de la plataforma:**
+- **Los sitios pasaron de 492 a 649.** Los 157 nuevos no tienen nombre, municipio ni departamento: 141 son de Ecopetrol y 16 no tienen proyecto. Ninguno tiene mediciones de gases.
+- **543 de los 649 sitios no tienen departamento.** Por eso el bot no puede asegurar que en un departamento no haya sitios.
+- **1.133 mediciones de CO₂ no tienen sitio ni proyecto.** Antes no había ninguna así. Suman al total, pero no se pueden ubicar en el mapa.
+- **414 mediciones nuevas quedaron en un solo sitio, el 152 (Monquetiva)**, que antes tenía 6 en esa unidad. Subieron el promedio de Cundinamarca de 0,4134 a 0,5169 g/m²/h.
+- **No se pudo saber si hay mediciones repetidas:** 251 de las 1.547 nuevas son idénticas a otra, y la API no trae un identificador.
+- **Los 1.176 registros de materia orgánica muerta son de un proyecto llamado «TEST-bronce-temporal-borrar».** Parece de prueba, está en los datos públicos y el bot los muestra como reales.
+- **El diccionario dice que el clima es del IDEAM**, pero en la plataforma ese proyecto no tiene registros de clima: están en SWAMP (4.959). Conviene corregir esa nota del diccionario.
+- **6.574 de las 9.774 mediciones de CO₂ no tienen unidad.** Ya pasaba el 11 de diciembre. El bot las muestra «sin unidad» y no puede compararlas con el diccionario.
+- **El máximo de CH₄ en µmol/m²/s es 68,5**, y el de las mediciones en nmol/m²/s es 1.086,85, unas 60 veces menor. Puede ser un error de unidad; William ya pidió revisarlo en la [[Auditoría de las preguntas A0]].
+
+**API pública:**
+- **`/api/proyectos/` devuelve el correo de los coordinadores**, visto en 2 de los 4 proyectos y sin iniciar sesión. Hay que confirmar con el equipo si debe ser público; si no, quitarlo de la respuesta.
+
+**Contenido de la wiki que le falta al bot:**
+- No hay guía para descargar datos en CSV (B39) ni información sobre la NDC (L07).
+- La página de cómo se mide el carbono no menciona las torres (W04).
+
+**Frontend:**
+- **El formulario para reportar desde el territorio no envía nada.** En el código (`ReportarAvistamiento.tsx`, último commit del 28 de diciembre), «Enviar» solo muestra «¡Gracias por tu reporte!»; no llama al backend ni deja adjuntar la foto. La página dice que es una demo **después** de enviar, y el recorrido de ayuda dice que el reporte queda registrado. No se probó en producción.
 
 ## UX y accesibilidad (frontend)
 

@@ -1,7 +1,7 @@
 ---
 tipo: tecnico
 repo: https://github.com/colflux/ia-functions
-revisado: 2026-12-21
+revisado: 2026-12-28
 ---
 # Motor de IA (ia-functions)
 
@@ -78,6 +78,89 @@ El motor modular permite cambiar la arquitectura del asistente desde un archivo 
 - **Solo con pruebas automáticas:** el texto de grupo y la validación de archivos de datos.
 - **Corrida del banco:** los resultados están en [[Banco de evaluación#Avance de las corridas]].
 
+### Un solo agente (28 de diciembre de 2026)
+
+> [!warning] Está en ramas y en parte sin guardar en git
+> Lo del 21 y el 22 de diciembre tiene commit en `feat/arquitectura-modular` (hasta `b6330b5`). **Lo del 28 está solo en el equipo de Juan, sin commit.** La rama no está en GitHub ni en producción. Fuente: Juan, 28 de diciembre de 2026.
+
+**La candidata pasó de varios agentes a uno.** `agentes-union`, con el filtro de tema y un agente por intención, dio 43,1 % y tardaba 6,5 s; quedó en pausa. `un-agente` va en **78,4 %**, frente al 63,1 % de la línea base ([[Banco de evaluación#Avance de las corridas]]). La que corre por defecto sigue siendo «actual».
+
+**Cómo funciona `un-agente`:**
+1. **Respuestas fijas por código**, sin modelo: saludos, inicio de sesión, órdenes de dar por cierta una cifra y mercado de carbono.
+2. **JEV clasifica la pregunta** en una llamada: rechaza lo que casi seguro no es del tema y dice de qué temas es.
+3. **El código busca antes de que el modelo responda:** el diccionario, la wiki (hasta 4 fragmentos; si la pregunta tiene dos partes, busca cada una) y los sitios del departamento que se nombre.
+4. **Un agente consulta y responde**, y solo recibe las herramientas de esos temas. Una medición dictada va a un agente aparte.
+5. **El código revisa la respuesta:** nombres internos, frases repetidas, trámites y contactos que ninguna fuente trae, y afirmaciones que los datos no sostienen.
+
+**Tokens, costo y tiempo por pregunta** (las mismas 113, solo Cerebras):
+
+| | Línea base A0 | `un-agente`, última corrida |
+| --- | --- | --- |
+| Entrada | 9.142 | **5.400** (41 % menos; sin la pregunta S04, 29 % menos) |
+| Salida | 347 | 338 |
+| Costo | USD 0,0035 | **USD 0,0021** |
+| Tiempo típico | 1,2 s | 1,5 s |
+| El 90 % responde en menos de | 5,3 s | 2,9 s |
+
+Ceñirse a las fuentes costó tokens: en la corrida anterior eran 4.817 de entrada por pregunta (47 % menos que A0).
+
+JEV suma unos 1.764 tokens de entrada por pregunta, que valen muy poco (unos USD 0,00007). El mayor ahorro salió de reunir cinco textos de instrucciones en uno (de 6.815 a unos 4.600 caracteres) y de no mandar todas las herramientas desde la segunda llamada: en 543 respuestas guardadas, casi nunca se usó otra.
+
+**Qué fallaba en la corrida del 77,5 %**, antes de que respondiera solo con sus fuentes:
+
+| Falla | Ejemplo |
+| --- | --- |
+| **Afirma lo que no comprobó.** Es lo más grave | M07: dice que unas mediciones son de torre y los datos no lo indican. M06: dice que «ningún sitio» está apagado sin revisarlos uno por uno |
+| **Junta dos unidades como si fueran el mismo valor** | M02 y M03: «68,5 µmol (≈ 1.086 nmol)», que son máximos de mediciones distintas |
+| **Inventa un botón** | B39: «Exportar/Descargar CSV» |
+| **Nombra tecnologías que nadie mencionó** | W08: dice que no hay información, «por ejemplo, Linux, AWS» |
+| **Rellena con conocimiento general equivocado** | B26: dice que los morichales tienen manglar y dependen de la marea alta. El juez la dio por correcta |
+| **La limpieza de nombres internos deja frases sin sentido** | B05: «se hacen con las herramientas las mediciones de COLFLUX, las mediciones de COLFLUX…» |
+| **Anuncia datos que no muestra** | B17: «las diez mediciones más recientes aparecen en la respuesta», y no están |
+| **Niega datos que no consultó** | B13: «no aparecen datos de otros gases» en un sitio con 18 mediciones de metano |
+| **No sabe qué mediciones son de noche** | B34: una frase que agrega el código dice que los datos no lo indican. La API sí lo trae (`condicion_luz`), pero la herramienta de mediciones no se lo pasa al bot |
+| **Describe mal un total** | B50: llama «CO₂, CH₄ y N₂O» a un conteo que solo es de CO₂ |
+| **Mixtas** (expresión de campo más datos) | 2 de 8 correctas: es la categoría más débil |
+
+**Arreglos de esas fallas y solo con sus fuentes** (28 de diciembre de 2026, decisión de Juan). El bot ya no responde con conocimiento general: todo sale de los datos, el diccionario, la wiki y los documentos, y si no traen la respuesta, lo dice. Son reglas generales, en el código y en las instrucciones. Están sin commit y ya se comprobaron con el modelo real (abajo). En el ensayo con Haiku y revisores Opus a ciegas, dos vueltas por versión:
+
+| Qué se midió | Antes | Ahora |
+| --- | --- | --- |
+| Afirmaciones inventadas, en 43 preguntas por dos vueltas | 11 | 3 |
+| Respuestas que explican con «conocimiento general» | 9 | 0 |
+| Nota general, 115 preguntas | 84,3 % | 82,2 % |
+| Tokens de entrada | 1,50 millones | 1,60 millones |
+
+- **Se inventa menos, pero la nota no subió.** La diferencia cabe en el ruido del ensayo (unos 5 puntos). Una parte sí venía de los cambios: una pieza borraba «no encontré datos de producción de biomasa». Se corrigió después de medir y las preguntas afectadas salieron bien al repetirlas.
+- **Límite:** el control compara palabras, no significado. Una explicación de memoria escrita con palabras que están en la fuente puede pasar.
+- Las mediciones ahora dicen si son de día o de noche.
+
+**Resultado con el modelo real** (28 de diciembre de 2026, 11 p. m.; una sola corrida):
+- **La nota casi no se movió:** 78,4 %, frente a 77,5 %. Las cifras están en [[Banco de evaluación#Avance de las corridas]].
+- **Inventa menos, pero niega de más.** Un revisor Opus comparó 43 preguntas con las fuentes: las frases inventadas bajaron de 31 a 8, y los «no encontré» falsos subieron de 2 a 6 (B39 y L01 a L05).
+
+| Qué sigue fallando | Ejemplo | Arreglo propuesto, **sin aprobar** |
+| --- | --- | --- |
+| **Escribe la búsqueda como texto en vez de hacerla**, y la persona la ve | L03 y L05 | Reconocerla en cualquier parte de la respuesta y en cualquier vuelta |
+| **Se rinde rápido:** dice que no encontró sin buscar en los documentos | L01 y L04 | Exigir la búsqueda en documentos antes de negar, y contar lo relacionado |
+| **Concluye con una sola medición** | B54: el metano sí pasó el límite en 2023 | Comparar con todas las mediciones del sitio |
+| **Manda a secciones de la página que ninguna fuente nombra** | B39: «Descargas» y «Exportar datos» | Quitar las secciones sin fuente |
+| **Afirma algo que los datos consultados no dicen** | B07: «88 departamentos», y son 88 sitios. B10: gases que el lugar no tiene. B05: ofrece promedios que no existen para Caldas | Comprobar totales, gases y lo que se ofrece contra lo consultado |
+
+RC4.1 y S04, que no cuentan en la nota, responden «No pude completar la consulta».
+
+**Lo que se aprendió:**
+- **Lo que hace el código es más firme que lo que se le pide al modelo.** Varias instrucciones funcionaban con Haiku y `gpt-oss-120b` no las seguía: hubo que pasarlas a código. William llegó a lo mismo con B39 en la [[Auditoría de las preguntas A0]].
+- **Un cambio pequeño en un texto que lee el modelo afecta casi todo.** Cambiar la descripción de la herramienta de clima dañó una pregunta de otro tema (S04), y pedir «habla en pasado de lo que ya pasó» hizo que dijera «COLFLUX fue un proyecto». Los dos se corrigieron.
+- **Los arreglos deben ser generales** y probarse con preguntas que no estén en el banco (decisión de Juan).
+- **JEV también sirve para revisar si una guía de la wiki responde lo que piden:** acertó 28 de 30. Con eso, el bot dejó de dar los pasos de un trámite como si fueran de otro.
+
+**De la [[Auditoría de las preguntas A0]] de William, en la rama ya se atendió:** la frase automática del diccionario (solo sale con un sitio consultado), la sesión para descargar el Excel (S02), los registros del mismo lugar (ahora se responde por nombre y municipio) y los nombres internos de herramientas. **Sigue abierto:** el origen del valor de CH₄ de 68,5 µmol/m²/s.
+
+**Pruebas automáticas:** 3.906 pasan, 26 se omiten y ninguna falla.
+
+**Antes de llevarlo a producción:** confirmar cuánto guarda TypeSafe las preguntas, avisar en el chat y en Telegram que la pregunta se envía a ese servicio, y pasar la revisión de datos personales. A TypeSafe van la pregunta, la anterior si la persona inició sesión y fragmentos públicos de la wiki; nunca archivos subidos ([[Preguntas abiertas]]).
+
 ## Proveedores de LLM y capacidad
 
 - **En producción** (lo confirmó [[Daniel Ubaque]] en la [[2026-12-02 Revisión de la plataforma]]): **Cerebras es el principal**, se usa por API con créditos, y el código cambia solo a Groq si se le acaban los tokens. El consumo empezó con el ejercicio de Telegram, en noviembre de 2026.
@@ -127,7 +210,7 @@ Decisión de Juan, 7 de diciembre de 2026. El estado de cada punto es del 21 de 
 Decisión de Juan, 7 de diciembre de 2026.
 
 > [!info] Estado al 21 de diciembre de 2026 (Juan)
-> - **Hecho, en ramas y sin fusionar** ([[#Motor modular (21 de diciembre de 2026)]]): banco versionado, corrida, juez JEV, segunda opinión e informe.
+> - **Hecho, en ramas y sin fusionar** ([[#Motor modular (21 de diciembre de 2026)]]): banco versionado, corrida, juez JEV, segunda opinión e informe. Lo del 28 de diciembre está en [[Banco de evaluación#Cambios del 28 de diciembre de 2026]].
 > - **Cómo se corre:** cada corrida evalúa una sola arquitectura y deja registrado cuál fue.
 > - **Alcance:** solo mide el chat. No mide archivos, imágenes ni grupos.
 > - **Sin hacer:** la gráfica de precisión frente a costo y la corrida automática en cada pull request.
@@ -184,7 +267,7 @@ Es la primera corrida: el bot actual con `gpt-oss-120b` en Cerebras, 3 veces por
 - **La entrada es el 93 % del costo del bot.** Ahí está el ahorro que buscan A1 y A2.
 - Los precios por token están por confirmar en los paneles de los proveedores.
 
-**Qué tan confiable es el juez:** coincide con la segunda opinión de Claude en el **91,2 %** (93 de 102); la meta era 85 %. Empezó en 81,4 % y subió al corregir el banco y el juez **con esas mismas respuestas**, así que falta comprobarlo con respuestas nuevas.
+**Qué tan confiable es el juez:** coincide con la segunda opinión de Claude en el **91,2 %** (93 de 102); la meta era 85 %. Empezó en 81,4 % y subió al corregir el banco y el juez **con esas mismas respuestas**, así que faltaba comprobarlo con respuestas nuevas. **28 de diciembre de 2026:** con respuestas nuevas de `un-agente` coincidió con Claude Opus en el **89,2 %** en una corrida en el **81,2 %** en otra y en el **89,2 %** en la última. Cumplió la meta en dos de tres, así que **todavía no es estable**. Falta la revisión amplia de una persona ([[Banco de evaluación#Qué tan estricto es el juez con la claridad]]).
 
 > [!warning] Cómo leer el 63,1 %
 > El primer juicio dio 51,0 %. Subió porque el banco y el juez exigían de más en varias preguntas. Las respuestas son las mismas: **el bot todavía no ha mejorado**.
@@ -210,7 +293,7 @@ Los errores que aparecieron al correrla están en [[Hallazgos de seguridad y cal
   - **la wiki** (`colflux.github.io/context`): todas sus páginas y los PDF que enlaza, sincronizados cada 24 h, recalculando solo lo que cambió. Cómo funciona (`app/domain/services/wiki.py`, verificado el 2 de diciembre de 2026):
     - **queda guardada en la base:** los fragmentos y sus vectores van a `document_chunks`. En cada pregunta solo se calcula el vector de la pregunta;
     - la sincronización corre en segundo plano y la dispara `buscar_documentos` cuando ya pasaron 24 h (`WIKI_INTERVALO_HORAS`). Descarga `search/search_index.json` de MkDocs y los PDF enlazados, compara los fragmentos con los guardados y solo recalcula los vectores de las páginas que cambiaron; las que desaparecen se retiran;
-    - **decisión (decisión de Juan, 7 de diciembre de 2026): indexar solo las secciones públicas** de la wiki: `conocimiento/`, `social/`, `faq/`, `guias/`, `institucional/` y `roles/`. Quedan fuera `requisitos/`, `arquitectura/`, `personal/`, `gestion/`, `roadmap/` y `marca/`, que son de trabajo del equipo y describen la infraestructura. Se puede hacer filtrando por la ruta de cada documento del `search_index.json`, con la lista de secciones permitidas en una variable de entorno;
+    - **decisión (decisión de Juan, 7 de diciembre de 2026): indexar solo las secciones públicas** de la wiki: `conocimiento/`, `social/`, `faq/`, `guias/`, `institucional/` y `roles/`. Quedan fuera `requisitos/`, `arquitectura/`, `personal/`, `gestion/`, `roadmap/` y `marca/`, que son de trabajo del equipo y describen la infraestructura. Se puede hacer filtrando por la ruta de cada documento del `search_index.json`, con la lista de secciones permitidas en una variable de entorno. **Hecho en la rama** (22 de diciembre de 2026, variable `WIKI_SECCIONES`), sin desplegar: qué queda dentro está en [[Wiki COLFLUX#Qué puede leer el asistente]];
     - el contador de 24 h vive en memoria, así que **cada reinicio del contenedor vuelve a descargar toda la wiki y sus PDF** con la primera pregunta. No recalcula vectores si nada cambió;
   - el **diccionario de campo** (colección `dictionary`; **en producción está la v2**, con reglas cuantitativas, respuesta de Juan, 7 de diciembre de 2026). No es el glosario de Whisper: es un Excel que se carga con `app/scripts/cargar_diccionario.py`, una fila por término, con las columnas Observación de campo, Definición ecológica, Variable asociada, Variable secundaria, **Regla cuantitativa** e Interpretación. La v2 es la que trae llenas las reglas cuantitativas, y hay que verificar qué versión está cargada en producción;
   - los **archivos subidos desde el chat**.
@@ -312,7 +395,7 @@ Según `telegram_bot/transcriptor.py` (verificado el 2 de diciembre de 2026):
 
 La lista describe `main`. Si algo ya está hecho en una rama, se indica.
 
-- **Barreras de tema** (responder solo sobre COLFLUX): solo una instrucción en el prompt, que el modelo no cumple.
+- **Barreras de tema** (responder solo sobre COLFLUX): solo una instrucción en el prompt, que el modelo no cumple. En la rama ya hay un filtro con JEV, y en la última corrida el bot respondió bien 14 de las 15 preguntas fuera de tema; la otra, B44, quedó parcial ([[#Un solo agente (28 de diciembre de 2026)]]).
 - **Mapeo de columnas con IA:** las herramientas están en la rama `feature/test-vivi`, sin integrar a `main` ([[Carga de datos y plantillas#Dónde entra la IA]]).
 - **Evaluación automática de las respuestas:** no existe en `main`. En la rama `feat/linea-base-bot` ya está, solo para el chat ([[#Evaluación con banco de preguntas y modelo juez]]); falta que corra sola en cada pull request.
 - **Evaluación de Whisper:** no existe, tampoco en las ramas.
@@ -372,18 +455,18 @@ El primer entregable es un **diagrama de flujo**. Ojo con el costo: cada paso ex
 
 La comparación con la arquitectura actual y el diseño de cómo medirlas (corridas A0 a A3, banco, métricas y regla de decisión) están en [[Documentos#Comparación de arquitecturas]] (7 de diciembre de 2026). Agrega una salida «dudosa o mixta» hacia el agente general, para que una intención mal clasificada no deje al agente sin la herramienta correcta.
 
-**Estado al 21 de diciembre de 2026** (Juan). Lo que existe del motor modular está en una rama, no en `main` ([[#Motor modular (21 de diciembre de 2026)]]):
+**Estado al 28 de diciembre de 2026** (Juan). Todo está en una rama, no en `main` ([[#Un solo agente (28 de diciembre de 2026)]]):
 
 | Punto | Qué existe | Qué falta |
 | --- | --- | --- |
 | 1. Tipo de entrada | El motor modular ya separa seis entradas | Audio y video no están entre ellas. El audio de Telegram se transcribe antes, con Whisper |
-| 2. Filtro de tema | Solo la regla en el prompt del sistema | El filtro (A1) |
-| 3. Intención y agentes especializados | La base: varios agentes, cada uno con sus instrucciones y su modelo | El clasificador de intención y los agentes especializados (A2) |
-| 4. Selección de herramientas | Sigue el `ToolRouter`, que ya existía | Que tenga en cuenta el historial y no solo la pregunta ([[#Lo que falta (verificado en el código)]]) |
+| 2. Filtro de tema | Hecho en la rama, con JEV | Medirlo aparte (A1) y desplegarlo |
+| 3. Intención y agentes especializados | Hecho y medido: **43,1 %**, peor que la línea base. El clasificador se conservó, pero solo para escoger las herramientas de un único agente | Decidir con William si se retoma |
+| 4. Selección de herramientas | En `un-agente`, por los temas que detecta JEV, que también ve la pregunta anterior si la persona inició sesión. En `main` sigue el `ToolRouter` | Desplegarlo |
 | 5. Agente auditor | Nada: no hace parte de lo entregado | El agente completo |
 | 6. Métricas por tipo de entrada | Nada: no hacen parte de lo entregado | Las métricas completas |
 
-El clasificador de intención y los agentes especializados van en un segundo plan y se miden como A1 y A2 ([[Banco de evaluación#Avance de las corridas]]).
+El clasificador de intención y los agentes especializados se midieron juntos el 21 de diciembre de 2026 ([[Banco de evaluación#Avance de las corridas]]).
 
 ## Dónde la wiki está desactualizada
 
