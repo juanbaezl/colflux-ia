@@ -165,6 +165,27 @@ De la [[2026-12-22 Reunión semanal del equipo]]:
 - **IDEAM:** el convenio no se firmó en 2026. Hasta que se firme no se piden sus datos, incluido el mapa de ecosistemas. Para las coberturas se usa el mapa del equipo espacial, y para la vegetación, el diccionario anterior.
 - **Gerald** envió los metadatos corregidos, pero el documento no responde lo que se le preguntó. Viviana le pide una reunión.
 
+### ETL con IA desde el chat (29 de diciembre de 2026)
+
+[[Daniel Ubaque]] compartió el documento «ETL con IA de COLFLUX», el Excel de prueba (`Estimaciones_Actuales`, el conjunto difícil) y un resultado, para conversarlo el lunes. Los archivos están **fuera del vault**, en `D:\Documents\Colflux\archivos etl`. Juan los revisó sin entrar al laboratorio.
+
+**Qué hace:**
+- reconoce si el archivo es de flujos, biomasa, COS o MOM; propone el mapeo, pregunta lo dudoso de a una pregunta y entrega un Excel. **Todavía no carga a la base**;
+- la IA solo propone: la limpieza, los cálculos y el Excel los hace el código;
+- la biomasa árbol por árbol se suma por parcela, y las coordenadas en grados, minutos y segundos ya se convierten a decimales;
+- es la rama `feat/plantilla-biomasa` (`1a47f98`), que al 29 de diciembre no está en GitHub.
+
+**Lo que se comprobó con los datos:**
+- La regla corregida es la correcta: Estrato + Parcela_Numero da 243 parcelas, y la biomasa por hectárea coincide con la hoja «Resumen» en las 243.
+- **El resultado compartido es el del segundo intento (16 de diciembre), anterior a las correcciones.** Trae 193 parcelas, 2.141 árboles sin parcela, biomasa y carbono vacíos, el DAP en `diametro_m` y 130 códigos para 193 parcelas. Falta un resultado de la versión final con la IA real.
+- La parcela 12 del estrato 4.7.1 numera sus árboles del 1 al 33 y otra vez del 1 al 30: parecen dos parcelas con el mismo número. «Resumen» también las suma juntas, así que esa comparación no lo detecta.
+
+**Observaciones (leídas en el código que muestra el documento, sin probarlas):**
+- Si el modelo manda una sola respuesta con un número viejo, el código se la aplica a la pregunta actual.
+- En área y fracción de carbono, «no, son 400» se toma como «no»: se pierde el 400 y el campo queda vacío.
+- Que el Excel se genere solo cuando la persona lo pide depende de la instrucción al modelo; el documento no muestra un control en el código.
+- Las hojas de 40 filas o menos se le mandan completas al proveedor de IA. En otros archivos ahí hay correos y nombres de propietarios ([[#Lo que traen los archivos fuente (revisado el 3 de diciembre de 2026)]]).
+
 ## Problemas conocidos
 
 Detectados en las pruebas de carga de [[Andrea Chaparro]] y [[Jenny Díaz]]. Detalle en [[2026-12-01 Reunión semanal OB2]].
