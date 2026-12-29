@@ -6,8 +6,8 @@
     "semantic_hash": ""
   },
   "Documentos/Documentos.md": {
-    "mtime": 1798511551.4304533,
-    "seen": 1798511639.008805,
+    "mtime": 1798555078.397943,
+    "seen": 1798555079.538274,
     "ast_hash": "31726d9ddbaecb6ddf1ea342a707b998",
     "semantic_hash": ""
   },
@@ -78,8 +78,8 @@
     "semantic_hash": ""
   },
   "Objetivo 2/Hallazgos de seguridad y calidad.md": {
-    "mtime": 1798511637.1417482,
-    "seen": 1798511639.0088415,
+    "mtime": 1798555078.397943,
+    "seen": 1798555079.5382993,
     "ast_hash": "96cd9abbb7ffa4d56c28fe1a502518c1",
     "semantic_hash": ""
   },
@@ -96,8 +96,8 @@
     "semantic_hash": ""
   },
   "Objetivo 2/Motor de IA (ia-functions).md": {
-    "mtime": 1798554777.761639,
-    "seen": 1798554792.9064765,
+    "mtime": 1798555078.397943,
+    "seen": 1798555079.5383024,
     "ast_hash": "8437252ee827202a170ff419d739f96e",
     "semantic_hash": ""
   },
@@ -126,15 +126,15 @@
     "semantic_hash": "e3f645125c5f2d5b346726cf76bc05f9"
   },
   "Objetivo 2/Wiki COLFLUX.md": {
-    "mtime": 1798511551.4264534,
-    "seen": 1798511639.008855,
+    "mtime": 1798555078.397943,
+    "seen": 1798555079.5383081,
     "ast_hash": "45ab127411e0412191b20aeb613fcccf",
     "semantic_hash": ""
   },
   "Pendientes.md": {
-    "mtime": 1798554777.761639,
-    "seen": 1798554792.9064882,
-    "ast_hash": "dd10db05e5a37a791bf333197bf4ffd6",
+    "mtime": 1798555078.397943,
+    "seen": 1798555079.538309,
+    "ast_hash": "a96f245b41ad6adfda668ccf236211c3",
     "semantic_hash": ""
   },
   "Personas/Alex Gonz\u00e1lez.md": {
@@ -240,8 +240,8 @@
     "semantic_hash": "54e384255bda781a7035f243d70c2e68"
   },
   "Preguntas abiertas.md": {
-    "mtime": 1798516918.2127893,
-    "seen": 1798516919.2119124,
+    "mtime": 1798555078.397943,
+    "seen": 1798555079.538329,
     "ast_hash": "4179271e23f7f9b1ae4047e0a55d5ee9",
     "semantic_hash": ""
   },
@@ -348,8 +348,8 @@
     "semantic_hash": ""
   },
   "Objetivo 2/Banco de evaluaci\u00f3n.md": {
-    "mtime": 1798554790.1980379,
-    "seen": 1798554792.9064555,
+    "mtime": 1798555078.397943,
+    "seen": 1798555079.5382905,
     "ast_hash": "b5f3f582a6973253f30277602272128f",
     "semantic_hash": ""
   },
@@ -483,6 +483,12 @@
     "mtime": 1798469062.5592792,
     "seen": 1798511639.0089157,
     "ast_hash": "b5506e21279f08bc7e0068b53492828d",
+    "semantic_hash": ""
+  },
+  "Reuniones/2026-12-23 Dise\u00f1o del art\u00edculo.md": {
+    "mtime": 1798555078.3339415,
+    "seen": 1798555079.5383537,
+    "ast_hash": "6317e699865fa1cde3497ca182f43015",
     "semantic_hash": ""
   }
 }
