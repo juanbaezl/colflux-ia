@@ -132,9 +132,9 @@
     "semantic_hash": ""
   },
   "Pendientes.md": {
-    "mtime": 1798560893.3832748,
-    "seen": 1798560904.882187,
-    "ast_hash": "d26658ace61d06e4232fbad96bc5b376",
+    "mtime": 1798638924.390831,
+    "seen": 1798639032.8625581,
+    "ast_hash": "f08d5a43d1a5e1818dd3617b2ab10e9b",
     "semantic_hash": ""
   },
   "Personas/Alex Gonz\u00e1lez.md": {
@@ -495,6 +495,12 @@
     "mtime": 1798562922.6595285,
     "seen": 1798562933.9520555,
     "ast_hash": "285e5518fafd2e3d20ece6fb975d41e9",
+    "semantic_hash": ""
+  },
+  "Objetivo 2/Pruebas de carga y seguridad.md": {
+    "mtime": 1798638917.2403648,
+    "seen": 1798639032.8625581,
+    "ast_hash": "27febc37204e7fbb167f7b4083669ec2",
     "semantic_hash": ""
   }
 }

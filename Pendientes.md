@@ -103,3 +103,5 @@ Las tareas usan el formato del plugin Tasks: `📅` es la fecha límite y `⏫` 
 ## Recurrentes
 
 - Reunión semanal del Objetivo 2, los martes de 11:30 a. m. a 1:00 p. m., con los avances de la semana ([[Objetivo 2#Ritmo de trabajo]]).
+
+- [ ] Repetir la **prueba de carga** cuando cambie el motor y correr la **prueba de seguridad**; detalle en [[Pruebas de carga y seguridad]] (frente de IA, 29 de diciembre de 2026)
