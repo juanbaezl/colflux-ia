@@ -20,3 +20,10 @@ graphify-out/.graphify_partition_cache.json
 graphify-out/.graphify_labels.pending.json
 graphify-out/.graphify_python
 graphify-out/20*/
+
+# No subir material sensible (este repo es PÚBLICO)
+# Seguridad, credenciales y respaldos. Usa la carpeta _Privado-no-subir/ para notas que no deban salir.
+*.bak
+*.bak-*
+.env
+_Privado-no-subir/
